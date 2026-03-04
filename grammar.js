@@ -36,9 +36,6 @@ module.exports = grammar(C, {
   ]),
 
   inline: ($, original) => original.concat([
-    $.method_selector,
-    $.method_selector_no_list,
-    $.keyword_selector,
     $.interface_declaration,
     $.typedefed_identifier,
     $.keyword_identifier,
@@ -643,6 +640,25 @@ module.exports = grammar(C, {
       '@end',
     ),
 
+    // @method_implementation -newSel = -existingSel ;
+    // @method_implementation -newSel = c_function ;
+    method_implementation_alias: $ => prec(2, seq(
+      '@method_implementation',
+      field('new_method', seq(
+        field('new_kind', choice('+', '-')),
+        choice($.method_identifier, $.identifier),
+      )),
+      '=',
+      field('existing', choice(
+        seq(
+          field('existing_kind', choice('+', '-')),
+          choice($.method_identifier, $.identifier),
+        ),
+        $.identifier,
+      )),
+      ';',
+    )),
+
     compatibility_alias_declaration: $ => seq(
       '@compatibility_alias',
       field('class', $.identifier),
@@ -674,6 +690,7 @@ module.exports = grammar(C, {
       $.property_implementation,
       seq($.struct_specifier, ';'),
       $.method_definition,
+      $.method_implementation_alias,
       $.preproc_function_def,
       $.macro_type_specifier,
       $.type_definition,
@@ -699,15 +716,15 @@ module.exports = grammar(C, {
       optional($.attribute_specifier),
       choice(
         seq(
-          $.method_selector_no_list,
+          $.identifier,
           optional(seq(
             $.method_parameter,
-            repeat(seq(optional($.method_selector), $.method_parameter)),
+            repeat(seq(optional($.identifier), $.method_parameter)),
           )),
         ),
         seq(
           $.method_parameter,
-          repeat(seq(optional($.method_selector), $.method_parameter)),
+          repeat(seq(optional($.identifier), $.method_parameter)),
         ),
       ),
       optional(seq(',', choice('...', commaSep1(alias($.c_method_parameter, $.method_parameter))))),
@@ -724,24 +741,21 @@ module.exports = grammar(C, {
       ')',
     ),
 
-    method_selector: $ => prec.left(choice(
-      $.method_selector_no_list,
-      seq($.keyword_selector, ','),
-    )),
-
-    method_selector_no_list: $ => choice(
-      $.identifier,
-      $.keyword_selector,
-      seq($.keyword_selector, ',', '...'),
-    ),
-
-    keyword_selector: $ => repeat1($.keyword_declarator),
-
-    keyword_declarator: $ => seq(
-      optional($.identifier),
-      ';',
+    method_declaration: $ => seq(
+      choice('+', '-'), // class = '+', instance = '-'
       optional($.method_type),
-      $.identifier,
+      optional(choice($.attribute_specifier, $.attribute_declaration)),
+      repeat1(choice(
+        seq(
+          $.identifier,
+          optional($.attribute_specifier),
+          optional($.method_parameter),
+        ),
+        $.method_parameter,
+      )),
+      optional(seq(',', choice('...', commaSep1(alias($.c_method_parameter, $.method_parameter))))),
+      repeat($._declaration_modifiers),
+      repeat1(prec.right(';')),
     ),
 
     property_declaration: $ => (seq(
@@ -761,23 +775,6 @@ module.exports = grammar(C, {
     property_attribute: $ => choice(
       $.identifier,
       seq($.identifier, '=', $.identifier, optional(':')),
-    ),
-
-    method_declaration: $ => seq(
-      choice('+', '-'), // class = '+', instance = '-'
-      optional($.method_type),
-      optional(choice($.attribute_specifier, $.attribute_declaration)),
-      repeat1(choice(
-        seq(
-          $.method_selector,
-          optional($.attribute_specifier),
-          optional($.method_parameter),
-        ),
-        $.method_parameter,
-      )),
-      optional(seq(',', choice('...', commaSep1(alias($.c_method_parameter, $.method_parameter))))),
-      repeat($._declaration_modifiers),
-      repeat1(prec.right(';')),
     ),
 
     method_parameter: $ => prec.right(seq(

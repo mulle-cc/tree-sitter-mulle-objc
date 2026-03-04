@@ -1,0 +1,89 @@
+================================================================================
+Simple no-arg alias
+================================================================================
+
+@implementation Foo
+@method_implementation -length = -count;
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (method_implementation_alias
+        new_method: (identifier)
+        existing: (identifier)))))
+
+================================================================================
+Keyword selector alias
+================================================================================
+
+@implementation Foo
+@method_implementation -objectAt: = -objectAtIndex:;
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (method_implementation_alias
+        new_method: (method_identifier (identifier))
+        existing: (method_identifier (identifier))))))
+
+================================================================================
+Multi-keyword selector alias
+================================================================================
+
+@implementation Foo
+@method_implementation -setObject:forKey: = -setObject:forKeyedSubscript:;
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (method_implementation_alias
+        new_method: (method_identifier (identifier) (identifier))
+        existing: (method_identifier (identifier) (identifier))))))
+
+================================================================================
+Class method alias
+================================================================================
+
+@implementation Foo
+@method_implementation +load = +initialize;
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (method_implementation_alias
+        new_method: (identifier)
+        existing: (identifier)))))
+
+================================================================================
+C function alias
+================================================================================
+
+@implementation Foo
+@method_implementation -doSomething = my_c_function;
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (method_implementation_alias
+        new_method: (identifier)
+        existing: (identifier)))))

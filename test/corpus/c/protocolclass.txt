@@ -1,0 +1,49 @@
+================================================================================
+Forward declarations
+================================================================================
+
+@protocolclass Foo;
+@protocolclass Bar;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (protocolclass_forward_declaration (identifier))
+  (protocolclass_forward_declaration (identifier)))
+
+================================================================================
+Declaration with protocol reference
+================================================================================
+
+@protocolclass Foo <NSObject>
+- (void) doStuff;
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (protocolclass_declaration
+    (identifier)
+    (protocol_reference_list (identifier))
+    (method_declaration
+      (method_type (type_name (primitive_type)))
+      (identifier))))
+
+================================================================================
+Implementation
+================================================================================
+
+@protocolimplementation Foo
+- (void) doStuff { }
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (protocolimplementation_definition
+    (identifier)
+    (implementation_definition
+      (method_definition
+        (method_type (type_name (primitive_type)))
+        (identifier)
+        (compound_statement)))))

@@ -3042,6 +3042,10 @@
           "named": true
         },
         {
+          "type": "method_implementation_alias",
+          "named": true
+        },
+        {
           "type": "preproc_call",
           "named": true
         },
@@ -3240,25 +3244,6 @@
     }
   },
   {
-    "type": "keyword_declarator",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "method_type",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
     "type": "labeled_statement",
     "named": true,
     "fields": {
@@ -3390,7 +3375,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": false,
+      "required": true,
       "types": [
         {
           "type": "attribute_declaration",
@@ -3406,10 +3391,6 @@
         },
         {
           "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "keyword_declarator",
           "named": true
         },
         {
@@ -3468,10 +3449,6 @@
           "named": true
         },
         {
-          "type": "keyword_declarator",
-          "named": true
-        },
-        {
           "type": "method_parameter",
           "named": true
         },
@@ -3507,6 +3484,68 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "method_implementation_alias",
+    "named": true,
+    "fields": {
+      "existing": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "method_identifier",
+            "named": true
+          }
+        ]
+      },
+      "existing_kind": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "+",
+            "named": false
+          },
+          {
+            "type": "-",
+            "named": false
+          }
+        ]
+      },
+      "new_kind": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "+",
+            "named": false
+          },
+          {
+            "type": "-",
+            "named": false
+          }
+        ]
+      },
+      "new_method": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "method_identifier",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -6660,6 +6699,10 @@
   },
   {
     "type": "@interface",
+    "named": false
+  },
+  {
+    "type": "@method_implementation",
     "named": false
   },
   {
