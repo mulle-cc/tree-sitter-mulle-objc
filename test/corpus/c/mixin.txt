@@ -2,27 +2,27 @@
 Forward declarations
 ================================================================================
 
-@protocolclass Foo;
-@protocolclass Bar;
+@mixin Foo;
+@mixin Bar;
 
 --------------------------------------------------------------------------------
 
 (translation_unit
-  (protocolclass_forward_declaration (identifier))
-  (protocolclass_forward_declaration (identifier)))
+  (mixin_forward_declaration (identifier))
+  (mixin_forward_declaration (identifier)))
 
 ================================================================================
 Declaration with protocol reference
 ================================================================================
 
-@protocolclass Foo <NSObject>
+@mixin Foo <NSObject>
 - (void) doStuff;
 @end
 
 --------------------------------------------------------------------------------
 
 (translation_unit
-  (protocolclass_declaration
+  (mixin_declaration
     (identifier)
     (protocol_reference_list (identifier))
     (method_declaration

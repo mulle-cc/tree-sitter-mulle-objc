@@ -272,7 +272,7 @@ enum ts_symbol_identifiers {
   anon_sym_ATprivate = 246,
   anon_sym_ATprotected = 247,
   anon_sym_ATpublic = 248,
-  anon_sym_ATprotocolclass = 249,
+  anon_sym_ATmixin = 249,
   anon_sym_ATprotocolimplementation = 250,
   anon_sym_ATmethod_implementation = 251,
   anon_sym_ATcompatibility_alias = 252,
@@ -484,8 +484,8 @@ enum ts_symbol_identifiers {
   sym_instance_variable = 458,
   sym_visibility_specification = 459,
   sym_protocol_declaration = 460,
-  sym_protocolclass_forward_declaration = 461,
-  sym_protocolclass_declaration = 462,
+  sym_mixin_forward_declaration = 461,
+  sym_mixin_declaration = 462,
   sym_protocolimplementation_definition = 463,
   sym_method_implementation_alias = 464,
   sym_compatibility_alias_declaration = 465,
@@ -852,7 +852,7 @@ static const char * const ts_symbol_names[] = {
   [anon_sym_ATprivate] = "@private",
   [anon_sym_ATprotected] = "@protected",
   [anon_sym_ATpublic] = "@public",
-  [anon_sym_ATprotocolclass] = "@protocolclass",
+  [anon_sym_ATmixin] = "@mixin",
   [anon_sym_ATprotocolimplementation] = "@protocolimplementation",
   [anon_sym_ATmethod_implementation] = "@method_implementation",
   [anon_sym_ATcompatibility_alias] = "@compatibility_alias",
@@ -1064,8 +1064,8 @@ static const char * const ts_symbol_names[] = {
   [sym_instance_variable] = "instance_variable",
   [sym_visibility_specification] = "visibility_specification",
   [sym_protocol_declaration] = "protocol_declaration",
-  [sym_protocolclass_forward_declaration] = "protocolclass_forward_declaration",
-  [sym_protocolclass_declaration] = "protocolclass_declaration",
+  [sym_mixin_forward_declaration] = "mixin_forward_declaration",
+  [sym_mixin_declaration] = "mixin_declaration",
   [sym_protocolimplementation_definition] = "protocolimplementation_definition",
   [sym_method_implementation_alias] = "method_implementation_alias",
   [sym_compatibility_alias_declaration] = "compatibility_alias_declaration",
@@ -1432,7 +1432,7 @@ static const TSSymbol ts_symbol_map[] = {
   [anon_sym_ATprivate] = anon_sym_ATprivate,
   [anon_sym_ATprotected] = anon_sym_ATprotected,
   [anon_sym_ATpublic] = anon_sym_ATpublic,
-  [anon_sym_ATprotocolclass] = anon_sym_ATprotocolclass,
+  [anon_sym_ATmixin] = anon_sym_ATmixin,
   [anon_sym_ATprotocolimplementation] = anon_sym_ATprotocolimplementation,
   [anon_sym_ATmethod_implementation] = anon_sym_ATmethod_implementation,
   [anon_sym_ATcompatibility_alias] = anon_sym_ATcompatibility_alias,
@@ -1644,8 +1644,8 @@ static const TSSymbol ts_symbol_map[] = {
   [sym_instance_variable] = sym_instance_variable,
   [sym_visibility_specification] = sym_visibility_specification,
   [sym_protocol_declaration] = sym_protocol_declaration,
-  [sym_protocolclass_forward_declaration] = sym_protocolclass_forward_declaration,
-  [sym_protocolclass_declaration] = sym_protocolclass_declaration,
+  [sym_mixin_forward_declaration] = sym_mixin_forward_declaration,
+  [sym_mixin_declaration] = sym_mixin_declaration,
   [sym_protocolimplementation_definition] = sym_protocolimplementation_definition,
   [sym_method_implementation_alias] = sym_method_implementation_alias,
   [sym_compatibility_alias_declaration] = sym_compatibility_alias_declaration,
@@ -2759,7 +2759,7 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
     .visible = true,
     .named = false,
   },
-  [anon_sym_ATprotocolclass] = {
+  [anon_sym_ATmixin] = {
     .visible = true,
     .named = false,
   },
@@ -3614,11 +3614,11 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
     .visible = true,
     .named = true,
   },
-  [sym_protocolclass_forward_declaration] = {
+  [sym_mixin_forward_declaration] = {
     .visible = true,
     .named = true,
   },
-  [sym_protocolclass_declaration] = {
+  [sym_mixin_declaration] = {
     .visible = true,
     .named = true,
   },
@@ -12950,7 +12950,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
     case 124:
       ADVANCE_MAP(
         '!', 150,
-        '#', 224,
+        '#', 223,
         '%', 567,
         '&', 576,
         '(', 544,
@@ -12984,7 +12984,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
     case 125:
       ADVANCE_MAP(
         '!', 150,
-        '#', 196,
+        '#', 195,
         '%', 566,
         '&', 575,
         '(', 544,
@@ -13018,7 +13018,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
     case 126:
       ADVANCE_MAP(
         '!', 150,
-        '#', 200,
+        '#', 199,
         '%', 566,
         '&', 575,
         '(', 544,
@@ -13033,7 +13033,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
         '<', 586,
         '=', 598,
         '>', 581,
-        '@', 203,
+        '@', 202,
         '[', 593,
         '\\', 26,
         '^', 572,
@@ -13047,7 +13047,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
     case 127:
       ADVANCE_MAP(
         '!', 150,
-        '#', 200,
+        '#', 199,
         '%', 566,
         '&', 575,
         '(', 544,
@@ -13061,7 +13061,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
         '<', 586,
         '=', 598,
         '>', 581,
-        '@', 203,
+        '@', 202,
         '[', 593,
         '\\', 26,
         '^', 572,
@@ -13075,7 +13075,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
     case 128:
       ADVANCE_MAP(
         '!', 150,
-        '#', 248,
+        '#', 247,
         '%', 566,
         '&', 575,
         '(', 544,
@@ -13148,7 +13148,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 132:
       ADVANCE_MAP(
-        '#', 202,
+        '#', 201,
         '(', 544,
         ')', 466,
         '*', 562,
@@ -13177,14 +13177,14 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 133:
       ADVANCE_MAP(
-        '#', 198,
+        '#', 197,
         '(', 544,
         '*', 562,
         '+', 556,
         '-', 549,
         '/', 139,
         ';', 591,
-        '@', 209,
+        '@', 208,
         '[', 593,
         '\\', 28,
       );
@@ -13195,7 +13195,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 134:
       ADVANCE_MAP(
-        '#', 278,
+        '#', 280,
         '(', 544,
         ')', 466,
         '*', 562,
@@ -13244,7 +13244,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (('1' <= lookahead && lookahead <= '9')) ADVANCE(626);
       END_STATE();
     case 137:
-      if (lookahead == '(') ADVANCE(194);
+      if (lookahead == '(') ADVANCE(191);
       if (lookahead == '/') ADVANCE(139);
       if (lookahead == '\\') ADVANCE(65);
       if (('\t' <= lookahead && lookahead <= '\r') ||
@@ -13329,150 +13329,157 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == 'u') ADVANCE(442);
       END_STATE();
     case 155:
-      if (lookahead == '_') ADVANCE(291);
+      if (lookahead == '_') ADVANCE(292);
       END_STATE();
     case 156:
-      if (lookahead == '_') ADVANCE(174);
+      if (lookahead == '_') ADVANCE(176);
       END_STATE();
     case 157:
-      if (lookahead == 'a') ADVANCE(182);
+      if (lookahead == 'a') ADVANCE(181);
       END_STATE();
     case 158:
-      if (lookahead == 'a') ADVANCE(414);
+      if (lookahead == 'a') ADVANCE(413);
       END_STATE();
     case 159:
       ADVANCE_MAP(
-        'a', 414,
-        'c', 164,
-        'd', 237,
-        'e', 330,
-        'f', 289,
+        'a', 413,
+        'c', 163,
+        'd', 236,
+        'e', 331,
+        'f', 290,
         'i', 320,
-        'm', 243,
-        'o', 365,
-        'p', 380,
-        'r', 223,
+        'm', 241,
+        'o', 367,
+        'p', 381,
+        'r', 222,
         's', 425,
       );
       END_STATE();
     case 160:
-      if (lookahead == 'a') ADVANCE(414);
-      if (lookahead == 'd') ADVANCE(236);
+      if (lookahead == 'a') ADVANCE(413);
+      if (lookahead == 'd') ADVANCE(235);
       if (lookahead == 'i') ADVANCE(320);
-      if (lookahead == 'p') ADVANCE(383);
+      if (lookahead == 'p') ADVANCE(384);
       END_STATE();
     case 161:
-      if (lookahead == 'a') ADVANCE(414);
+      if (lookahead == 'a') ADVANCE(413);
       if (lookahead == 'i') ADVANCE(320);
-      if (lookahead == 'p') ADVANCE(374);
+      if (lookahead == 'p') ADVANCE(375);
       END_STATE();
     case 162:
-      if (lookahead == 'a') ADVANCE(414);
-      if (lookahead == 'p') ADVANCE(373);
+      if (lookahead == 'a') ADVANCE(413);
+      if (lookahead == 'p') ADVANCE(374);
       END_STATE();
     case 163:
-      if (lookahead == 'a') ADVANCE(270);
+      if (lookahead == 'a') ADVANCE(393);
       END_STATE();
     case 164:
-      if (lookahead == 'a') ADVANCE(394);
-      END_STATE();
-    case 165:
-      if (lookahead == 'a') ADVANCE(394);
+      if (lookahead == 'a') ADVANCE(393);
       if (lookahead == 'o') ADVANCE(314);
       END_STATE();
+    case 165:
+      if (lookahead == 'a') ADVANCE(316);
+      END_STATE();
     case 166:
-      if (lookahead == 'a') ADVANCE(315);
-      END_STATE();
-    case 167:
-      if (lookahead == 'a') ADVANCE(391);
-      END_STATE();
-    case 168:
-      if (lookahead == 'a') ADVANCE(301);
-      END_STATE();
-    case 169:
-      if (lookahead == 'a') ADVANCE(388);
-      END_STATE();
-    case 170:
-      if (lookahead == 'a') ADVANCE(398);
-      END_STATE();
-    case 171:
-      if (lookahead == 'a') ADVANCE(190);
-      END_STATE();
-    case 172:
-      if (lookahead == 'a') ADVANCE(385);
-      END_STATE();
-    case 173:
-      if (lookahead == 'a') ADVANCE(402);
-      END_STATE();
-    case 174:
-      if (lookahead == 'a') ADVANCE(304);
-      END_STATE();
-    case 175:
-      if (lookahead == 'a') ADVANCE(295);
-      END_STATE();
-    case 176:
-      if (lookahead == 'a') ADVANCE(405);
-      END_STATE();
-    case 177:
       if (lookahead == 'a') ADVANCE(390);
       END_STATE();
+    case 167:
+      if (lookahead == 'a') ADVANCE(270);
+      END_STATE();
+    case 168:
+      if (lookahead == 'a') ADVANCE(302);
+      END_STATE();
+    case 169:
+      if (lookahead == 'a') ADVANCE(385);
+      END_STATE();
+    case 170:
+      if (lookahead == 'a') ADVANCE(399);
+      END_STATE();
+    case 171:
+      if (lookahead == 'a') ADVANCE(189);
+      END_STATE();
+    case 172:
+      if (lookahead == 'a') ADVANCE(389);
+      END_STATE();
+    case 173:
+      if (lookahead == 'a') ADVANCE(296);
+      END_STATE();
+    case 174:
+      if (lookahead == 'a') ADVANCE(403);
+      END_STATE();
+    case 175:
+      if (lookahead == 'a') ADVANCE(402);
+      END_STATE();
+    case 176:
+      if (lookahead == 'a') ADVANCE(307);
+      END_STATE();
+    case 177:
+      if (lookahead == 'a') ADVANCE(407);
+      END_STATE();
     case 178:
-      if (lookahead == 'a') ADVANCE(408);
+      if (lookahead == 'a') ADVANCE(411);
       END_STATE();
     case 179:
-      if (lookahead == 'a') ADVANCE(412);
+      if (lookahead == 'b') ADVANCE(278);
       END_STATE();
     case 180:
-      if (lookahead == 'b') ADVANCE(309);
+      if (lookahead == 'b') ADVANCE(310);
       END_STATE();
     case 181:
-      if (lookahead == 'b') ADVANCE(277);
+      if (lookahead == 'b') ADVANCE(306);
       END_STATE();
     case 182:
-      if (lookahead == 'b') ADVANCE(307);
+      if (lookahead == 'c') ADVANCE(263);
       END_STATE();
     case 183:
-      if (lookahead == 'c') ADVANCE(264);
-      END_STATE();
-    case 184:
       if (lookahead == 'c') ADVANCE(734);
       END_STATE();
-    case 185:
+    case 184:
       if (lookahead == 'c') ADVANCE(726);
       END_STATE();
+    case 185:
+      if (lookahead == 'c') ADVANCE(267);
+      END_STATE();
     case 186:
-      if (lookahead == 'c') ADVANCE(268);
+      if (lookahead == 'c') ADVANCE(267);
+      if (lookahead == 't') ADVANCE(264);
       END_STATE();
     case 187:
-      if (lookahead == 'c') ADVANCE(268);
-      if (lookahead == 't') ADVANCE(265);
+      if (lookahead == 'c') ADVANCE(340);
       END_STATE();
     case 188:
-      if (lookahead == 'c') ADVANCE(339);
-      END_STATE();
-    case 189:
       if (lookahead == 'c') ADVANCE(345);
       END_STATE();
+    case 189:
+      if (lookahead == 'c') ADVANCE(220);
+      END_STATE();
     case 190:
-      if (lookahead == 'c') ADVANCE(221);
+      if (lookahead == 'c') ADVANCE(352);
       END_STATE();
     case 191:
-      if (lookahead == 'c') ADVANCE(351);
+      if (lookahead == 'c') ADVANCE(308);
       END_STATE();
     case 192:
-      if (lookahead == 'c') ADVANCE(406);
+      if (lookahead == 'c') ADVANCE(404);
       END_STATE();
     case 193:
-      if (lookahead == 'c') ADVANCE(403);
+      if (lookahead == 'c') ADVANCE(401);
       END_STATE();
     case 194:
-      if (lookahead == 'c') ADVANCE(310);
-      END_STATE();
-    case 195:
       if (lookahead == 'd') ADVANCE(508);
       if (lookahead == 'e') ADVANCE(532);
       if (lookahead == 'i') ADVANCE(518);
       if (lookahead == 'u') ADVANCE(536);
+      if (lookahead == '\t' ||
+          lookahead == ' ') ADVANCE(194);
+      if (('0' <= lookahead && lookahead <= '9') ||
+          ('A' <= lookahead && lookahead <= 'Z') ||
+          ('a' <= lookahead && lookahead <= 'z')) ADVANCE(543);
+      END_STATE();
+    case 195:
+      if (lookahead == 'd') ADVANCE(508);
+      if (lookahead == 'e') ADVANCE(532);
+      if (lookahead == 'i') ADVANCE(519);
       if (lookahead == '\t' ||
           lookahead == ' ') ADVANCE(195);
       if (('0' <= lookahead && lookahead <= '9') ||
@@ -13481,8 +13488,9 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 196:
       if (lookahead == 'd') ADVANCE(508);
-      if (lookahead == 'e') ADVANCE(532);
-      if (lookahead == 'i') ADVANCE(519);
+      if (lookahead == 'e') ADVANCE(535);
+      if (lookahead == 'i') ADVANCE(518);
+      if (lookahead == 'u') ADVANCE(536);
       if (lookahead == '\t' ||
           lookahead == ' ') ADVANCE(196);
       if (('0' <= lookahead && lookahead <= '9') ||
@@ -13492,7 +13500,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
     case 197:
       if (lookahead == 'd') ADVANCE(508);
       if (lookahead == 'e') ADVANCE(535);
-      if (lookahead == 'i') ADVANCE(518);
+      if (lookahead == 'i') ADVANCE(519);
       if (lookahead == 'u') ADVANCE(536);
       if (lookahead == '\t' ||
           lookahead == ' ') ADVANCE(197);
@@ -13502,8 +13510,8 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 198:
       if (lookahead == 'd') ADVANCE(508);
-      if (lookahead == 'e') ADVANCE(535);
-      if (lookahead == 'i') ADVANCE(519);
+      if (lookahead == 'e') ADVANCE(534);
+      if (lookahead == 'i') ADVANCE(518);
       if (lookahead == 'u') ADVANCE(536);
       if (lookahead == '\t' ||
           lookahead == ' ') ADVANCE(198);
@@ -13514,7 +13522,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
     case 199:
       if (lookahead == 'd') ADVANCE(508);
       if (lookahead == 'e') ADVANCE(534);
-      if (lookahead == 'i') ADVANCE(518);
+      if (lookahead == 'i') ADVANCE(519);
       if (lookahead == 'u') ADVANCE(536);
       if (lookahead == '\t' ||
           lookahead == ' ') ADVANCE(199);
@@ -13524,8 +13532,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 200:
       if (lookahead == 'd') ADVANCE(508);
-      if (lookahead == 'e') ADVANCE(534);
-      if (lookahead == 'i') ADVANCE(519);
+      if (lookahead == 'i') ADVANCE(518);
       if (lookahead == 'u') ADVANCE(536);
       if (lookahead == '\t' ||
           lookahead == ' ') ADVANCE(200);
@@ -13535,7 +13542,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 201:
       if (lookahead == 'd') ADVANCE(508);
-      if (lookahead == 'i') ADVANCE(518);
+      if (lookahead == 'i') ADVANCE(519);
       if (lookahead == 'u') ADVANCE(536);
       if (lookahead == '\t' ||
           lookahead == ' ') ADVANCE(201);
@@ -13544,597 +13551,590 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(543);
       END_STATE();
     case 202:
-      if (lookahead == 'd') ADVANCE(508);
-      if (lookahead == 'i') ADVANCE(519);
-      if (lookahead == 'u') ADVANCE(536);
-      if (lookahead == '\t' ||
-          lookahead == ' ') ADVANCE(202);
-      if (('0' <= lookahead && lookahead <= '9') ||
-          ('A' <= lookahead && lookahead <= 'Z') ||
-          ('a' <= lookahead && lookahead <= 'z')) ADVANCE(543);
+      if (lookahead == 'd') ADVANCE(424);
+      if (lookahead == 'm') ADVANCE(241);
+      if (lookahead == 'p') ADVANCE(383);
+      if (lookahead == 's') ADVANCE(425);
       END_STATE();
     case 203:
-      if (lookahead == 'd') ADVANCE(424);
-      if (lookahead == 'm') ADVANCE(243);
-      if (lookahead == 'p') ADVANCE(382);
-      if (lookahead == 's') ADVANCE(425);
-      END_STATE();
-    case 204:
       if (lookahead == 'd') ADVANCE(770);
       END_STATE();
-    case 205:
+    case 204:
       if (lookahead == 'd') ADVANCE(721);
       END_STATE();
-    case 206:
+    case 205:
       if (lookahead == 'd') ADVANCE(732);
       END_STATE();
-    case 207:
+    case 206:
       if (lookahead == 'd') ADVANCE(725);
       END_STATE();
-    case 208:
+    case 207:
       if (lookahead == 'd') ADVANCE(155);
       END_STATE();
-    case 209:
-      if (lookahead == 'd') ADVANCE(237);
-      if (lookahead == 'm') ADVANCE(243);
-      if (lookahead == 'p') ADVANCE(382);
+    case 208:
+      if (lookahead == 'd') ADVANCE(236);
+      if (lookahead == 'm') ADVANCE(241);
+      if (lookahead == 'p') ADVANCE(383);
       if (lookahead == 's') ADVANCE(425);
       END_STATE();
+    case 209:
+      if (lookahead == 'd') ADVANCE(217);
+      END_STATE();
     case 210:
-      if (lookahead == 'd') ADVANCE(218);
+      if (lookahead == 'd') ADVANCE(271);
       END_STATE();
     case 211:
-      if (lookahead == 'd') ADVANCE(271);
+      if (lookahead == 'd') ADVANCE(231);
+      if (lookahead == 'n') ADVANCE(212);
       END_STATE();
     case 212:
       if (lookahead == 'd') ADVANCE(233);
-      if (lookahead == 'n') ADVANCE(213);
       END_STATE();
     case 213:
-      if (lookahead == 'd') ADVANCE(234);
+      if (lookahead == 'd') ADVANCE(244);
       END_STATE();
     case 214:
-      if (lookahead == 'd') ADVANCE(245);
+      if (lookahead == 'e') ADVANCE(298);
       END_STATE();
     case 215:
-      if (lookahead == 'e') ADVANCE(297);
-      END_STATE();
-    case 216:
-      if (lookahead == 'e') ADVANCE(297);
+      if (lookahead == 'e') ADVANCE(298);
       if (lookahead == 'y') ADVANCE(323);
       END_STATE();
-    case 217:
-      if (lookahead == 'e') ADVANCE(297);
-      if (lookahead == 'y') ADVANCE(332);
+    case 216:
+      if (lookahead == 'e') ADVANCE(298);
+      if (lookahead == 'y') ADVANCE(333);
       END_STATE();
-    case 218:
+    case 217:
       if (lookahead == 'e') ADVANCE(769);
       END_STATE();
-    case 219:
-      if (lookahead == 'e') ADVANCE(389);
+    case 218:
+      if (lookahead == 'e') ADVANCE(388);
       END_STATE();
-    case 220:
+    case 219:
       if (lookahead == 'e') ADVANCE(760);
       END_STATE();
-    case 221:
+    case 220:
       if (lookahead == 'e') ADVANCE(722);
       END_STATE();
-    case 222:
+    case 221:
       if (lookahead == 'e') ADVANCE(733);
       END_STATE();
+    case 222:
+      if (lookahead == 'e') ADVANCE(370);
+      END_STATE();
     case 223:
-      if (lookahead == 'e') ADVANCE(369);
+      if (lookahead == 'e') ADVANCE(297);
+      if (lookahead == 'i') ADVANCE(256);
+      if (lookahead == '\t' ||
+          lookahead == ' ') ADVANCE(223);
       END_STATE();
     case 224:
-      if (lookahead == 'e') ADVANCE(296);
-      if (lookahead == 'i') ADVANCE(257);
-      if (lookahead == '\t' ||
-          lookahead == ' ') ADVANCE(224);
-      END_STATE();
-    case 225:
       if (lookahead == 'e') ADVANCE(476);
       END_STATE();
-    case 226:
+    case 225:
       if (lookahead == 'e') ADVANCE(724);
       END_STATE();
-    case 227:
-      if (lookahead == 'e') ADVANCE(204);
+    case 226:
+      if (lookahead == 'e') ADVANCE(203);
       END_STATE();
-    case 228:
+    case 227:
       if (lookahead == 'e') ADVANCE(317);
       END_STATE();
-    case 229:
+    case 228:
       if (lookahead == 'e') ADVANCE(193);
       END_STATE();
+    case 229:
+      if (lookahead == 'e') ADVANCE(372);
+      END_STATE();
     case 230:
-      if (lookahead == 'e') ADVANCE(331);
+      if (lookahead == 'e') ADVANCE(362);
       END_STATE();
     case 231:
-      if (lookahead == 'e') ADVANCE(371);
+      if (lookahead == 'e') ADVANCE(254);
       END_STATE();
     case 232:
-      if (lookahead == 'e') ADVANCE(361);
+      if (lookahead == 'e') ADVANCE(332);
       END_STATE();
     case 233:
       if (lookahead == 'e') ADVANCE(255);
       END_STATE();
     case 234:
-      if (lookahead == 'e') ADVANCE(256);
+      if (lookahead == 'e') ADVANCE(205);
       END_STATE();
     case 235:
-      if (lookahead == 'e') ADVANCE(206);
+      if (lookahead == 'e') ADVANCE(261);
       END_STATE();
     case 236:
-      if (lookahead == 'e') ADVANCE(263);
+      if (lookahead == 'e') ADVANCE(261);
+      if (lookahead == 'y') ADVANCE(328);
       END_STATE();
     case 237:
-      if (lookahead == 'e') ADVANCE(263);
-      if (lookahead == 'y') ADVANCE(327);
+      if (lookahead == 'e') ADVANCE(166);
       END_STATE();
     case 238:
-      if (lookahead == 'e') ADVANCE(167);
+      if (lookahead == 'e') ADVANCE(192);
       END_STATE();
     case 239:
       if (lookahead == 'e') ADVANCE(192);
+      if (lookahead == 'o') ADVANCE(190);
       END_STATE();
     case 240:
-      if (lookahead == 'e') ADVANCE(192);
-      if (lookahead == 'o') ADVANCE(191);
+      if (lookahead == 'e') ADVANCE(206);
       END_STATE();
     case 241:
-      if (lookahead == 'e') ADVANCE(207);
+      if (lookahead == 'e') ADVANCE(397);
       END_STATE();
     case 242:
-      if (lookahead == 'e') ADVANCE(329);
+      if (lookahead == 'e') ADVANCE(330);
       if (lookahead == '\t' ||
           lookahead == ' ') ADVANCE(242);
       END_STATE();
     case 243:
-      if (lookahead == 'e') ADVANCE(399);
+      if (lookahead == 'e') ADVANCE(258);
       END_STATE();
     case 244:
       if (lookahead == 'e') ADVANCE(259);
       END_STATE();
     case 245:
-      if (lookahead == 'e') ADVANCE(260);
-      END_STATE();
-    case 246:
       if (lookahead == 'e') ADVANCE(305);
       END_STATE();
+    case 246:
+      if (lookahead == 'e') ADVANCE(380);
+      END_STATE();
     case 247:
-      if (lookahead == 'e') ADVANCE(379);
+      if (lookahead == 'e') ADVANCE(309);
+      if (lookahead == 'i') ADVANCE(253);
+      if (lookahead == '\t' ||
+          lookahead == ' ') ADVANCE(247);
       END_STATE();
     case 248:
-      if (lookahead == 'e') ADVANCE(308);
-      if (lookahead == 'i') ADVANCE(254);
-      if (lookahead == '\t' ||
-          lookahead == ' ') ADVANCE(248);
-      END_STATE();
-    case 249:
-      if (lookahead == 'e') ADVANCE(336);
-      END_STATE();
-    case 250:
       if (lookahead == 'e') ADVANCE(337);
       END_STATE();
-    case 251:
+    case 249:
+      if (lookahead == 'e') ADVANCE(338);
+      END_STATE();
+    case 250:
       if (lookahead == 'e') ADVANCE(318);
       END_STATE();
-    case 252:
+    case 251:
       if (lookahead == 'e') ADVANCE(319);
       END_STATE();
-    case 253:
+    case 252:
       if (lookahead == 'f') ADVANCE(470);
       END_STATE();
-    case 254:
-      if (lookahead == 'f') ADVANCE(212);
+    case 253:
+      if (lookahead == 'f') ADVANCE(211);
       END_STATE();
-    case 255:
+    case 254:
       if (lookahead == 'f') ADVANCE(472);
       END_STATE();
-    case 256:
+    case 255:
       if (lookahead == 'f') ADVANCE(474);
       END_STATE();
-    case 257:
+    case 256:
       if (lookahead == 'f') ADVANCE(467);
       END_STATE();
-    case 258:
+    case 257:
       if (lookahead == 'f') ADVANCE(479);
       END_STATE();
-    case 259:
+    case 258:
       if (lookahead == 'f') ADVANCE(482);
       END_STATE();
-    case 260:
+    case 259:
       if (lookahead == 'f') ADVANCE(484);
       END_STATE();
-    case 261:
+    case 260:
       if (lookahead == 'f') ADVANCE(478);
+      END_STATE();
+    case 261:
+      if (lookahead == 'f') ADVANCE(386);
       END_STATE();
     case 262:
       if (lookahead == 'f') ADVANCE(171);
       END_STATE();
     case 263:
-      if (lookahead == 'f') ADVANCE(386);
-      END_STATE();
-    case 264:
       if (lookahead == 'h') ADVANCE(738);
       END_STATE();
-    case 265:
-      if (lookahead == 'h') ADVANCE(219);
+    case 264:
+      if (lookahead == 'h') ADVANCE(218);
       END_STATE();
-    case 266:
+    case 265:
       if (lookahead == 'h') ADVANCE(346);
       END_STATE();
-    case 267:
-      if (lookahead == 'h') ADVANCE(375);
+    case 266:
+      if (lookahead == 'h') ADVANCE(376);
       if (lookahead == 'r') ADVANCE(420);
       END_STATE();
+    case 267:
+      if (lookahead == 'h') ADVANCE(379);
+      END_STATE();
     case 268:
-      if (lookahead == 'h') ADVANCE(378);
+      if (lookahead == 'i') ADVANCE(419);
       END_STATE();
     case 269:
       if (lookahead == 'i') ADVANCE(426);
       END_STATE();
     case 270:
-      if (lookahead == 'i') ADVANCE(302);
+      if (lookahead == 'i') ADVANCE(303);
       END_STATE();
     case 271:
-      if (lookahead == 'i') ADVANCE(253);
+      if (lookahead == 'i') ADVANCE(252);
       END_STATE();
     case 272:
-      if (lookahead == 'i') ADVANCE(181);
+      if (lookahead == 'i') ADVANCE(179);
       END_STATE();
     case 273:
-      if (lookahead == 'i') ADVANCE(418);
-      if (lookahead == 'o') ADVANCE(363);
+      if (lookahead == 'i') ADVANCE(417);
+      if (lookahead == 'o') ADVANCE(364);
       END_STATE();
     case 274:
-      if (lookahead == 'i') ADVANCE(418);
-      if (lookahead == 'o') ADVANCE(407);
+      if (lookahead == 'i') ADVANCE(417);
+      if (lookahead == 'o') ADVANCE(405);
       END_STATE();
     case 275:
-      if (lookahead == 'i') ADVANCE(254);
+      if (lookahead == 'i') ADVANCE(253);
       if (lookahead == '\t' ||
           lookahead == ' ') ADVANCE(275);
       END_STATE();
     case 276:
-      if (lookahead == 'i') ADVANCE(184);
+      if (lookahead == 'i') ADVANCE(324);
       END_STATE();
     case 277:
-      if (lookahead == 'i') ADVANCE(303);
+      if (lookahead == 'i') ADVANCE(183);
       END_STATE();
     case 278:
-      if (lookahead == 'i') ADVANCE(257);
-      if (lookahead == '\t' ||
-          lookahead == ' ') ADVANCE(278);
+      if (lookahead == 'i') ADVANCE(304);
       END_STATE();
     case 279:
-      if (lookahead == 'i') ADVANCE(397);
+      if (lookahead == 'i') ADVANCE(396);
       END_STATE();
     case 280:
-      if (lookahead == 'i') ADVANCE(185);
+      if (lookahead == 'i') ADVANCE(256);
+      if (lookahead == '\t' ||
+          lookahead == ' ') ADVANCE(280);
       END_STATE();
     case 281:
-      if (lookahead == 'i') ADVANCE(258);
-      if (lookahead == 's') ADVANCE(225);
+      if (lookahead == 'i') ADVANCE(169);
       END_STATE();
     case 282:
-      if (lookahead == 'i') ADVANCE(172);
+      if (lookahead == 'i') ADVANCE(184);
       END_STATE();
     case 283:
-      if (lookahead == 'i') ADVANCE(347);
+      if (lookahead == 'i') ADVANCE(257);
+      if (lookahead == 's') ADVANCE(224);
       END_STATE();
     case 284:
-      if (lookahead == 'i') ADVANCE(261);
-      if (lookahead == 's') ADVANCE(225);
-      END_STATE();
-    case 285:
       if (lookahead == 'i') ADVANCE(349);
       END_STATE();
+    case 285:
+      if (lookahead == 'i') ADVANCE(260);
+      if (lookahead == 's') ADVANCE(224);
+      END_STATE();
     case 286:
-      if (lookahead == 'i') ADVANCE(357);
+      if (lookahead == 'i') ADVANCE(351);
       END_STATE();
     case 287:
-      if (lookahead == 'i') ADVANCE(352);
+      if (lookahead == 'i') ADVANCE(358);
       END_STATE();
     case 288:
-      if (lookahead == 'i') ADVANCE(427);
+      if (lookahead == 'i') ADVANCE(353);
       END_STATE();
     case 289:
-      if (lookahead == 'i') ADVANCE(328);
+      if (lookahead == 'i') ADVANCE(427);
       END_STATE();
     case 290:
-      if (lookahead == 'i') ADVANCE(381);
+      if (lookahead == 'i') ADVANCE(329);
       END_STATE();
     case 291:
-      if (lookahead == 'i') ADVANCE(321);
+      if (lookahead == 'i') ADVANCE(382);
       END_STATE();
     case 292:
-      if (lookahead == 'l') ADVANCE(720);
+      if (lookahead == 'i') ADVANCE(321);
       END_STATE();
     case 293:
-      if (lookahead == 'l') ADVANCE(599);
+      if (lookahead == 'l') ADVANCE(720);
       END_STATE();
     case 294:
-      if (lookahead == 'l') ADVANCE(719);
+      if (lookahead == 'l') ADVANCE(599);
       END_STATE();
     case 295:
-      if (lookahead == 'l') ADVANCE(731);
+      if (lookahead == 'l') ADVANCE(719);
       END_STATE();
     case 296:
-      if (lookahead == 'l') ADVANCE(281);
-      if (lookahead == 'n') ADVANCE(211);
+      if (lookahead == 'l') ADVANCE(731);
       END_STATE();
     case 297:
-      if (lookahead == 'l') ADVANCE(229);
+      if (lookahead == 'l') ADVANCE(283);
+      if (lookahead == 'n') ADVANCE(210);
       END_STATE();
     case 298:
-      if (lookahead == 'l') ADVANCE(421);
+      if (lookahead == 'l') ADVANCE(228);
       END_STATE();
     case 299:
-      if (lookahead == 'l') ADVANCE(228);
+      if (lookahead == 'l') ADVANCE(421);
       END_STATE();
     case 300:
-      if (lookahead == 'l') ADVANCE(228);
-      if (lookahead == 'o') ADVANCE(377);
+      if (lookahead == 'l') ADVANCE(227);
       END_STATE();
     case 301:
-      if (lookahead == 'l') ADVANCE(298);
+      if (lookahead == 'l') ADVANCE(227);
+      if (lookahead == 'o') ADVANCE(378);
       END_STATE();
     case 302:
-      if (lookahead == 'l') ADVANCE(157);
+      if (lookahead == 'l') ADVANCE(299);
       END_STATE();
     case 303:
-      if (lookahead == 'l') ADVANCE(279);
+      if (lookahead == 'l') ADVANCE(157);
       END_STATE();
     case 304:
-      if (lookahead == 'l') ADVANCE(282);
+      if (lookahead == 'l') ADVANCE(279);
       END_STATE();
     case 305:
-      if (lookahead == 'l') ADVANCE(238);
+      if (lookahead == 'l') ADVANCE(237);
       END_STATE();
     case 306:
-      if (lookahead == 'l') ADVANCE(169);
+      if (lookahead == 'l') ADVANCE(219);
       END_STATE();
     case 307:
-      if (lookahead == 'l') ADVANCE(220);
+      if (lookahead == 'l') ADVANCE(281);
       END_STATE();
     case 308:
-      if (lookahead == 'l') ADVANCE(284);
-      if (lookahead == 'n') ADVANCE(211);
+      if (lookahead == 'l') ADVANCE(172);
       END_STATE();
     case 309:
-      if (lookahead == 'l') ADVANCE(280);
+      if (lookahead == 'l') ADVANCE(285);
+      if (lookahead == 'n') ADVANCE(210);
       END_STATE();
     case 310:
-      if (lookahead == 'l') ADVANCE(177);
+      if (lookahead == 'l') ADVANCE(282);
       END_STATE();
     case 311:
-      if (lookahead == 'l') ADVANCE(251);
+      if (lookahead == 'l') ADVANCE(250);
       END_STATE();
     case 312:
-      if (lookahead == 'l') ADVANCE(252);
+      if (lookahead == 'l') ADVANCE(251);
       END_STATE();
     case 313:
-      if (lookahead == 'm') ADVANCE(359);
-      if (lookahead == 'n') ADVANCE(392);
+      if (lookahead == 'm') ADVANCE(360);
+      if (lookahead == 'n') ADVANCE(391);
       END_STATE();
     case 314:
-      if (lookahead == 'm') ADVANCE(360);
+      if (lookahead == 'm') ADVANCE(361);
       END_STATE();
     case 315:
-      if (lookahead == 'm') ADVANCE(276);
-      END_STATE();
-    case 316:
       if (lookahead == 'm') ADVANCE(366);
       END_STATE();
+    case 316:
+      if (lookahead == 'm') ADVANCE(277);
+      END_STATE();
     case 317:
-      if (lookahead == 'm') ADVANCE(230);
+      if (lookahead == 'm') ADVANCE(232);
       END_STATE();
     case 318:
-      if (lookahead == 'm') ADVANCE(249);
+      if (lookahead == 'm') ADVANCE(248);
       END_STATE();
     case 319:
-      if (lookahead == 'm') ADVANCE(250);
+      if (lookahead == 'm') ADVANCE(249);
       END_STATE();
     case 320:
-      if (lookahead == 'm') ADVANCE(367);
-      if (lookahead == 'n') ADVANCE(392);
+      if (lookahead == 'm') ADVANCE(368);
+      if (lookahead == 'n') ADVANCE(391);
       END_STATE();
     case 321:
-      if (lookahead == 'm') ADVANCE(368);
+      if (lookahead == 'm') ADVANCE(369);
       END_STATE();
     case 322:
-      if (lookahead == 'n') ADVANCE(188);
-      END_STATE();
-    case 323:
       if (lookahead == 'n') ADVANCE(187);
       END_STATE();
-    case 324:
-      if (lookahead == 'n') ADVANCE(723);
-      END_STATE();
-    case 325:
-      if (lookahead == 'n') ADVANCE(728);
-      END_STATE();
-    case 326:
-      if (lookahead == 'n') ADVANCE(729);
-      END_STATE();
-    case 327:
-      if (lookahead == 'n') ADVANCE(166);
-      END_STATE();
-    case 328:
-      if (lookahead == 'n') ADVANCE(168);
-      END_STATE();
-    case 329:
-      if (lookahead == 'n') ADVANCE(211);
-      END_STATE();
-    case 330:
-      if (lookahead == 'n') ADVANCE(205);
-      END_STATE();
-    case 331:
-      if (lookahead == 'n') ADVANCE(404);
-      END_STATE();
-    case 332:
+    case 323:
       if (lookahead == 'n') ADVANCE(186);
       END_STATE();
+    case 324:
+      if (lookahead == 'n') ADVANCE(727);
+      END_STATE();
+    case 325:
+      if (lookahead == 'n') ADVANCE(723);
+      END_STATE();
+    case 326:
+      if (lookahead == 'n') ADVANCE(728);
+      END_STATE();
+    case 327:
+      if (lookahead == 'n') ADVANCE(729);
+      END_STATE();
+    case 328:
+      if (lookahead == 'n') ADVANCE(165);
+      END_STATE();
+    case 329:
+      if (lookahead == 'n') ADVANCE(168);
+      END_STATE();
+    case 330:
+      if (lookahead == 'n') ADVANCE(210);
+      END_STATE();
+    case 331:
+      if (lookahead == 'n') ADVANCE(204);
+      END_STATE();
+    case 332:
+      if (lookahead == 'n') ADVANCE(406);
+      END_STATE();
     case 333:
-      if (lookahead == 'n') ADVANCE(396);
+      if (lookahead == 'n') ADVANCE(185);
       END_STATE();
     case 334:
-      if (lookahead == 'n') ADVANCE(288);
+      if (lookahead == 'n') ADVANCE(395);
       END_STATE();
     case 335:
-      if (lookahead == 'n') ADVANCE(175);
+      if (lookahead == 'n') ADVANCE(289);
       END_STATE();
     case 336:
-      if (lookahead == 'n') ADVANCE(409);
+      if (lookahead == 'n') ADVANCE(173);
       END_STATE();
     case 337:
-      if (lookahead == 'n') ADVANCE(411);
+      if (lookahead == 'n') ADVANCE(408);
       END_STATE();
     case 338:
-      if (lookahead == 'o') ADVANCE(314);
+      if (lookahead == 'n') ADVANCE(410);
       END_STATE();
     case 339:
-      if (lookahead == 'o') ADVANCE(210);
+      if (lookahead == 'o') ADVANCE(314);
       END_STATE();
     case 340:
-      if (lookahead == 'o') ADVANCE(419);
+      if (lookahead == 'o') ADVANCE(209);
       END_STATE();
     case 341:
-      if (lookahead == 'o') ADVANCE(364);
+      if (lookahead == 'o') ADVANCE(418);
       END_STATE();
     case 342:
-      if (lookahead == 'o') ADVANCE(376);
+      if (lookahead == 'o') ADVANCE(365);
       END_STATE();
     case 343:
-      if (lookahead == 'o') ADVANCE(334);
+      if (lookahead == 'o') ADVANCE(377);
       END_STATE();
     case 344:
-      if (lookahead == 'o') ADVANCE(372);
+      if (lookahead == 'o') ADVANCE(373);
       END_STATE();
     case 345:
-      if (lookahead == 'o') ADVANCE(292);
+      if (lookahead == 'o') ADVANCE(293);
       END_STATE();
     case 346:
-      if (lookahead == 'o') ADVANCE(208);
+      if (lookahead == 'o') ADVANCE(207);
       END_STATE();
     case 347:
-      if (lookahead == 'o') ADVANCE(324);
+      if (lookahead == 'o') ADVANCE(335);
       END_STATE();
     case 348:
-      if (lookahead == 'o') ADVANCE(362);
+      if (lookahead == 'o') ADVANCE(363);
       END_STATE();
     case 349:
       if (lookahead == 'o') ADVANCE(325);
       END_STATE();
     case 350:
-      if (lookahead == 'o') ADVANCE(293);
-      END_STATE();
-    case 351:
       if (lookahead == 'o') ADVANCE(294);
       END_STATE();
-    case 352:
+    case 351:
       if (lookahead == 'o') ADVANCE(326);
       END_STATE();
+    case 352:
+      if (lookahead == 'o') ADVANCE(295);
+      END_STATE();
     case 353:
-      if (lookahead == 'o') ADVANCE(350);
+      if (lookahead == 'o') ADVANCE(327);
       END_STATE();
     case 354:
-      if (lookahead == 'o') ADVANCE(401);
+      if (lookahead == 'o') ADVANCE(350);
       END_STATE();
     case 355:
-      if (lookahead == 'o') ADVANCE(189);
+      if (lookahead == 'o') ADVANCE(400);
       END_STATE();
     case 356:
-      if (lookahead == 'o') ADVANCE(191);
+      if (lookahead == 'o') ADVANCE(188);
       END_STATE();
     case 357:
-      if (lookahead == 'o') ADVANCE(335);
+      if (lookahead == 'o') ADVANCE(190);
       END_STATE();
     case 358:
-      if (lookahead == 'o') ADVANCE(413);
+      if (lookahead == 'o') ADVANCE(336);
       END_STATE();
     case 359:
-      if (lookahead == 'p') ADVANCE(300);
+      if (lookahead == 'o') ADVANCE(412);
       END_STATE();
     case 360:
-      if (lookahead == 'p') ADVANCE(170);
+      if (lookahead == 'p') ADVANCE(301);
       END_STATE();
     case 361:
-      if (lookahead == 'p') ADVANCE(353);
+      if (lookahead == 'p') ADVANCE(170);
       END_STATE();
     case 362:
-      if (lookahead == 'p') ADVANCE(247);
+      if (lookahead == 'p') ADVANCE(354);
       END_STATE();
     case 363:
-      if (lookahead == 'p') ADVANCE(247);
-      if (lookahead == 't') ADVANCE(240);
+      if (lookahead == 'p') ADVANCE(246);
       END_STATE();
     case 364:
-      if (lookahead == 'p') ADVANCE(247);
-      if (lookahead == 't') ADVANCE(356);
+      if (lookahead == 'p') ADVANCE(246);
+      if (lookahead == 't') ADVANCE(239);
       END_STATE();
     case 365:
-      if (lookahead == 'p') ADVANCE(410);
+      if (lookahead == 'p') ADVANCE(246);
+      if (lookahead == 't') ADVANCE(357);
       END_STATE();
     case 366:
       if (lookahead == 'p') ADVANCE(311);
       END_STATE();
     case 367:
-      if (lookahead == 'p') ADVANCE(299);
+      if (lookahead == 'p') ADVANCE(409);
       END_STATE();
     case 368:
-      if (lookahead == 'p') ADVANCE(312);
+      if (lookahead == 'p') ADVANCE(300);
       END_STATE();
     case 369:
-      if (lookahead == 'q') ADVANCE(416);
+      if (lookahead == 'p') ADVANCE(312);
       END_STATE();
     case 370:
-      if (lookahead == 'r') ADVANCE(354);
+      if (lookahead == 'q') ADVANCE(415);
       END_STATE();
     case 371:
-      if (lookahead == 'r') ADVANCE(262);
+      if (lookahead == 'r') ADVANCE(355);
       END_STATE();
     case 372:
-      if (lookahead == 'r') ADVANCE(741);
+      if (lookahead == 'r') ADVANCE(262);
       END_STATE();
     case 373:
+      if (lookahead == 'r') ADVANCE(741);
+      END_STATE();
+    case 374:
       if (lookahead == 'r') ADVANCE(274);
       if (lookahead == 'u') ADVANCE(180);
       END_STATE();
-    case 374:
+    case 375:
       if (lookahead == 'r') ADVANCE(273);
       if (lookahead == 'u') ADVANCE(180);
       END_STATE();
-    case 375:
-      if (lookahead == 'r') ADVANCE(340);
-      END_STATE();
     case 376:
-      if (lookahead == 'r') ADVANCE(246);
-      END_STATE();
-    case 377:
-      if (lookahead == 'r') ADVANCE(393);
-      END_STATE();
-    case 378:
-      if (lookahead == 'r') ADVANCE(343);
-      END_STATE();
-    case 379:
-      if (lookahead == 'r') ADVANCE(400);
-      END_STATE();
-    case 380:
       if (lookahead == 'r') ADVANCE(341);
       END_STATE();
+    case 377:
+      if (lookahead == 'r') ADVANCE(245);
+      END_STATE();
+    case 378:
+      if (lookahead == 'r') ADVANCE(392);
+      END_STATE();
+    case 379:
+      if (lookahead == 'r') ADVANCE(347);
+      END_STATE();
+    case 380:
+      if (lookahead == 'r') ADVANCE(398);
+      END_STATE();
     case 381:
-      if (lookahead == 'r') ADVANCE(235);
+      if (lookahead == 'r') ADVANCE(342);
       END_STATE();
     case 382:
-      if (lookahead == 'r') ADVANCE(348);
+      if (lookahead == 'r') ADVANCE(234);
       END_STATE();
     case 383:
-      if (lookahead == 'r') ADVANCE(358);
+      if (lookahead == 'r') ADVANCE(348);
       END_STATE();
     case 384:
-      if (lookahead == 's') ADVANCE(727);
+      if (lookahead == 'r') ADVANCE(359);
       END_STATE();
     case 385:
       if (lookahead == 's') ADVANCE(730);
@@ -14146,101 +14146,101 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == 's') ADVANCE(138);
       END_STATE();
     case 388:
-      if (lookahead == 's') ADVANCE(384);
-      END_STATE();
-    case 389:
       if (lookahead == 's') ADVANCE(269);
       END_STATE();
-    case 390:
+    case 389:
       if (lookahead == 's') ADVANCE(387);
       END_STATE();
+    case 390:
+      if (lookahead == 's') ADVANCE(230);
+      END_STATE();
     case 391:
-      if (lookahead == 's') ADVANCE(232);
+      if (lookahead == 't') ADVANCE(229);
       END_STATE();
     case 392:
-      if (lookahead == 't') ADVANCE(231);
-      END_STATE();
-    case 393:
       if (lookahead == 't') ADVANCE(714);
       END_STATE();
+    case 393:
+      if (lookahead == 't') ADVANCE(182);
+      END_STATE();
     case 394:
-      if (lookahead == 't') ADVANCE(183);
+      if (lookahead == 't') ADVANCE(343);
       END_STATE();
     case 395:
-      if (lookahead == 't') ADVANCE(342);
+      if (lookahead == 't') ADVANCE(264);
       END_STATE();
     case 396:
-      if (lookahead == 't') ADVANCE(265);
-      END_STATE();
-    case 397:
       if (lookahead == 't') ADVANCE(422);
       END_STATE();
+    case 397:
+      if (lookahead == 't') ADVANCE(265);
+      END_STATE();
     case 398:
-      if (lookahead == 't') ADVANCE(272);
-      END_STATE();
-    case 399:
-      if (lookahead == 't') ADVANCE(266);
-      END_STATE();
-    case 400:
       if (lookahead == 't') ADVANCE(423);
       END_STATE();
-    case 401:
-      if (lookahead == 't') ADVANCE(355);
+    case 399:
+      if (lookahead == 't') ADVANCE(272);
       END_STATE();
-    case 402:
-      if (lookahead == 't') ADVANCE(283);
-      END_STATE();
-    case 403:
-      if (lookahead == 't') ADVANCE(344);
-      END_STATE();
-    case 404:
-      if (lookahead == 't') ADVANCE(173);
-      END_STATE();
-    case 405:
-      if (lookahead == 't') ADVANCE(226);
-      END_STATE();
-    case 406:
-      if (lookahead == 't') ADVANCE(241);
-      END_STATE();
-    case 407:
-      if (lookahead == 't') ADVANCE(239);
-      END_STATE();
-    case 408:
-      if (lookahead == 't') ADVANCE(285);
-      END_STATE();
-    case 409:
-      if (lookahead == 't') ADVANCE(178);
-      END_STATE();
-    case 410:
-      if (lookahead == 't') ADVANCE(286);
-      END_STATE();
-    case 411:
-      if (lookahead == 't') ADVANCE(179);
-      END_STATE();
-    case 412:
-      if (lookahead == 't') ADVANCE(287);
-      END_STATE();
-    case 413:
+    case 400:
       if (lookahead == 't') ADVANCE(356);
       END_STATE();
+    case 401:
+      if (lookahead == 't') ADVANCE(344);
+      END_STATE();
+    case 402:
+      if (lookahead == 't') ADVANCE(284);
+      END_STATE();
+    case 403:
+      if (lookahead == 't') ADVANCE(225);
+      END_STATE();
+    case 404:
+      if (lookahead == 't') ADVANCE(240);
+      END_STATE();
+    case 405:
+      if (lookahead == 't') ADVANCE(238);
+      END_STATE();
+    case 406:
+      if (lookahead == 't') ADVANCE(175);
+      END_STATE();
+    case 407:
+      if (lookahead == 't') ADVANCE(286);
+      END_STATE();
+    case 408:
+      if (lookahead == 't') ADVANCE(177);
+      END_STATE();
+    case 409:
+      if (lookahead == 't') ADVANCE(287);
+      END_STATE();
+    case 410:
+      if (lookahead == 't') ADVANCE(178);
+      END_STATE();
+    case 411:
+      if (lookahead == 't') ADVANCE(288);
+      END_STATE();
+    case 412:
+      if (lookahead == 't') ADVANCE(357);
+      END_STATE();
+    case 413:
+      if (lookahead == 'u') ADVANCE(394);
+      END_STATE();
     case 414:
-      if (lookahead == 'u') ADVANCE(395);
+      if (lookahead == 'u') ADVANCE(394);
+      if (lookahead == 'v') ADVANCE(167);
       END_STATE();
     case 415:
-      if (lookahead == 'u') ADVANCE(395);
-      if (lookahead == 'v') ADVANCE(163);
+      if (lookahead == 'u') ADVANCE(291);
       END_STATE();
     case 416:
-      if (lookahead == 'u') ADVANCE(290);
+      if (lookahead == 'v') ADVANCE(167);
       END_STATE();
     case 417:
-      if (lookahead == 'v') ADVANCE(163);
+      if (lookahead == 'v') ADVANCE(174);
       END_STATE();
     case 418:
-      if (lookahead == 'v') ADVANCE(176);
+      if (lookahead == 'w') ADVANCE(740);
       END_STATE();
     case 419:
-      if (lookahead == 'w') ADVANCE(740);
+      if (lookahead == 'x') ADVANCE(276);
       END_STATE();
     case 420:
       if (lookahead == 'y') ADVANCE(737);
@@ -14255,16 +14255,16 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == 'y') ADVANCE(736);
       END_STATE();
     case 424:
-      if (lookahead == 'y') ADVANCE(327);
+      if (lookahead == 'y') ADVANCE(328);
       END_STATE();
     case 425:
-      if (lookahead == 'y') ADVANCE(333);
+      if (lookahead == 'y') ADVANCE(334);
       END_STATE();
     case 426:
-      if (lookahead == 'z') ADVANCE(222);
+      if (lookahead == 'z') ADVANCE(221);
       END_STATE();
     case 427:
-      if (lookahead == 'z') ADVANCE(227);
+      if (lookahead == 'z') ADVANCE(226);
       END_STATE();
     case 428:
       if (('0' <= lookahead && lookahead <= '9')) ADVANCE(626);
@@ -14599,8 +14599,8 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 467:
       ACCEPT_TOKEN(aux_sym_preproc_if_token1);
-      if (lookahead == 'd') ADVANCE(233);
-      if (lookahead == 'n') ADVANCE(213);
+      if (lookahead == 'd') ADVANCE(231);
+      if (lookahead == 'n') ADVANCE(212);
       END_STATE();
     case 468:
       ACCEPT_TOKEN(aux_sym_preproc_if_token1);
@@ -14660,8 +14660,8 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 479:
       ACCEPT_TOKEN(aux_sym_preproc_elif_token1);
-      if (lookahead == 'd') ADVANCE(244);
-      if (lookahead == 'n') ADVANCE(214);
+      if (lookahead == 'd') ADVANCE(243);
+      if (lookahead == 'n') ADVANCE(213);
       END_STATE();
     case 480:
       ACCEPT_TOKEN(aux_sym_preproc_elif_token1);
@@ -15876,125 +15876,135 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
     case 648:
       ACCEPT_TOKEN(anon_sym_AT);
       ADVANCE_MAP(
-        'a', 415,
-        'c', 165,
+        'a', 414,
+        'c', 164,
         'd', 424,
         'e', 322,
-        'f', 289,
+        'f', 290,
         'i', 313,
-        'p', 370,
-        's', 216,
-        't', 267,
+        'm', 268,
+        'p', 371,
+        's', 215,
+        't', 266,
       );
       END_STATE();
     case 649:
       ACCEPT_TOKEN(anon_sym_AT);
       ADVANCE_MAP(
-        'a', 415,
-        'c', 165,
+        'a', 414,
+        'c', 164,
         'e', 322,
-        'f', 289,
+        'f', 290,
         'i', 313,
-        'p', 370,
-        's', 217,
-        't', 267,
+        'm', 268,
+        'p', 371,
+        's', 216,
+        't', 266,
       );
       END_STATE();
     case 650:
       ACCEPT_TOKEN(anon_sym_AT);
-      if (lookahead == 'a') ADVANCE(415);
-      if (lookahead == 'c') ADVANCE(165);
-      if (lookahead == 'e') ADVANCE(322);
-      if (lookahead == 'f') ADVANCE(289);
-      if (lookahead == 'i') ADVANCE(313);
-      if (lookahead == 'p') ADVANCE(370);
-      if (lookahead == 's') ADVANCE(215);
+      ADVANCE_MAP(
+        'a', 414,
+        'c', 164,
+        'e', 322,
+        'f', 290,
+        'i', 313,
+        'm', 268,
+        'p', 371,
+        's', 214,
+      );
       END_STATE();
     case 651:
       ACCEPT_TOKEN(anon_sym_AT);
-      if (lookahead == 'a') ADVANCE(415);
-      if (lookahead == 'c') ADVANCE(164);
+      if (lookahead == 'a') ADVANCE(414);
+      if (lookahead == 'c') ADVANCE(163);
       if (lookahead == 'e') ADVANCE(322);
-      if (lookahead == 'f') ADVANCE(289);
-      if (lookahead == 's') ADVANCE(217);
-      if (lookahead == 't') ADVANCE(267);
+      if (lookahead == 'f') ADVANCE(290);
+      if (lookahead == 's') ADVANCE(216);
+      if (lookahead == 't') ADVANCE(266);
       END_STATE();
     case 652:
       ACCEPT_TOKEN(anon_sym_AT);
       ADVANCE_MAP(
-        'a', 415,
-        'c', 338,
+        'a', 414,
+        'c', 339,
         'd', 424,
         'e', 322,
         'i', 313,
-        'p', 370,
-        's', 216,
-        't', 267,
+        'm', 268,
+        'p', 371,
+        's', 215,
+        't', 266,
       );
       END_STATE();
     case 653:
       ACCEPT_TOKEN(anon_sym_AT);
-      if (lookahead == 'a') ADVANCE(415);
-      if (lookahead == 'c') ADVANCE(338);
-      if (lookahead == 'e') ADVANCE(322);
-      if (lookahead == 'i') ADVANCE(313);
-      if (lookahead == 'p') ADVANCE(370);
-      if (lookahead == 's') ADVANCE(217);
-      if (lookahead == 't') ADVANCE(267);
+      ADVANCE_MAP(
+        'a', 414,
+        'c', 339,
+        'e', 322,
+        'i', 313,
+        'm', 268,
+        'p', 371,
+        's', 216,
+        't', 266,
+      );
       END_STATE();
     case 654:
       ACCEPT_TOKEN(anon_sym_AT);
-      if (lookahead == 'a') ADVANCE(415);
-      if (lookahead == 'c') ADVANCE(338);
+      if (lookahead == 'a') ADVANCE(414);
+      if (lookahead == 'c') ADVANCE(339);
       if (lookahead == 'e') ADVANCE(322);
       if (lookahead == 'i') ADVANCE(313);
-      if (lookahead == 'p') ADVANCE(370);
-      if (lookahead == 's') ADVANCE(215);
+      if (lookahead == 'm') ADVANCE(268);
+      if (lookahead == 'p') ADVANCE(371);
+      if (lookahead == 's') ADVANCE(214);
       END_STATE();
     case 655:
       ACCEPT_TOKEN(anon_sym_AT);
-      if (lookahead == 'a') ADVANCE(415);
+      if (lookahead == 'a') ADVANCE(414);
       if (lookahead == 'e') ADVANCE(322);
       if (lookahead == 'i') ADVANCE(320);
-      if (lookahead == 'p') ADVANCE(383);
-      if (lookahead == 's') ADVANCE(217);
-      if (lookahead == 't') ADVANCE(267);
+      if (lookahead == 'p') ADVANCE(384);
+      if (lookahead == 's') ADVANCE(216);
+      if (lookahead == 't') ADVANCE(266);
       END_STATE();
     case 656:
       ACCEPT_TOKEN(anon_sym_AT);
-      if (lookahead == 'a') ADVANCE(415);
+      if (lookahead == 'a') ADVANCE(414);
       if (lookahead == 'e') ADVANCE(322);
-      if (lookahead == 's') ADVANCE(217);
-      if (lookahead == 't') ADVANCE(267);
+      if (lookahead == 's') ADVANCE(216);
+      if (lookahead == 't') ADVANCE(266);
       END_STATE();
     case 657:
       ACCEPT_TOKEN(anon_sym_AT);
-      if (lookahead == 'a') ADVANCE(415);
+      if (lookahead == 'a') ADVANCE(414);
       if (lookahead == 'e') ADVANCE(322);
-      if (lookahead == 's') ADVANCE(215);
+      if (lookahead == 's') ADVANCE(214);
       END_STATE();
     case 658:
       ACCEPT_TOKEN(anon_sym_AT);
-      if (lookahead == 'a') ADVANCE(417);
+      if (lookahead == 'a') ADVANCE(416);
       if (lookahead == 'e') ADVANCE(322);
       if (lookahead == 'i') ADVANCE(320);
-      if (lookahead == 'p') ADVANCE(383);
-      if (lookahead == 's') ADVANCE(215);
+      if (lookahead == 'p') ADVANCE(384);
+      if (lookahead == 's') ADVANCE(214);
       END_STATE();
     case 659:
       ACCEPT_TOKEN(anon_sym_AT);
-      if (lookahead == 'a') ADVANCE(417);
+      if (lookahead == 'a') ADVANCE(416);
       if (lookahead == 'e') ADVANCE(322);
-      if (lookahead == 's') ADVANCE(215);
+      if (lookahead == 's') ADVANCE(214);
       END_STATE();
     case 660:
       ACCEPT_TOKEN(anon_sym_AT);
-      if (lookahead == 'a') ADVANCE(414);
+      if (lookahead == 'a') ADVANCE(413);
       END_STATE();
     case 661:
       ACCEPT_TOKEN(anon_sym_AT);
       if (lookahead == 'i') ADVANCE(320);
-      if (lookahead == 'p') ADVANCE(383);
+      if (lookahead == 'p') ADVANCE(384);
       END_STATE();
     case 662:
       ACCEPT_TOKEN(anon_sym_DQUOTE);
@@ -16317,7 +16327,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == 'i') ADVANCE(518);
       if (lookahead == 'u') ADVANCE(536);
       if (lookahead == '\t' ||
-          lookahead == ' ') ADVANCE(195);
+          lookahead == ' ') ADVANCE(194);
       if (('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(543);
@@ -16329,7 +16339,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == 'i') ADVANCE(518);
       if (lookahead == 'u') ADVANCE(536);
       if (lookahead == '\t' ||
-          lookahead == ' ') ADVANCE(197);
+          lookahead == ' ') ADVANCE(196);
       if (('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(543);
@@ -16341,7 +16351,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == 'i') ADVANCE(518);
       if (lookahead == 'u') ADVANCE(536);
       if (lookahead == '\t' ||
-          lookahead == ' ') ADVANCE(199);
+          lookahead == ' ') ADVANCE(198);
       if (('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(543);
@@ -16352,7 +16362,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == 'i') ADVANCE(518);
       if (lookahead == 'u') ADVANCE(536);
       if (lookahead == '\t' ||
-          lookahead == ' ') ADVANCE(201);
+          lookahead == ' ') ADVANCE(200);
       if (('0' <= lookahead && lookahead <= '9') ||
           ('A' <= lookahead && lookahead <= 'Z') ||
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(543);
@@ -16362,8 +16372,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       END_STATE();
     case 720:
       ACCEPT_TOKEN(anon_sym_ATprotocol);
-      if (lookahead == 'c') ADVANCE(306);
-      if (lookahead == 'i') ADVANCE(316);
+      if (lookahead == 'i') ADVANCE(315);
       END_STATE();
     case 721:
       ACCEPT_TOKEN(anon_sym_ATend);
@@ -16384,7 +16393,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       ACCEPT_TOKEN(anon_sym_ATpublic);
       END_STATE();
     case 727:
-      ACCEPT_TOKEN(anon_sym_ATprotocolclass);
+      ACCEPT_TOKEN(anon_sym_ATmixin);
       END_STATE();
     case 728:
       ACCEPT_TOKEN(anon_sym_ATprotocolimplementation);
@@ -27541,7 +27550,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_class] = ACTIONS(1),
     [anon_sym_ATinterface] = ACTIONS(1),
     [anon_sym_ATimplementation] = ACTIONS(1),
-    [anon_sym_ATprotocolclass] = ACTIONS(1),
+    [anon_sym_ATmixin] = ACTIONS(1),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1),
     [anon_sym_ATsynthesize] = ACTIONS(1),
@@ -27652,8 +27661,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(120),
     [sym__class_implementation_header] = STATE(1104),
     [sym_protocol_declaration] = STATE(120),
-    [sym_protocolclass_forward_declaration] = STATE(120),
-    [sym_protocolclass_declaration] = STATE(120),
+    [sym_mixin_forward_declaration] = STATE(120),
+    [sym_mixin_declaration] = STATE(120),
     [sym_protocolimplementation_definition] = STATE(120),
     [sym_compatibility_alias_declaration] = STATE(120),
     [sym_selector_expression] = STATE(4180),
@@ -27848,7 +27857,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(127),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(133),
+    [anon_sym_ATmixin] = ACTIONS(133),
     [anon_sym_ATprotocolimplementation] = ACTIONS(135),
     [anon_sym_ATcompatibility_alias] = ACTIONS(137),
     [anon_sym_ATselector] = ACTIONS(139),
@@ -27946,8 +27955,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(22),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(22),
-    [sym_protocolclass_forward_declaration] = STATE(22),
-    [sym_protocolclass_declaration] = STATE(22),
+    [sym_mixin_forward_declaration] = STATE(22),
+    [sym_mixin_declaration] = STATE(22),
     [sym_protocolimplementation_definition] = STATE(22),
     [sym_compatibility_alias_declaration] = STATE(22),
     [sym_property_implementation] = STATE(22),
@@ -28151,7 +28160,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -28255,8 +28264,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(22),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(22),
-    [sym_protocolclass_forward_declaration] = STATE(22),
-    [sym_protocolclass_declaration] = STATE(22),
+    [sym_mixin_forward_declaration] = STATE(22),
+    [sym_mixin_declaration] = STATE(22),
     [sym_protocolimplementation_definition] = STATE(22),
     [sym_compatibility_alias_declaration] = STATE(22),
     [sym_property_implementation] = STATE(22),
@@ -28460,7 +28469,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -28564,8 +28573,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(5),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(5),
-    [sym_protocolclass_forward_declaration] = STATE(5),
-    [sym_protocolclass_declaration] = STATE(5),
+    [sym_mixin_forward_declaration] = STATE(5),
+    [sym_mixin_declaration] = STATE(5),
     [sym_protocolimplementation_definition] = STATE(5),
     [sym_compatibility_alias_declaration] = STATE(5),
     [sym_property_implementation] = STATE(5),
@@ -28769,7 +28778,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -28873,8 +28882,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(22),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(22),
-    [sym_protocolclass_forward_declaration] = STATE(22),
-    [sym_protocolclass_declaration] = STATE(22),
+    [sym_mixin_forward_declaration] = STATE(22),
+    [sym_mixin_declaration] = STATE(22),
     [sym_protocolimplementation_definition] = STATE(22),
     [sym_compatibility_alias_declaration] = STATE(22),
     [sym_property_implementation] = STATE(22),
@@ -29078,7 +29087,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -29182,8 +29191,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(7),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(7),
-    [sym_protocolclass_forward_declaration] = STATE(7),
-    [sym_protocolclass_declaration] = STATE(7),
+    [sym_mixin_forward_declaration] = STATE(7),
+    [sym_mixin_declaration] = STATE(7),
     [sym_protocolimplementation_definition] = STATE(7),
     [sym_compatibility_alias_declaration] = STATE(7),
     [sym_property_implementation] = STATE(7),
@@ -29387,7 +29396,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -29491,8 +29500,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(22),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(22),
-    [sym_protocolclass_forward_declaration] = STATE(22),
-    [sym_protocolclass_declaration] = STATE(22),
+    [sym_mixin_forward_declaration] = STATE(22),
+    [sym_mixin_declaration] = STATE(22),
     [sym_protocolimplementation_definition] = STATE(22),
     [sym_compatibility_alias_declaration] = STATE(22),
     [sym_property_implementation] = STATE(22),
@@ -29696,7 +29705,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -29800,8 +29809,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(9),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(9),
-    [sym_protocolclass_forward_declaration] = STATE(9),
-    [sym_protocolclass_declaration] = STATE(9),
+    [sym_mixin_forward_declaration] = STATE(9),
+    [sym_mixin_declaration] = STATE(9),
     [sym_protocolimplementation_definition] = STATE(9),
     [sym_compatibility_alias_declaration] = STATE(9),
     [sym_property_implementation] = STATE(9),
@@ -30005,7 +30014,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -30109,8 +30118,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(22),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(22),
-    [sym_protocolclass_forward_declaration] = STATE(22),
-    [sym_protocolclass_declaration] = STATE(22),
+    [sym_mixin_forward_declaration] = STATE(22),
+    [sym_mixin_declaration] = STATE(22),
     [sym_protocolimplementation_definition] = STATE(22),
     [sym_compatibility_alias_declaration] = STATE(22),
     [sym_property_implementation] = STATE(22),
@@ -30314,7 +30323,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -30418,8 +30427,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(11),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(11),
-    [sym_protocolclass_forward_declaration] = STATE(11),
-    [sym_protocolclass_declaration] = STATE(11),
+    [sym_mixin_forward_declaration] = STATE(11),
+    [sym_mixin_declaration] = STATE(11),
     [sym_protocolimplementation_definition] = STATE(11),
     [sym_compatibility_alias_declaration] = STATE(11),
     [sym_property_implementation] = STATE(11),
@@ -30623,7 +30632,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -30727,8 +30736,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(22),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(22),
-    [sym_protocolclass_forward_declaration] = STATE(22),
-    [sym_protocolclass_declaration] = STATE(22),
+    [sym_mixin_forward_declaration] = STATE(22),
+    [sym_mixin_declaration] = STATE(22),
     [sym_protocolimplementation_definition] = STATE(22),
     [sym_compatibility_alias_declaration] = STATE(22),
     [sym_property_implementation] = STATE(22),
@@ -30932,7 +30941,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -31036,8 +31045,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(3),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(3),
-    [sym_protocolclass_forward_declaration] = STATE(3),
-    [sym_protocolclass_declaration] = STATE(3),
+    [sym_mixin_forward_declaration] = STATE(3),
+    [sym_mixin_declaration] = STATE(3),
     [sym_protocolimplementation_definition] = STATE(3),
     [sym_compatibility_alias_declaration] = STATE(3),
     [sym_property_implementation] = STATE(3),
@@ -31241,7 +31250,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -31345,8 +31354,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(14),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(14),
-    [sym_protocolclass_forward_declaration] = STATE(14),
-    [sym_protocolclass_declaration] = STATE(14),
+    [sym_mixin_forward_declaration] = STATE(14),
+    [sym_mixin_declaration] = STATE(14),
     [sym_protocolimplementation_definition] = STATE(14),
     [sym_compatibility_alias_declaration] = STATE(14),
     [sym_property_implementation] = STATE(14),
@@ -31550,7 +31559,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -31654,8 +31663,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(22),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(22),
-    [sym_protocolclass_forward_declaration] = STATE(22),
-    [sym_protocolclass_declaration] = STATE(22),
+    [sym_mixin_forward_declaration] = STATE(22),
+    [sym_mixin_declaration] = STATE(22),
     [sym_protocolimplementation_definition] = STATE(22),
     [sym_compatibility_alias_declaration] = STATE(22),
     [sym_property_implementation] = STATE(22),
@@ -31859,7 +31868,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -31963,8 +31972,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(16),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(16),
-    [sym_protocolclass_forward_declaration] = STATE(16),
-    [sym_protocolclass_declaration] = STATE(16),
+    [sym_mixin_forward_declaration] = STATE(16),
+    [sym_mixin_declaration] = STATE(16),
     [sym_protocolimplementation_definition] = STATE(16),
     [sym_compatibility_alias_declaration] = STATE(16),
     [sym_property_implementation] = STATE(16),
@@ -32168,7 +32177,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -32272,8 +32281,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(22),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(22),
-    [sym_protocolclass_forward_declaration] = STATE(22),
-    [sym_protocolclass_declaration] = STATE(22),
+    [sym_mixin_forward_declaration] = STATE(22),
+    [sym_mixin_declaration] = STATE(22),
     [sym_protocolimplementation_definition] = STATE(22),
     [sym_compatibility_alias_declaration] = STATE(22),
     [sym_property_implementation] = STATE(22),
@@ -32477,7 +32486,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -32581,8 +32590,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(18),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(18),
-    [sym_protocolclass_forward_declaration] = STATE(18),
-    [sym_protocolclass_declaration] = STATE(18),
+    [sym_mixin_forward_declaration] = STATE(18),
+    [sym_mixin_declaration] = STATE(18),
     [sym_protocolimplementation_definition] = STATE(18),
     [sym_compatibility_alias_declaration] = STATE(18),
     [sym_property_implementation] = STATE(18),
@@ -32786,7 +32795,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -32890,8 +32899,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(22),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(22),
-    [sym_protocolclass_forward_declaration] = STATE(22),
-    [sym_protocolclass_declaration] = STATE(22),
+    [sym_mixin_forward_declaration] = STATE(22),
+    [sym_mixin_declaration] = STATE(22),
     [sym_protocolimplementation_definition] = STATE(22),
     [sym_compatibility_alias_declaration] = STATE(22),
     [sym_property_implementation] = STATE(22),
@@ -33095,7 +33104,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -33199,8 +33208,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(2),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(2),
-    [sym_protocolclass_forward_declaration] = STATE(2),
-    [sym_protocolclass_declaration] = STATE(2),
+    [sym_mixin_forward_declaration] = STATE(2),
+    [sym_mixin_declaration] = STATE(2),
     [sym_protocolimplementation_definition] = STATE(2),
     [sym_compatibility_alias_declaration] = STATE(2),
     [sym_property_implementation] = STATE(2),
@@ -33404,7 +33413,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(229),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(231),
+    [anon_sym_ATmixin] = ACTIONS(231),
     [anon_sym_ATprotocolimplementation] = ACTIONS(233),
     [anon_sym_ATcompatibility_alias] = ACTIONS(235),
     [anon_sym_ATsynthesize] = ACTIONS(237),
@@ -33507,8 +33516,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(37),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(37),
-    [sym_protocolclass_forward_declaration] = STATE(37),
-    [sym_protocolclass_declaration] = STATE(37),
+    [sym_mixin_forward_declaration] = STATE(37),
+    [sym_mixin_declaration] = STATE(37),
     [sym_protocolimplementation_definition] = STATE(37),
     [sym_compatibility_alias_declaration] = STATE(37),
     [sym_property_implementation] = STATE(37),
@@ -33710,7 +33719,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -33813,8 +33822,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(23),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(23),
-    [sym_protocolclass_forward_declaration] = STATE(23),
-    [sym_protocolclass_declaration] = STATE(23),
+    [sym_mixin_forward_declaration] = STATE(23),
+    [sym_mixin_declaration] = STATE(23),
     [sym_protocolimplementation_definition] = STATE(23),
     [sym_compatibility_alias_declaration] = STATE(23),
     [sym_property_implementation] = STATE(23),
@@ -34016,7 +34025,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -34117,8 +34126,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(22),
     [sym__class_implementation_header] = STATE(1101),
     [sym_protocol_declaration] = STATE(22),
-    [sym_protocolclass_forward_declaration] = STATE(22),
-    [sym_protocolclass_declaration] = STATE(22),
+    [sym_mixin_forward_declaration] = STATE(22),
+    [sym_mixin_declaration] = STATE(22),
     [sym_protocolimplementation_definition] = STATE(22),
     [sym_compatibility_alias_declaration] = STATE(22),
     [sym_property_implementation] = STATE(22),
@@ -34322,7 +34331,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(552),
     [anon_sym_ATinterface] = ACTIONS(555),
     [anon_sym_ATimplementation] = ACTIONS(558),
-    [anon_sym_ATprotocolclass] = ACTIONS(561),
+    [anon_sym_ATmixin] = ACTIONS(561),
     [anon_sym_ATprotocolimplementation] = ACTIONS(564),
     [anon_sym_ATcompatibility_alias] = ACTIONS(567),
     [anon_sym_ATsynthesize] = ACTIONS(570),
@@ -34425,8 +34434,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(37),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(37),
-    [sym_protocolclass_forward_declaration] = STATE(37),
-    [sym_protocolclass_declaration] = STATE(37),
+    [sym_mixin_forward_declaration] = STATE(37),
+    [sym_mixin_declaration] = STATE(37),
     [sym_protocolimplementation_definition] = STATE(37),
     [sym_compatibility_alias_declaration] = STATE(37),
     [sym_property_implementation] = STATE(37),
@@ -34628,7 +34637,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -34731,8 +34740,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(35),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(35),
-    [sym_protocolclass_forward_declaration] = STATE(35),
-    [sym_protocolclass_declaration] = STATE(35),
+    [sym_mixin_forward_declaration] = STATE(35),
+    [sym_mixin_declaration] = STATE(35),
     [sym_protocolimplementation_definition] = STATE(35),
     [sym_compatibility_alias_declaration] = STATE(35),
     [sym_property_implementation] = STATE(35),
@@ -34934,7 +34943,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -35037,8 +35046,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(27),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(27),
-    [sym_protocolclass_forward_declaration] = STATE(27),
-    [sym_protocolclass_declaration] = STATE(27),
+    [sym_mixin_forward_declaration] = STATE(27),
+    [sym_mixin_declaration] = STATE(27),
     [sym_protocolimplementation_definition] = STATE(27),
     [sym_compatibility_alias_declaration] = STATE(27),
     [sym_property_implementation] = STATE(27),
@@ -35240,7 +35249,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -35343,8 +35352,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(30),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(30),
-    [sym_protocolclass_forward_declaration] = STATE(30),
-    [sym_protocolclass_declaration] = STATE(30),
+    [sym_mixin_forward_declaration] = STATE(30),
+    [sym_mixin_declaration] = STATE(30),
     [sym_protocolimplementation_definition] = STATE(30),
     [sym_compatibility_alias_declaration] = STATE(30),
     [sym_property_implementation] = STATE(30),
@@ -35546,7 +35555,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -35649,8 +35658,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(37),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(37),
-    [sym_protocolclass_forward_declaration] = STATE(37),
-    [sym_protocolclass_declaration] = STATE(37),
+    [sym_mixin_forward_declaration] = STATE(37),
+    [sym_mixin_declaration] = STATE(37),
     [sym_protocolimplementation_definition] = STATE(37),
     [sym_compatibility_alias_declaration] = STATE(37),
     [sym_property_implementation] = STATE(37),
@@ -35852,7 +35861,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -35955,8 +35964,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(37),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(37),
-    [sym_protocolclass_forward_declaration] = STATE(37),
-    [sym_protocolclass_declaration] = STATE(37),
+    [sym_mixin_forward_declaration] = STATE(37),
+    [sym_mixin_declaration] = STATE(37),
     [sym_protocolimplementation_definition] = STATE(37),
     [sym_compatibility_alias_declaration] = STATE(37),
     [sym_property_implementation] = STATE(37),
@@ -36158,7 +36167,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -36261,8 +36270,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(20),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(20),
-    [sym_protocolclass_forward_declaration] = STATE(20),
-    [sym_protocolclass_declaration] = STATE(20),
+    [sym_mixin_forward_declaration] = STATE(20),
+    [sym_mixin_declaration] = STATE(20),
     [sym_protocolimplementation_definition] = STATE(20),
     [sym_compatibility_alias_declaration] = STATE(20),
     [sym_property_implementation] = STATE(20),
@@ -36464,7 +36473,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -36567,8 +36576,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(37),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(37),
-    [sym_protocolclass_forward_declaration] = STATE(37),
-    [sym_protocolclass_declaration] = STATE(37),
+    [sym_mixin_forward_declaration] = STATE(37),
+    [sym_mixin_declaration] = STATE(37),
     [sym_protocolimplementation_definition] = STATE(37),
     [sym_compatibility_alias_declaration] = STATE(37),
     [sym_property_implementation] = STATE(37),
@@ -36770,7 +36779,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -36873,8 +36882,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(33),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(33),
-    [sym_protocolclass_forward_declaration] = STATE(33),
-    [sym_protocolclass_declaration] = STATE(33),
+    [sym_mixin_forward_declaration] = STATE(33),
+    [sym_mixin_declaration] = STATE(33),
     [sym_protocolimplementation_definition] = STATE(33),
     [sym_compatibility_alias_declaration] = STATE(33),
     [sym_property_implementation] = STATE(33),
@@ -37076,7 +37085,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -37179,8 +37188,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(37),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(37),
-    [sym_protocolclass_forward_declaration] = STATE(37),
-    [sym_protocolclass_declaration] = STATE(37),
+    [sym_mixin_forward_declaration] = STATE(37),
+    [sym_mixin_declaration] = STATE(37),
     [sym_protocolimplementation_definition] = STATE(37),
     [sym_compatibility_alias_declaration] = STATE(37),
     [sym_property_implementation] = STATE(37),
@@ -37382,7 +37391,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -37485,8 +37494,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(37),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(37),
-    [sym_protocolclass_forward_declaration] = STATE(37),
-    [sym_protocolclass_declaration] = STATE(37),
+    [sym_mixin_forward_declaration] = STATE(37),
+    [sym_mixin_declaration] = STATE(37),
     [sym_protocolimplementation_definition] = STATE(37),
     [sym_compatibility_alias_declaration] = STATE(37),
     [sym_property_implementation] = STATE(37),
@@ -37688,7 +37697,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -37791,8 +37800,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(32),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(32),
-    [sym_protocolclass_forward_declaration] = STATE(32),
-    [sym_protocolclass_declaration] = STATE(32),
+    [sym_mixin_forward_declaration] = STATE(32),
+    [sym_mixin_declaration] = STATE(32),
     [sym_protocolimplementation_definition] = STATE(32),
     [sym_compatibility_alias_declaration] = STATE(32),
     [sym_property_implementation] = STATE(32),
@@ -37994,7 +38003,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -38097,8 +38106,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(37),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(37),
-    [sym_protocolclass_forward_declaration] = STATE(37),
-    [sym_protocolclass_declaration] = STATE(37),
+    [sym_mixin_forward_declaration] = STATE(37),
+    [sym_mixin_declaration] = STATE(37),
     [sym_protocolimplementation_definition] = STATE(37),
     [sym_compatibility_alias_declaration] = STATE(37),
     [sym_property_implementation] = STATE(37),
@@ -38300,7 +38309,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -38403,8 +38412,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(28),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(28),
-    [sym_protocolclass_forward_declaration] = STATE(28),
-    [sym_protocolclass_declaration] = STATE(28),
+    [sym_mixin_forward_declaration] = STATE(28),
+    [sym_mixin_declaration] = STATE(28),
     [sym_protocolimplementation_definition] = STATE(28),
     [sym_compatibility_alias_declaration] = STATE(28),
     [sym_property_implementation] = STATE(28),
@@ -38606,7 +38615,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(345),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(347),
+    [anon_sym_ATmixin] = ACTIONS(347),
     [anon_sym_ATprotocolimplementation] = ACTIONS(349),
     [anon_sym_ATcompatibility_alias] = ACTIONS(351),
     [anon_sym_ATsynthesize] = ACTIONS(353),
@@ -38707,8 +38716,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(37),
     [sym__class_implementation_header] = STATE(1105),
     [sym_protocol_declaration] = STATE(37),
-    [sym_protocolclass_forward_declaration] = STATE(37),
-    [sym_protocolclass_declaration] = STATE(37),
+    [sym_mixin_forward_declaration] = STATE(37),
+    [sym_mixin_declaration] = STATE(37),
     [sym_protocolimplementation_definition] = STATE(37),
     [sym_compatibility_alias_declaration] = STATE(37),
     [sym_property_implementation] = STATE(37),
@@ -38910,7 +38919,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(724),
     [anon_sym_ATinterface] = ACTIONS(555),
     [anon_sym_ATimplementation] = ACTIONS(558),
-    [anon_sym_ATprotocolclass] = ACTIONS(727),
+    [anon_sym_ATmixin] = ACTIONS(727),
     [anon_sym_ATprotocolimplementation] = ACTIONS(730),
     [anon_sym_ATcompatibility_alias] = ACTIONS(733),
     [anon_sym_ATsynthesize] = ACTIONS(736),
@@ -39011,8 +39020,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(39),
     [sym__class_implementation_header] = STATE(1103),
     [sym_protocol_declaration] = STATE(39),
-    [sym_protocolclass_forward_declaration] = STATE(39),
-    [sym_protocolclass_declaration] = STATE(39),
+    [sym_mixin_forward_declaration] = STATE(39),
+    [sym_mixin_declaration] = STATE(39),
     [sym_protocolimplementation_definition] = STATE(39),
     [sym_compatibility_alias_declaration] = STATE(39),
     [sym_property_implementation] = STATE(39),
@@ -39212,7 +39221,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(814),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(816),
+    [anon_sym_ATmixin] = ACTIONS(816),
     [anon_sym_ATprotocolimplementation] = ACTIONS(818),
     [anon_sym_ATcompatibility_alias] = ACTIONS(820),
     [anon_sym_ATsynthesize] = ACTIONS(822),
@@ -39313,8 +39322,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(40),
     [sym__class_implementation_header] = STATE(1103),
     [sym_protocol_declaration] = STATE(40),
-    [sym_protocolclass_forward_declaration] = STATE(40),
-    [sym_protocolclass_declaration] = STATE(40),
+    [sym_mixin_forward_declaration] = STATE(40),
+    [sym_mixin_declaration] = STATE(40),
     [sym_protocolimplementation_definition] = STATE(40),
     [sym_compatibility_alias_declaration] = STATE(40),
     [sym_property_implementation] = STATE(40),
@@ -39514,7 +39523,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(814),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(816),
+    [anon_sym_ATmixin] = ACTIONS(816),
     [anon_sym_ATprotocolimplementation] = ACTIONS(818),
     [anon_sym_ATcompatibility_alias] = ACTIONS(820),
     [anon_sym_ATsynthesize] = ACTIONS(822),
@@ -39615,8 +39624,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(40),
     [sym__class_implementation_header] = STATE(1103),
     [sym_protocol_declaration] = STATE(40),
-    [sym_protocolclass_forward_declaration] = STATE(40),
-    [sym_protocolclass_declaration] = STATE(40),
+    [sym_mixin_forward_declaration] = STATE(40),
+    [sym_mixin_declaration] = STATE(40),
     [sym_protocolimplementation_definition] = STATE(40),
     [sym_compatibility_alias_declaration] = STATE(40),
     [sym_property_implementation] = STATE(40),
@@ -39816,7 +39825,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(923),
     [anon_sym_ATinterface] = ACTIONS(555),
     [anon_sym_ATimplementation] = ACTIONS(558),
-    [anon_sym_ATprotocolclass] = ACTIONS(926),
+    [anon_sym_ATmixin] = ACTIONS(926),
     [anon_sym_ATprotocolimplementation] = ACTIONS(929),
     [anon_sym_ATcompatibility_alias] = ACTIONS(932),
     [anon_sym_ATsynthesize] = ACTIONS(935),
@@ -39917,8 +39926,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(110),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(110),
-    [sym_protocolclass_forward_declaration] = STATE(110),
-    [sym_protocolclass_declaration] = STATE(110),
+    [sym_mixin_forward_declaration] = STATE(110),
+    [sym_mixin_declaration] = STATE(110),
     [sym_protocolimplementation_definition] = STATE(110),
     [sym_compatibility_alias_declaration] = STATE(110),
     [sym_try_statement] = STATE(659),
@@ -40117,7 +40126,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -40216,8 +40225,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -40416,7 +40425,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -40515,8 +40524,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -40715,7 +40724,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -40814,8 +40823,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(47),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(47),
-    [sym_protocolclass_forward_declaration] = STATE(47),
-    [sym_protocolclass_declaration] = STATE(47),
+    [sym_mixin_forward_declaration] = STATE(47),
+    [sym_mixin_declaration] = STATE(47),
     [sym_protocolimplementation_definition] = STATE(47),
     [sym_compatibility_alias_declaration] = STATE(47),
     [sym_try_statement] = STATE(659),
@@ -41014,7 +41023,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -41113,8 +41122,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -41313,7 +41322,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -41412,8 +41421,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(42),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(42),
-    [sym_protocolclass_forward_declaration] = STATE(42),
-    [sym_protocolclass_declaration] = STATE(42),
+    [sym_mixin_forward_declaration] = STATE(42),
+    [sym_mixin_declaration] = STATE(42),
     [sym_protocolimplementation_definition] = STATE(42),
     [sym_compatibility_alias_declaration] = STATE(42),
     [sym_try_statement] = STATE(659),
@@ -41612,7 +41621,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -41711,8 +41720,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -41911,7 +41920,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -42010,8 +42019,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(49),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(49),
-    [sym_protocolclass_forward_declaration] = STATE(49),
-    [sym_protocolclass_declaration] = STATE(49),
+    [sym_mixin_forward_declaration] = STATE(49),
+    [sym_mixin_declaration] = STATE(49),
     [sym_protocolimplementation_definition] = STATE(49),
     [sym_compatibility_alias_declaration] = STATE(49),
     [sym_try_statement] = STATE(659),
@@ -42210,7 +42219,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -42309,8 +42318,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -42509,7 +42518,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -42608,8 +42617,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(54),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(54),
-    [sym_protocolclass_forward_declaration] = STATE(54),
-    [sym_protocolclass_declaration] = STATE(54),
+    [sym_mixin_forward_declaration] = STATE(54),
+    [sym_mixin_declaration] = STATE(54),
     [sym_protocolimplementation_definition] = STATE(54),
     [sym_compatibility_alias_declaration] = STATE(54),
     [sym_try_statement] = STATE(659),
@@ -42808,7 +42817,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -42907,8 +42916,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(52),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(52),
-    [sym_protocolclass_forward_declaration] = STATE(52),
-    [sym_protocolclass_declaration] = STATE(52),
+    [sym_mixin_forward_declaration] = STATE(52),
+    [sym_mixin_declaration] = STATE(52),
     [sym_protocolimplementation_definition] = STATE(52),
     [sym_compatibility_alias_declaration] = STATE(52),
     [sym_try_statement] = STATE(659),
@@ -43107,7 +43116,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -43206,8 +43215,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -43406,7 +43415,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -43505,8 +43514,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(55),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(55),
-    [sym_protocolclass_forward_declaration] = STATE(55),
-    [sym_protocolclass_declaration] = STATE(55),
+    [sym_mixin_forward_declaration] = STATE(55),
+    [sym_mixin_declaration] = STATE(55),
     [sym_protocolimplementation_definition] = STATE(55),
     [sym_compatibility_alias_declaration] = STATE(55),
     [sym_try_statement] = STATE(659),
@@ -43705,7 +43714,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -43804,8 +43813,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -44004,7 +44013,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -44103,8 +44112,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -44303,7 +44312,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -44402,8 +44411,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(57),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(57),
-    [sym_protocolclass_forward_declaration] = STATE(57),
-    [sym_protocolclass_declaration] = STATE(57),
+    [sym_mixin_forward_declaration] = STATE(57),
+    [sym_mixin_declaration] = STATE(57),
     [sym_protocolimplementation_definition] = STATE(57),
     [sym_compatibility_alias_declaration] = STATE(57),
     [sym_try_statement] = STATE(659),
@@ -44602,7 +44611,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -44701,8 +44710,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -44901,7 +44910,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -45000,8 +45009,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(60),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(60),
-    [sym_protocolclass_forward_declaration] = STATE(60),
-    [sym_protocolclass_declaration] = STATE(60),
+    [sym_mixin_forward_declaration] = STATE(60),
+    [sym_mixin_declaration] = STATE(60),
     [sym_protocolimplementation_definition] = STATE(60),
     [sym_compatibility_alias_declaration] = STATE(60),
     [sym_try_statement] = STATE(659),
@@ -45200,7 +45209,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -45299,8 +45308,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(61),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(61),
-    [sym_protocolclass_forward_declaration] = STATE(61),
-    [sym_protocolclass_declaration] = STATE(61),
+    [sym_mixin_forward_declaration] = STATE(61),
+    [sym_mixin_declaration] = STATE(61),
     [sym_protocolimplementation_definition] = STATE(61),
     [sym_compatibility_alias_declaration] = STATE(61),
     [sym_try_statement] = STATE(659),
@@ -45499,7 +45508,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -45598,8 +45607,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -45798,7 +45807,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -45897,8 +45906,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -46097,7 +46106,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -46196,8 +46205,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(63),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(63),
-    [sym_protocolclass_forward_declaration] = STATE(63),
-    [sym_protocolclass_declaration] = STATE(63),
+    [sym_mixin_forward_declaration] = STATE(63),
+    [sym_mixin_declaration] = STATE(63),
     [sym_protocolimplementation_definition] = STATE(63),
     [sym_compatibility_alias_declaration] = STATE(63),
     [sym_try_statement] = STATE(659),
@@ -46396,7 +46405,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -46495,8 +46504,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -46695,7 +46704,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -46794,8 +46803,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(66),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(66),
-    [sym_protocolclass_forward_declaration] = STATE(66),
-    [sym_protocolclass_declaration] = STATE(66),
+    [sym_mixin_forward_declaration] = STATE(66),
+    [sym_mixin_declaration] = STATE(66),
     [sym_protocolimplementation_definition] = STATE(66),
     [sym_compatibility_alias_declaration] = STATE(66),
     [sym_try_statement] = STATE(659),
@@ -46994,7 +47003,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -47093,8 +47102,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(67),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(67),
-    [sym_protocolclass_forward_declaration] = STATE(67),
-    [sym_protocolclass_declaration] = STATE(67),
+    [sym_mixin_forward_declaration] = STATE(67),
+    [sym_mixin_declaration] = STATE(67),
     [sym_protocolimplementation_definition] = STATE(67),
     [sym_compatibility_alias_declaration] = STATE(67),
     [sym_try_statement] = STATE(659),
@@ -47293,7 +47302,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -47392,8 +47401,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -47592,7 +47601,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -47691,8 +47700,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -47891,7 +47900,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -47990,8 +47999,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(69),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(69),
-    [sym_protocolclass_forward_declaration] = STATE(69),
-    [sym_protocolclass_declaration] = STATE(69),
+    [sym_mixin_forward_declaration] = STATE(69),
+    [sym_mixin_declaration] = STATE(69),
     [sym_protocolimplementation_definition] = STATE(69),
     [sym_compatibility_alias_declaration] = STATE(69),
     [sym_try_statement] = STATE(659),
@@ -48190,7 +48199,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -48289,8 +48298,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -48489,7 +48498,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -48588,8 +48597,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(71),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(71),
-    [sym_protocolclass_forward_declaration] = STATE(71),
-    [sym_protocolclass_declaration] = STATE(71),
+    [sym_mixin_forward_declaration] = STATE(71),
+    [sym_mixin_declaration] = STATE(71),
     [sym_protocolimplementation_definition] = STATE(71),
     [sym_compatibility_alias_declaration] = STATE(71),
     [sym_try_statement] = STATE(659),
@@ -48788,7 +48797,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -48887,8 +48896,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -49087,7 +49096,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -49186,8 +49195,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(73),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(73),
-    [sym_protocolclass_forward_declaration] = STATE(73),
-    [sym_protocolclass_declaration] = STATE(73),
+    [sym_mixin_forward_declaration] = STATE(73),
+    [sym_mixin_declaration] = STATE(73),
     [sym_protocolimplementation_definition] = STATE(73),
     [sym_compatibility_alias_declaration] = STATE(73),
     [sym_try_statement] = STATE(659),
@@ -49386,7 +49395,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -49485,8 +49494,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -49685,7 +49694,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -49784,8 +49793,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -49984,7 +49993,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -50083,8 +50092,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(77),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(77),
-    [sym_protocolclass_forward_declaration] = STATE(77),
-    [sym_protocolclass_declaration] = STATE(77),
+    [sym_mixin_forward_declaration] = STATE(77),
+    [sym_mixin_declaration] = STATE(77),
     [sym_protocolimplementation_definition] = STATE(77),
     [sym_compatibility_alias_declaration] = STATE(77),
     [sym_try_statement] = STATE(659),
@@ -50283,7 +50292,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -50382,8 +50391,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(82),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(82),
-    [sym_protocolclass_forward_declaration] = STATE(82),
-    [sym_protocolclass_declaration] = STATE(82),
+    [sym_mixin_forward_declaration] = STATE(82),
+    [sym_mixin_declaration] = STATE(82),
     [sym_protocolimplementation_definition] = STATE(82),
     [sym_compatibility_alias_declaration] = STATE(82),
     [sym_try_statement] = STATE(659),
@@ -50582,7 +50591,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -50681,8 +50690,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -50881,7 +50890,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -50980,8 +50989,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(80),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(80),
-    [sym_protocolclass_forward_declaration] = STATE(80),
-    [sym_protocolclass_declaration] = STATE(80),
+    [sym_mixin_forward_declaration] = STATE(80),
+    [sym_mixin_declaration] = STATE(80),
     [sym_protocolimplementation_definition] = STATE(80),
     [sym_compatibility_alias_declaration] = STATE(80),
     [sym_try_statement] = STATE(659),
@@ -51180,7 +51189,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -51279,8 +51288,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -51479,7 +51488,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1274),
     [anon_sym_ATinterface] = ACTIONS(1277),
     [anon_sym_ATimplementation] = ACTIONS(1280),
-    [anon_sym_ATprotocolclass] = ACTIONS(1283),
+    [anon_sym_ATmixin] = ACTIONS(1283),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1286),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1289),
     [anon_sym_ATtry] = ACTIONS(1292),
@@ -51578,8 +51587,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -51778,7 +51787,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -51877,8 +51886,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(83),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(83),
-    [sym_protocolclass_forward_declaration] = STATE(83),
-    [sym_protocolclass_declaration] = STATE(83),
+    [sym_mixin_forward_declaration] = STATE(83),
+    [sym_mixin_declaration] = STATE(83),
     [sym_protocolimplementation_definition] = STATE(83),
     [sym_compatibility_alias_declaration] = STATE(83),
     [sym_try_statement] = STATE(659),
@@ -52077,7 +52086,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -52176,8 +52185,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -52376,7 +52385,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -52475,8 +52484,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -52675,7 +52684,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -52774,8 +52783,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(86),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(86),
-    [sym_protocolclass_forward_declaration] = STATE(86),
-    [sym_protocolclass_declaration] = STATE(86),
+    [sym_mixin_forward_declaration] = STATE(86),
+    [sym_mixin_declaration] = STATE(86),
     [sym_protocolimplementation_definition] = STATE(86),
     [sym_compatibility_alias_declaration] = STATE(86),
     [sym_try_statement] = STATE(659),
@@ -52974,7 +52983,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -53073,8 +53082,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(45),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(45),
-    [sym_protocolclass_forward_declaration] = STATE(45),
-    [sym_protocolclass_declaration] = STATE(45),
+    [sym_mixin_forward_declaration] = STATE(45),
+    [sym_mixin_declaration] = STATE(45),
     [sym_protocolimplementation_definition] = STATE(45),
     [sym_compatibility_alias_declaration] = STATE(45),
     [sym_try_statement] = STATE(659),
@@ -53273,7 +53282,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -53372,8 +53381,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -53572,7 +53581,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -53671,8 +53680,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(88),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(88),
-    [sym_protocolclass_forward_declaration] = STATE(88),
-    [sym_protocolclass_declaration] = STATE(88),
+    [sym_mixin_forward_declaration] = STATE(88),
+    [sym_mixin_declaration] = STATE(88),
     [sym_protocolimplementation_definition] = STATE(88),
     [sym_compatibility_alias_declaration] = STATE(88),
     [sym_try_statement] = STATE(659),
@@ -53871,7 +53880,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -53970,8 +53979,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -54170,7 +54179,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -54269,8 +54278,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(90),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(90),
-    [sym_protocolclass_forward_declaration] = STATE(90),
-    [sym_protocolclass_declaration] = STATE(90),
+    [sym_mixin_forward_declaration] = STATE(90),
+    [sym_mixin_declaration] = STATE(90),
     [sym_protocolimplementation_definition] = STATE(90),
     [sym_compatibility_alias_declaration] = STATE(90),
     [sym_try_statement] = STATE(659),
@@ -54469,7 +54478,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -54568,8 +54577,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -54768,7 +54777,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -54867,8 +54876,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(92),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(92),
-    [sym_protocolclass_forward_declaration] = STATE(92),
-    [sym_protocolclass_declaration] = STATE(92),
+    [sym_mixin_forward_declaration] = STATE(92),
+    [sym_mixin_declaration] = STATE(92),
     [sym_protocolimplementation_definition] = STATE(92),
     [sym_compatibility_alias_declaration] = STATE(92),
     [sym_try_statement] = STATE(659),
@@ -55067,7 +55076,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -55166,8 +55175,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -55366,7 +55375,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -55465,8 +55474,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(94),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(94),
-    [sym_protocolclass_forward_declaration] = STATE(94),
-    [sym_protocolclass_declaration] = STATE(94),
+    [sym_mixin_forward_declaration] = STATE(94),
+    [sym_mixin_declaration] = STATE(94),
     [sym_protocolimplementation_definition] = STATE(94),
     [sym_compatibility_alias_declaration] = STATE(94),
     [sym_try_statement] = STATE(659),
@@ -55665,7 +55674,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -55764,8 +55773,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -55964,7 +55973,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -56063,8 +56072,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(96),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(96),
-    [sym_protocolclass_forward_declaration] = STATE(96),
-    [sym_protocolclass_declaration] = STATE(96),
+    [sym_mixin_forward_declaration] = STATE(96),
+    [sym_mixin_declaration] = STATE(96),
     [sym_protocolimplementation_definition] = STATE(96),
     [sym_compatibility_alias_declaration] = STATE(96),
     [sym_try_statement] = STATE(659),
@@ -56263,7 +56272,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -56362,8 +56371,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -56562,7 +56571,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -56661,8 +56670,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(98),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(98),
-    [sym_protocolclass_forward_declaration] = STATE(98),
-    [sym_protocolclass_declaration] = STATE(98),
+    [sym_mixin_forward_declaration] = STATE(98),
+    [sym_mixin_declaration] = STATE(98),
     [sym_protocolimplementation_definition] = STATE(98),
     [sym_compatibility_alias_declaration] = STATE(98),
     [sym_try_statement] = STATE(659),
@@ -56861,7 +56870,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -56960,8 +56969,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -57160,7 +57169,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -57259,8 +57268,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(100),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(100),
-    [sym_protocolclass_forward_declaration] = STATE(100),
-    [sym_protocolclass_declaration] = STATE(100),
+    [sym_mixin_forward_declaration] = STATE(100),
+    [sym_mixin_declaration] = STATE(100),
     [sym_protocolimplementation_definition] = STATE(100),
     [sym_compatibility_alias_declaration] = STATE(100),
     [sym_try_statement] = STATE(659),
@@ -57459,7 +57468,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -57558,8 +57567,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -57758,7 +57767,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -57857,8 +57866,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(102),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(102),
-    [sym_protocolclass_forward_declaration] = STATE(102),
-    [sym_protocolclass_declaration] = STATE(102),
+    [sym_mixin_forward_declaration] = STATE(102),
+    [sym_mixin_declaration] = STATE(102),
     [sym_protocolimplementation_definition] = STATE(102),
     [sym_compatibility_alias_declaration] = STATE(102),
     [sym_try_statement] = STATE(659),
@@ -58057,7 +58066,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -58156,8 +58165,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -58356,7 +58365,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -58455,8 +58464,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(104),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(104),
-    [sym_protocolclass_forward_declaration] = STATE(104),
-    [sym_protocolclass_declaration] = STATE(104),
+    [sym_mixin_forward_declaration] = STATE(104),
+    [sym_mixin_declaration] = STATE(104),
     [sym_protocolimplementation_definition] = STATE(104),
     [sym_compatibility_alias_declaration] = STATE(104),
     [sym_try_statement] = STATE(659),
@@ -58655,7 +58664,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -58754,8 +58763,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -58954,7 +58963,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -59053,8 +59062,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(106),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(106),
-    [sym_protocolclass_forward_declaration] = STATE(106),
-    [sym_protocolclass_declaration] = STATE(106),
+    [sym_mixin_forward_declaration] = STATE(106),
+    [sym_mixin_declaration] = STATE(106),
     [sym_protocolimplementation_definition] = STATE(106),
     [sym_compatibility_alias_declaration] = STATE(106),
     [sym_try_statement] = STATE(659),
@@ -59253,7 +59262,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -59352,8 +59361,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -59552,7 +59561,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -59651,8 +59660,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(108),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(108),
-    [sym_protocolclass_forward_declaration] = STATE(108),
-    [sym_protocolclass_declaration] = STATE(108),
+    [sym_mixin_forward_declaration] = STATE(108),
+    [sym_mixin_declaration] = STATE(108),
     [sym_protocolimplementation_definition] = STATE(108),
     [sym_compatibility_alias_declaration] = STATE(108),
     [sym_try_statement] = STATE(659),
@@ -59851,7 +59860,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -59950,8 +59959,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -60150,7 +60159,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -60249,8 +60258,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(43),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(43),
-    [sym_protocolclass_forward_declaration] = STATE(43),
-    [sym_protocolclass_declaration] = STATE(43),
+    [sym_mixin_forward_declaration] = STATE(43),
+    [sym_mixin_declaration] = STATE(43),
     [sym_protocolimplementation_definition] = STATE(43),
     [sym_compatibility_alias_declaration] = STATE(43),
     [sym_try_statement] = STATE(659),
@@ -60449,7 +60458,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -60548,8 +60557,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -60748,7 +60757,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -60847,8 +60856,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(112),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(112),
-    [sym_protocolclass_forward_declaration] = STATE(112),
-    [sym_protocolclass_declaration] = STATE(112),
+    [sym_mixin_forward_declaration] = STATE(112),
+    [sym_mixin_declaration] = STATE(112),
     [sym_protocolimplementation_definition] = STATE(112),
     [sym_compatibility_alias_declaration] = STATE(112),
     [sym_try_statement] = STATE(659),
@@ -61047,7 +61056,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -61146,8 +61155,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -61346,7 +61355,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -61445,8 +61454,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(114),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(114),
-    [sym_protocolclass_forward_declaration] = STATE(114),
-    [sym_protocolclass_declaration] = STATE(114),
+    [sym_mixin_forward_declaration] = STATE(114),
+    [sym_mixin_declaration] = STATE(114),
     [sym_protocolimplementation_definition] = STATE(114),
     [sym_compatibility_alias_declaration] = STATE(114),
     [sym_try_statement] = STATE(659),
@@ -61645,7 +61654,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -61744,8 +61753,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -61944,7 +61953,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -62043,8 +62052,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(116),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(116),
-    [sym_protocolclass_forward_declaration] = STATE(116),
-    [sym_protocolclass_declaration] = STATE(116),
+    [sym_mixin_forward_declaration] = STATE(116),
+    [sym_mixin_declaration] = STATE(116),
     [sym_protocolimplementation_definition] = STATE(116),
     [sym_compatibility_alias_declaration] = STATE(116),
     [sym_try_statement] = STATE(659),
@@ -62243,7 +62252,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -62342,8 +62351,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -62542,7 +62551,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -62641,8 +62650,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(118),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(118),
-    [sym_protocolclass_forward_declaration] = STATE(118),
-    [sym_protocolclass_declaration] = STATE(118),
+    [sym_mixin_forward_declaration] = STATE(118),
+    [sym_mixin_declaration] = STATE(118),
     [sym_protocolimplementation_definition] = STATE(118),
     [sym_compatibility_alias_declaration] = STATE(118),
     [sym_try_statement] = STATE(659),
@@ -62841,7 +62850,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -62940,8 +62949,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(79),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(79),
-    [sym_protocolclass_forward_declaration] = STATE(79),
-    [sym_protocolclass_declaration] = STATE(79),
+    [sym_mixin_forward_declaration] = STATE(79),
+    [sym_mixin_declaration] = STATE(79),
     [sym_protocolimplementation_definition] = STATE(79),
     [sym_compatibility_alias_declaration] = STATE(79),
     [sym_try_statement] = STATE(659),
@@ -63140,7 +63149,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -63239,8 +63248,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(74),
     [sym__class_implementation_header] = STATE(1102),
     [sym_protocol_declaration] = STATE(74),
-    [sym_protocolclass_forward_declaration] = STATE(74),
-    [sym_protocolclass_declaration] = STATE(74),
+    [sym_mixin_forward_declaration] = STATE(74),
+    [sym_mixin_declaration] = STATE(74),
     [sym_protocolimplementation_definition] = STATE(74),
     [sym_compatibility_alias_declaration] = STATE(74),
     [sym_try_statement] = STATE(659),
@@ -63439,7 +63448,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1011),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(1013),
+    [anon_sym_ATmixin] = ACTIONS(1013),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1015),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1017),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -63537,8 +63546,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(121),
     [sym__class_implementation_header] = STATE(1104),
     [sym_protocol_declaration] = STATE(121),
-    [sym_protocolclass_forward_declaration] = STATE(121),
-    [sym_protocolclass_declaration] = STATE(121),
+    [sym_mixin_forward_declaration] = STATE(121),
+    [sym_mixin_declaration] = STATE(121),
     [sym_protocolimplementation_definition] = STATE(121),
     [sym_compatibility_alias_declaration] = STATE(121),
     [sym_selector_expression] = STATE(4180),
@@ -63733,7 +63742,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(127),
     [anon_sym_ATinterface] = ACTIONS(129),
     [anon_sym_ATimplementation] = ACTIONS(131),
-    [anon_sym_ATprotocolclass] = ACTIONS(133),
+    [anon_sym_ATmixin] = ACTIONS(133),
     [anon_sym_ATprotocolimplementation] = ACTIONS(135),
     [anon_sym_ATcompatibility_alias] = ACTIONS(137),
     [anon_sym_ATselector] = ACTIONS(139),
@@ -63827,8 +63836,8 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [sym_class_implementation] = STATE(121),
     [sym__class_implementation_header] = STATE(1104),
     [sym_protocol_declaration] = STATE(121),
-    [sym_protocolclass_forward_declaration] = STATE(121),
-    [sym_protocolclass_declaration] = STATE(121),
+    [sym_mixin_forward_declaration] = STATE(121),
+    [sym_mixin_declaration] = STATE(121),
     [sym_protocolimplementation_definition] = STATE(121),
     [sym_compatibility_alias_declaration] = STATE(121),
     [sym_selector_expression] = STATE(4180),
@@ -64023,7 +64032,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1567),
     [anon_sym_ATinterface] = ACTIONS(1570),
     [anon_sym_ATimplementation] = ACTIONS(1573),
-    [anon_sym_ATprotocolclass] = ACTIONS(1576),
+    [anon_sym_ATmixin] = ACTIONS(1576),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1579),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1582),
     [anon_sym_ATselector] = ACTIONS(1585),
@@ -64295,7 +64304,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1608),
     [anon_sym_ATinterface] = ACTIONS(1618),
     [anon_sym_ATimplementation] = ACTIONS(1618),
-    [anon_sym_ATprotocolclass] = ACTIONS(1618),
+    [anon_sym_ATmixin] = ACTIONS(1618),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1618),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1618),
     [anon_sym_ATsynthesize] = ACTIONS(1618),
@@ -64573,7 +64582,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1625),
     [anon_sym_ATinterface] = ACTIONS(1765),
     [anon_sym_ATimplementation] = ACTIONS(1765),
-    [anon_sym_ATprotocolclass] = ACTIONS(1765),
+    [anon_sym_ATmixin] = ACTIONS(1765),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1765),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1765),
     [anon_sym_ATsynthesize] = ACTIONS(1765),
@@ -64851,7 +64860,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1806),
     [anon_sym_ATinterface] = ACTIONS(1808),
     [anon_sym_ATimplementation] = ACTIONS(1808),
-    [anon_sym_ATprotocolclass] = ACTIONS(1808),
+    [anon_sym_ATmixin] = ACTIONS(1808),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1808),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1808),
     [anon_sym_ATsynthesize] = ACTIONS(1808),
@@ -65129,7 +65138,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1810),
     [anon_sym_ATinterface] = ACTIONS(1812),
     [anon_sym_ATimplementation] = ACTIONS(1812),
-    [anon_sym_ATprotocolclass] = ACTIONS(1812),
+    [anon_sym_ATmixin] = ACTIONS(1812),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1812),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1812),
     [anon_sym_ATsynthesize] = ACTIONS(1812),
@@ -65407,7 +65416,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1814),
     [anon_sym_ATinterface] = ACTIONS(1816),
     [anon_sym_ATimplementation] = ACTIONS(1816),
-    [anon_sym_ATprotocolclass] = ACTIONS(1816),
+    [anon_sym_ATmixin] = ACTIONS(1816),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1816),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1816),
     [anon_sym_ATsynthesize] = ACTIONS(1816),
@@ -65683,7 +65692,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1625),
     [anon_sym_ATinterface] = ACTIONS(1765),
     [anon_sym_ATimplementation] = ACTIONS(1765),
-    [anon_sym_ATprotocolclass] = ACTIONS(1765),
+    [anon_sym_ATmixin] = ACTIONS(1765),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1765),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1765),
     [anon_sym_ATsynthesize] = ACTIONS(1765),
@@ -65959,7 +65968,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1608),
     [anon_sym_ATinterface] = ACTIONS(1618),
     [anon_sym_ATimplementation] = ACTIONS(1618),
-    [anon_sym_ATprotocolclass] = ACTIONS(1618),
+    [anon_sym_ATmixin] = ACTIONS(1618),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1618),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1618),
     [anon_sym_ATsynthesize] = ACTIONS(1618),
@@ -66235,7 +66244,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1806),
     [anon_sym_ATinterface] = ACTIONS(1808),
     [anon_sym_ATimplementation] = ACTIONS(1808),
-    [anon_sym_ATprotocolclass] = ACTIONS(1808),
+    [anon_sym_ATmixin] = ACTIONS(1808),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1808),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1808),
     [anon_sym_ATsynthesize] = ACTIONS(1808),
@@ -66511,7 +66520,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1810),
     [anon_sym_ATinterface] = ACTIONS(1812),
     [anon_sym_ATimplementation] = ACTIONS(1812),
-    [anon_sym_ATprotocolclass] = ACTIONS(1812),
+    [anon_sym_ATmixin] = ACTIONS(1812),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1812),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1812),
     [anon_sym_ATsynthesize] = ACTIONS(1812),
@@ -66787,7 +66796,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1814),
     [anon_sym_ATinterface] = ACTIONS(1816),
     [anon_sym_ATimplementation] = ACTIONS(1816),
-    [anon_sym_ATprotocolclass] = ACTIONS(1816),
+    [anon_sym_ATmixin] = ACTIONS(1816),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1816),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1816),
     [anon_sym_ATsynthesize] = ACTIONS(1816),
@@ -67061,7 +67070,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1810),
     [anon_sym_ATinterface] = ACTIONS(1812),
     [anon_sym_ATimplementation] = ACTIONS(1812),
-    [anon_sym_ATprotocolclass] = ACTIONS(1812),
+    [anon_sym_ATmixin] = ACTIONS(1812),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1812),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1812),
     [anon_sym_ATsynthesize] = ACTIONS(1812),
@@ -67335,7 +67344,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1625),
     [anon_sym_ATinterface] = ACTIONS(1765),
     [anon_sym_ATimplementation] = ACTIONS(1765),
-    [anon_sym_ATprotocolclass] = ACTIONS(1765),
+    [anon_sym_ATmixin] = ACTIONS(1765),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1765),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1765),
     [anon_sym_ATsynthesize] = ACTIONS(1765),
@@ -67609,7 +67618,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1806),
     [anon_sym_ATinterface] = ACTIONS(1808),
     [anon_sym_ATimplementation] = ACTIONS(1808),
-    [anon_sym_ATprotocolclass] = ACTIONS(1808),
+    [anon_sym_ATmixin] = ACTIONS(1808),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1808),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1808),
     [anon_sym_ATsynthesize] = ACTIONS(1808),
@@ -67883,7 +67892,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1608),
     [anon_sym_ATinterface] = ACTIONS(1618),
     [anon_sym_ATimplementation] = ACTIONS(1618),
-    [anon_sym_ATprotocolclass] = ACTIONS(1618),
+    [anon_sym_ATmixin] = ACTIONS(1618),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1618),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1618),
     [anon_sym_ATsynthesize] = ACTIONS(1618),
@@ -68157,7 +68166,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1814),
     [anon_sym_ATinterface] = ACTIONS(1816),
     [anon_sym_ATimplementation] = ACTIONS(1816),
-    [anon_sym_ATprotocolclass] = ACTIONS(1816),
+    [anon_sym_ATmixin] = ACTIONS(1816),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1816),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1816),
     [anon_sym_ATsynthesize] = ACTIONS(1816),
@@ -68431,7 +68440,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1625),
     [anon_sym_ATinterface] = ACTIONS(1765),
     [anon_sym_ATimplementation] = ACTIONS(1765),
-    [anon_sym_ATprotocolclass] = ACTIONS(1765),
+    [anon_sym_ATmixin] = ACTIONS(1765),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1765),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1765),
     [anon_sym_ATtry] = ACTIONS(1994),
@@ -68703,7 +68712,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1625),
     [anon_sym_ATinterface] = ACTIONS(1765),
     [anon_sym_ATimplementation] = ACTIONS(1765),
-    [anon_sym_ATprotocolclass] = ACTIONS(1765),
+    [anon_sym_ATmixin] = ACTIONS(1765),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1765),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1765),
     [anon_sym_ATtry] = ACTIONS(2054),
@@ -68975,7 +68984,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1806),
     [anon_sym_ATinterface] = ACTIONS(1808),
     [anon_sym_ATimplementation] = ACTIONS(1808),
-    [anon_sym_ATprotocolclass] = ACTIONS(1808),
+    [anon_sym_ATmixin] = ACTIONS(1808),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1808),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1808),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -69247,7 +69256,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1608),
     [anon_sym_ATinterface] = ACTIONS(1618),
     [anon_sym_ATimplementation] = ACTIONS(1618),
-    [anon_sym_ATprotocolclass] = ACTIONS(1618),
+    [anon_sym_ATmixin] = ACTIONS(1618),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1618),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1618),
     [anon_sym_ATtry] = ACTIONS(2102),
@@ -69519,7 +69528,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1814),
     [anon_sym_ATinterface] = ACTIONS(1816),
     [anon_sym_ATimplementation] = ACTIONS(1816),
-    [anon_sym_ATprotocolclass] = ACTIONS(1816),
+    [anon_sym_ATmixin] = ACTIONS(1816),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1816),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1816),
     [anon_sym_ATtry] = ACTIONS(2102),
@@ -69791,7 +69800,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1608),
     [anon_sym_ATinterface] = ACTIONS(1618),
     [anon_sym_ATimplementation] = ACTIONS(1618),
-    [anon_sym_ATprotocolclass] = ACTIONS(1618),
+    [anon_sym_ATmixin] = ACTIONS(1618),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1618),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1618),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -70063,7 +70072,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1814),
     [anon_sym_ATinterface] = ACTIONS(1816),
     [anon_sym_ATimplementation] = ACTIONS(1816),
-    [anon_sym_ATprotocolclass] = ACTIONS(1816),
+    [anon_sym_ATmixin] = ACTIONS(1816),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1816),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1816),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -70335,7 +70344,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1806),
     [anon_sym_ATinterface] = ACTIONS(1808),
     [anon_sym_ATimplementation] = ACTIONS(1808),
-    [anon_sym_ATprotocolclass] = ACTIONS(1808),
+    [anon_sym_ATmixin] = ACTIONS(1808),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1808),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1808),
     [anon_sym_ATtry] = ACTIONS(2102),
@@ -70607,7 +70616,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1810),
     [anon_sym_ATinterface] = ACTIONS(1812),
     [anon_sym_ATimplementation] = ACTIONS(1812),
-    [anon_sym_ATprotocolclass] = ACTIONS(1812),
+    [anon_sym_ATmixin] = ACTIONS(1812),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1812),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1812),
     [anon_sym_ATtry] = ACTIONS(1019),
@@ -70879,7 +70888,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(1810),
     [anon_sym_ATinterface] = ACTIONS(1812),
     [anon_sym_ATimplementation] = ACTIONS(1812),
-    [anon_sym_ATprotocolclass] = ACTIONS(1812),
+    [anon_sym_ATmixin] = ACTIONS(1812),
     [anon_sym_ATprotocolimplementation] = ACTIONS(1812),
     [anon_sym_ATcompatibility_alias] = ACTIONS(1812),
     [anon_sym_ATtry] = ACTIONS(2102),
@@ -76203,7 +76212,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2306),
     [anon_sym_ATinterface] = ACTIONS(2308),
     [anon_sym_ATimplementation] = ACTIONS(2308),
-    [anon_sym_ATprotocolclass] = ACTIONS(2308),
+    [anon_sym_ATmixin] = ACTIONS(2308),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2308),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2308),
     [anon_sym_ATsynthesize] = ACTIONS(2308),
@@ -76622,7 +76631,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2330),
     [anon_sym_ATinterface] = ACTIONS(2332),
     [anon_sym_ATimplementation] = ACTIONS(2332),
-    [anon_sym_ATprotocolclass] = ACTIONS(2332),
+    [anon_sym_ATmixin] = ACTIONS(2332),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2332),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2332),
     [anon_sym_ATsynthesize] = ACTIONS(2332),
@@ -76830,7 +76839,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2306),
     [anon_sym_ATinterface] = ACTIONS(2308),
     [anon_sym_ATimplementation] = ACTIONS(2308),
-    [anon_sym_ATprotocolclass] = ACTIONS(2308),
+    [anon_sym_ATmixin] = ACTIONS(2308),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2308),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2308),
     [anon_sym_ATsynthesize] = ACTIONS(2308),
@@ -77245,7 +77254,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2330),
     [anon_sym_ATinterface] = ACTIONS(2332),
     [anon_sym_ATimplementation] = ACTIONS(2332),
-    [anon_sym_ATprotocolclass] = ACTIONS(2332),
+    [anon_sym_ATmixin] = ACTIONS(2332),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2332),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2332),
     [anon_sym_ATsynthesize] = ACTIONS(2332),
@@ -77452,7 +77461,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2366),
     [anon_sym_ATinterface] = ACTIONS(2368),
     [anon_sym_ATimplementation] = ACTIONS(2368),
-    [anon_sym_ATprotocolclass] = ACTIONS(2368),
+    [anon_sym_ATmixin] = ACTIONS(2368),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2368),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2368),
     [anon_sym_ATsynthesize] = ACTIONS(2368),
@@ -77659,7 +77668,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2370),
     [anon_sym_ATinterface] = ACTIONS(2372),
     [anon_sym_ATimplementation] = ACTIONS(2372),
-    [anon_sym_ATprotocolclass] = ACTIONS(2372),
+    [anon_sym_ATmixin] = ACTIONS(2372),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2372),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2372),
     [anon_sym_ATsynthesize] = ACTIONS(2372),
@@ -77866,7 +77875,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2374),
     [anon_sym_ATinterface] = ACTIONS(2376),
     [anon_sym_ATimplementation] = ACTIONS(2376),
-    [anon_sym_ATprotocolclass] = ACTIONS(2376),
+    [anon_sym_ATmixin] = ACTIONS(2376),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2376),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2376),
     [anon_sym_ATsynthesize] = ACTIONS(2376),
@@ -78073,7 +78082,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2378),
     [anon_sym_ATinterface] = ACTIONS(2380),
     [anon_sym_ATimplementation] = ACTIONS(2380),
-    [anon_sym_ATprotocolclass] = ACTIONS(2380),
+    [anon_sym_ATmixin] = ACTIONS(2380),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2380),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2380),
     [anon_sym_ATsynthesize] = ACTIONS(2380),
@@ -78280,7 +78289,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2382),
     [anon_sym_ATinterface] = ACTIONS(2384),
     [anon_sym_ATimplementation] = ACTIONS(2384),
-    [anon_sym_ATprotocolclass] = ACTIONS(2384),
+    [anon_sym_ATmixin] = ACTIONS(2384),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2384),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2384),
     [anon_sym_ATsynthesize] = ACTIONS(2384),
@@ -78486,7 +78495,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2306),
     [anon_sym_ATinterface] = ACTIONS(2308),
     [anon_sym_ATimplementation] = ACTIONS(2308),
-    [anon_sym_ATprotocolclass] = ACTIONS(2308),
+    [anon_sym_ATmixin] = ACTIONS(2308),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2308),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2308),
     [anon_sym_ATsynthesize] = ACTIONS(2308),
@@ -78897,7 +78906,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2382),
     [anon_sym_ATinterface] = ACTIONS(2384),
     [anon_sym_ATimplementation] = ACTIONS(2384),
-    [anon_sym_ATprotocolclass] = ACTIONS(2384),
+    [anon_sym_ATmixin] = ACTIONS(2384),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2384),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2384),
     [anon_sym_ATsynthesize] = ACTIONS(2384),
@@ -79102,7 +79111,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2378),
     [anon_sym_ATinterface] = ACTIONS(2380),
     [anon_sym_ATimplementation] = ACTIONS(2380),
-    [anon_sym_ATprotocolclass] = ACTIONS(2380),
+    [anon_sym_ATmixin] = ACTIONS(2380),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2380),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2380),
     [anon_sym_ATsynthesize] = ACTIONS(2380),
@@ -79307,7 +79316,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2366),
     [anon_sym_ATinterface] = ACTIONS(2368),
     [anon_sym_ATimplementation] = ACTIONS(2368),
-    [anon_sym_ATprotocolclass] = ACTIONS(2368),
+    [anon_sym_ATmixin] = ACTIONS(2368),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2368),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2368),
     [anon_sym_ATsynthesize] = ACTIONS(2368),
@@ -79512,7 +79521,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2370),
     [anon_sym_ATinterface] = ACTIONS(2372),
     [anon_sym_ATimplementation] = ACTIONS(2372),
-    [anon_sym_ATprotocolclass] = ACTIONS(2372),
+    [anon_sym_ATmixin] = ACTIONS(2372),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2372),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2372),
     [anon_sym_ATsynthesize] = ACTIONS(2372),
@@ -79717,7 +79726,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2330),
     [anon_sym_ATinterface] = ACTIONS(2332),
     [anon_sym_ATimplementation] = ACTIONS(2332),
-    [anon_sym_ATprotocolclass] = ACTIONS(2332),
+    [anon_sym_ATmixin] = ACTIONS(2332),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2332),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2332),
     [anon_sym_ATsynthesize] = ACTIONS(2332),
@@ -79922,7 +79931,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2374),
     [anon_sym_ATinterface] = ACTIONS(2376),
     [anon_sym_ATimplementation] = ACTIONS(2376),
-    [anon_sym_ATprotocolclass] = ACTIONS(2376),
+    [anon_sym_ATmixin] = ACTIONS(2376),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2376),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2376),
     [anon_sym_ATsynthesize] = ACTIONS(2376),
@@ -80128,7 +80137,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2306),
     [anon_sym_ATinterface] = ACTIONS(2308),
     [anon_sym_ATimplementation] = ACTIONS(2308),
-    [anon_sym_ATprotocolclass] = ACTIONS(2308),
+    [anon_sym_ATmixin] = ACTIONS(2308),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2308),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2308),
     [anon_sym_ATtry] = ACTIONS(2308),
@@ -80332,7 +80341,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2306),
     [anon_sym_ATinterface] = ACTIONS(2308),
     [anon_sym_ATimplementation] = ACTIONS(2308),
-    [anon_sym_ATprotocolclass] = ACTIONS(2308),
+    [anon_sym_ATmixin] = ACTIONS(2308),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2308),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2308),
     [anon_sym_ATtry] = ACTIONS(2308),
@@ -80538,7 +80547,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2426),
     [anon_sym_ATinterface] = ACTIONS(2428),
     [anon_sym_ATimplementation] = ACTIONS(2428),
-    [anon_sym_ATprotocolclass] = ACTIONS(2428),
+    [anon_sym_ATmixin] = ACTIONS(2428),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2428),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2428),
     [anon_sym_ATsynthesize] = ACTIONS(2428),
@@ -80741,7 +80750,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2432),
     [anon_sym_ATinterface] = ACTIONS(2434),
     [anon_sym_ATimplementation] = ACTIONS(2434),
-    [anon_sym_ATprotocolclass] = ACTIONS(2434),
+    [anon_sym_ATmixin] = ACTIONS(2434),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2434),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2434),
     [anon_sym_ATsynthesize] = ACTIONS(2434),
@@ -80944,7 +80953,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -81147,7 +81156,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -81350,7 +81359,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -81553,7 +81562,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -81756,7 +81765,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -81959,7 +81968,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -82158,7 +82167,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2382),
     [anon_sym_ATinterface] = ACTIONS(2384),
     [anon_sym_ATimplementation] = ACTIONS(2384),
-    [anon_sym_ATprotocolclass] = ACTIONS(2384),
+    [anon_sym_ATmixin] = ACTIONS(2384),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2384),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2384),
     [anon_sym_ATsynthesize] = ACTIONS(2384),
@@ -82365,7 +82374,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -82564,7 +82573,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2374),
     [anon_sym_ATinterface] = ACTIONS(2376),
     [anon_sym_ATimplementation] = ACTIONS(2376),
-    [anon_sym_ATprotocolclass] = ACTIONS(2376),
+    [anon_sym_ATmixin] = ACTIONS(2376),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2376),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2376),
     [anon_sym_ATsynthesize] = ACTIONS(2376),
@@ -82771,7 +82780,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -82974,7 +82983,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2440),
     [anon_sym_ATinterface] = ACTIONS(2442),
     [anon_sym_ATimplementation] = ACTIONS(2442),
-    [anon_sym_ATprotocolclass] = ACTIONS(2442),
+    [anon_sym_ATmixin] = ACTIONS(2442),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2442),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2442),
     [anon_sym_ATsynthesize] = ACTIONS(2442),
@@ -83177,7 +83186,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2440),
     [anon_sym_ATinterface] = ACTIONS(2442),
     [anon_sym_ATimplementation] = ACTIONS(2442),
-    [anon_sym_ATprotocolclass] = ACTIONS(2442),
+    [anon_sym_ATmixin] = ACTIONS(2442),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2442),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2442),
     [anon_sym_ATsynthesize] = ACTIONS(2442),
@@ -83380,7 +83389,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2444),
     [anon_sym_ATinterface] = ACTIONS(2446),
     [anon_sym_ATimplementation] = ACTIONS(2446),
-    [anon_sym_ATprotocolclass] = ACTIONS(2446),
+    [anon_sym_ATmixin] = ACTIONS(2446),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2446),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2446),
     [anon_sym_ATsynthesize] = ACTIONS(2446),
@@ -83583,7 +83592,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -83786,7 +83795,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -83989,7 +83998,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2448),
     [anon_sym_ATinterface] = ACTIONS(2450),
     [anon_sym_ATimplementation] = ACTIONS(2450),
-    [anon_sym_ATprotocolclass] = ACTIONS(2450),
+    [anon_sym_ATmixin] = ACTIONS(2450),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2450),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2450),
     [anon_sym_ATsynthesize] = ACTIONS(2450),
@@ -84192,7 +84201,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2452),
     [anon_sym_ATinterface] = ACTIONS(2454),
     [anon_sym_ATimplementation] = ACTIONS(2454),
-    [anon_sym_ATprotocolclass] = ACTIONS(2454),
+    [anon_sym_ATmixin] = ACTIONS(2454),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2454),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2454),
     [anon_sym_ATsynthesize] = ACTIONS(2454),
@@ -84395,7 +84404,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2456),
     [anon_sym_ATinterface] = ACTIONS(2458),
     [anon_sym_ATimplementation] = ACTIONS(2458),
-    [anon_sym_ATprotocolclass] = ACTIONS(2458),
+    [anon_sym_ATmixin] = ACTIONS(2458),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2458),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2458),
     [anon_sym_ATsynthesize] = ACTIONS(2458),
@@ -84598,7 +84607,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2448),
     [anon_sym_ATinterface] = ACTIONS(2450),
     [anon_sym_ATimplementation] = ACTIONS(2450),
-    [anon_sym_ATprotocolclass] = ACTIONS(2450),
+    [anon_sym_ATmixin] = ACTIONS(2450),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2450),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2450),
     [anon_sym_ATsynthesize] = ACTIONS(2450),
@@ -84797,7 +84806,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2370),
     [anon_sym_ATinterface] = ACTIONS(2372),
     [anon_sym_ATimplementation] = ACTIONS(2372),
-    [anon_sym_ATprotocolclass] = ACTIONS(2372),
+    [anon_sym_ATmixin] = ACTIONS(2372),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2372),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2372),
     [anon_sym_ATsynthesize] = ACTIONS(2372),
@@ -85000,7 +85009,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2378),
     [anon_sym_ATinterface] = ACTIONS(2380),
     [anon_sym_ATimplementation] = ACTIONS(2380),
-    [anon_sym_ATprotocolclass] = ACTIONS(2380),
+    [anon_sym_ATmixin] = ACTIONS(2380),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2380),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2380),
     [anon_sym_ATsynthesize] = ACTIONS(2380),
@@ -85203,7 +85212,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2366),
     [anon_sym_ATinterface] = ACTIONS(2368),
     [anon_sym_ATimplementation] = ACTIONS(2368),
-    [anon_sym_ATprotocolclass] = ACTIONS(2368),
+    [anon_sym_ATmixin] = ACTIONS(2368),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2368),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2368),
     [anon_sym_ATsynthesize] = ACTIONS(2368),
@@ -85410,7 +85419,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2456),
     [anon_sym_ATinterface] = ACTIONS(2458),
     [anon_sym_ATimplementation] = ACTIONS(2458),
-    [anon_sym_ATprotocolclass] = ACTIONS(2458),
+    [anon_sym_ATmixin] = ACTIONS(2458),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2458),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2458),
     [anon_sym_ATsynthesize] = ACTIONS(2458),
@@ -85613,7 +85622,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2452),
     [anon_sym_ATinterface] = ACTIONS(2454),
     [anon_sym_ATimplementation] = ACTIONS(2454),
-    [anon_sym_ATprotocolclass] = ACTIONS(2454),
+    [anon_sym_ATmixin] = ACTIONS(2454),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2454),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2454),
     [anon_sym_ATsynthesize] = ACTIONS(2454),
@@ -85816,7 +85825,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATsynthesize] = ACTIONS(2462),
@@ -86019,7 +86028,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2464),
     [anon_sym_ATinterface] = ACTIONS(2466),
     [anon_sym_ATimplementation] = ACTIONS(2466),
-    [anon_sym_ATprotocolclass] = ACTIONS(2466),
+    [anon_sym_ATmixin] = ACTIONS(2466),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2466),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2466),
     [anon_sym_ATsynthesize] = ACTIONS(2466),
@@ -86222,7 +86231,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATsynthesize] = ACTIONS(2462),
@@ -86425,7 +86434,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2370),
     [anon_sym_ATinterface] = ACTIONS(2372),
     [anon_sym_ATimplementation] = ACTIONS(2372),
-    [anon_sym_ATprotocolclass] = ACTIONS(2372),
+    [anon_sym_ATmixin] = ACTIONS(2372),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2372),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2372),
     [anon_sym_ATsynthesize] = ACTIONS(2372),
@@ -86628,7 +86637,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2468),
     [anon_sym_ATinterface] = ACTIONS(2470),
     [anon_sym_ATimplementation] = ACTIONS(2470),
-    [anon_sym_ATprotocolclass] = ACTIONS(2470),
+    [anon_sym_ATmixin] = ACTIONS(2470),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2470),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2470),
     [anon_sym_ATsynthesize] = ACTIONS(2470),
@@ -86831,7 +86840,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATsynthesize] = ACTIONS(2462),
@@ -87034,7 +87043,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2472),
     [anon_sym_ATinterface] = ACTIONS(2474),
     [anon_sym_ATimplementation] = ACTIONS(2474),
-    [anon_sym_ATprotocolclass] = ACTIONS(2474),
+    [anon_sym_ATmixin] = ACTIONS(2474),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2474),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2474),
     [anon_sym_ATsynthesize] = ACTIONS(2474),
@@ -87235,7 +87244,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2330),
     [anon_sym_ATinterface] = ACTIONS(2332),
     [anon_sym_ATimplementation] = ACTIONS(2332),
-    [anon_sym_ATprotocolclass] = ACTIONS(2332),
+    [anon_sym_ATmixin] = ACTIONS(2332),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2332),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2332),
     [anon_sym_ATtry] = ACTIONS(2332),
@@ -87440,7 +87449,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2482),
     [anon_sym_ATinterface] = ACTIONS(2484),
     [anon_sym_ATimplementation] = ACTIONS(2484),
-    [anon_sym_ATprotocolclass] = ACTIONS(2484),
+    [anon_sym_ATmixin] = ACTIONS(2484),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2484),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2484),
     [anon_sym_ATsynthesize] = ACTIONS(2484),
@@ -87643,7 +87652,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2486),
     [anon_sym_ATinterface] = ACTIONS(2488),
     [anon_sym_ATimplementation] = ACTIONS(2488),
-    [anon_sym_ATprotocolclass] = ACTIONS(2488),
+    [anon_sym_ATmixin] = ACTIONS(2488),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2488),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2488),
     [anon_sym_ATsynthesize] = ACTIONS(2488),
@@ -87846,7 +87855,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2490),
     [anon_sym_ATinterface] = ACTIONS(2492),
     [anon_sym_ATimplementation] = ACTIONS(2492),
-    [anon_sym_ATprotocolclass] = ACTIONS(2492),
+    [anon_sym_ATmixin] = ACTIONS(2492),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2492),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2492),
     [anon_sym_ATsynthesize] = ACTIONS(2492),
@@ -88049,7 +88058,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2494),
     [anon_sym_ATinterface] = ACTIONS(2496),
     [anon_sym_ATimplementation] = ACTIONS(2496),
-    [anon_sym_ATprotocolclass] = ACTIONS(2496),
+    [anon_sym_ATmixin] = ACTIONS(2496),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2496),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2496),
     [anon_sym_ATsynthesize] = ACTIONS(2496),
@@ -88252,7 +88261,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2498),
     [anon_sym_ATinterface] = ACTIONS(2500),
     [anon_sym_ATimplementation] = ACTIONS(2500),
-    [anon_sym_ATprotocolclass] = ACTIONS(2500),
+    [anon_sym_ATmixin] = ACTIONS(2500),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2500),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2500),
     [anon_sym_ATsynthesize] = ACTIONS(2500),
@@ -88455,7 +88464,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2502),
     [anon_sym_ATinterface] = ACTIONS(2504),
     [anon_sym_ATimplementation] = ACTIONS(2504),
-    [anon_sym_ATprotocolclass] = ACTIONS(2504),
+    [anon_sym_ATmixin] = ACTIONS(2504),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2504),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2504),
     [anon_sym_ATsynthesize] = ACTIONS(2504),
@@ -88658,7 +88667,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2378),
     [anon_sym_ATinterface] = ACTIONS(2380),
     [anon_sym_ATimplementation] = ACTIONS(2380),
-    [anon_sym_ATprotocolclass] = ACTIONS(2380),
+    [anon_sym_ATmixin] = ACTIONS(2380),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2380),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2380),
     [anon_sym_ATsynthesize] = ACTIONS(2380),
@@ -88861,7 +88870,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -89064,7 +89073,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2506),
     [anon_sym_ATinterface] = ACTIONS(2508),
     [anon_sym_ATimplementation] = ACTIONS(2508),
-    [anon_sym_ATprotocolclass] = ACTIONS(2508),
+    [anon_sym_ATmixin] = ACTIONS(2508),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2508),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2508),
     [anon_sym_ATsynthesize] = ACTIONS(2508),
@@ -89267,7 +89276,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2510),
     [anon_sym_ATinterface] = ACTIONS(2512),
     [anon_sym_ATimplementation] = ACTIONS(2512),
-    [anon_sym_ATprotocolclass] = ACTIONS(2512),
+    [anon_sym_ATmixin] = ACTIONS(2512),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2512),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2512),
     [anon_sym_ATsynthesize] = ACTIONS(2512),
@@ -89470,7 +89479,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2510),
     [anon_sym_ATinterface] = ACTIONS(2512),
     [anon_sym_ATimplementation] = ACTIONS(2512),
-    [anon_sym_ATprotocolclass] = ACTIONS(2512),
+    [anon_sym_ATmixin] = ACTIONS(2512),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2512),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2512),
     [anon_sym_ATsynthesize] = ACTIONS(2512),
@@ -89673,7 +89682,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2514),
     [anon_sym_ATinterface] = ACTIONS(2516),
     [anon_sym_ATimplementation] = ACTIONS(2516),
-    [anon_sym_ATprotocolclass] = ACTIONS(2516),
+    [anon_sym_ATmixin] = ACTIONS(2516),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2516),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2516),
     [anon_sym_ATsynthesize] = ACTIONS(2516),
@@ -89876,7 +89885,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2518),
     [anon_sym_ATinterface] = ACTIONS(2520),
     [anon_sym_ATimplementation] = ACTIONS(2520),
-    [anon_sym_ATprotocolclass] = ACTIONS(2520),
+    [anon_sym_ATmixin] = ACTIONS(2520),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2520),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2520),
     [anon_sym_ATsynthesize] = ACTIONS(2520),
@@ -90079,7 +90088,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2522),
     [anon_sym_ATinterface] = ACTIONS(2524),
     [anon_sym_ATimplementation] = ACTIONS(2524),
-    [anon_sym_ATprotocolclass] = ACTIONS(2524),
+    [anon_sym_ATmixin] = ACTIONS(2524),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2524),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2524),
     [anon_sym_ATsynthesize] = ACTIONS(2524),
@@ -90282,7 +90291,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2526),
     [anon_sym_ATinterface] = ACTIONS(2528),
     [anon_sym_ATimplementation] = ACTIONS(2528),
-    [anon_sym_ATprotocolclass] = ACTIONS(2528),
+    [anon_sym_ATmixin] = ACTIONS(2528),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2528),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2528),
     [anon_sym_ATsynthesize] = ACTIONS(2528),
@@ -90485,7 +90494,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2502),
     [anon_sym_ATinterface] = ACTIONS(2504),
     [anon_sym_ATimplementation] = ACTIONS(2504),
-    [anon_sym_ATprotocolclass] = ACTIONS(2504),
+    [anon_sym_ATmixin] = ACTIONS(2504),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2504),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2504),
     [anon_sym_ATsynthesize] = ACTIONS(2504),
@@ -90688,7 +90697,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2530),
     [anon_sym_ATinterface] = ACTIONS(2532),
     [anon_sym_ATimplementation] = ACTIONS(2532),
-    [anon_sym_ATprotocolclass] = ACTIONS(2532),
+    [anon_sym_ATmixin] = ACTIONS(2532),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2532),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2532),
     [anon_sym_ATsynthesize] = ACTIONS(2532),
@@ -90891,7 +90900,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATsynthesize] = ACTIONS(2536),
@@ -91094,7 +91103,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2306),
     [anon_sym_ATinterface] = ACTIONS(2308),
     [anon_sym_ATimplementation] = ACTIONS(2308),
-    [anon_sym_ATprotocolclass] = ACTIONS(2308),
+    [anon_sym_ATmixin] = ACTIONS(2308),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2308),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2308),
     [anon_sym_ATsynthesize] = ACTIONS(2308),
@@ -91297,7 +91306,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATsynthesize] = ACTIONS(2536),
@@ -91500,7 +91509,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2538),
     [anon_sym_ATinterface] = ACTIONS(2540),
     [anon_sym_ATimplementation] = ACTIONS(2540),
-    [anon_sym_ATprotocolclass] = ACTIONS(2540),
+    [anon_sym_ATmixin] = ACTIONS(2540),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2540),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2540),
     [anon_sym_ATsynthesize] = ACTIONS(2540),
@@ -91703,7 +91712,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2366),
     [anon_sym_ATinterface] = ACTIONS(2368),
     [anon_sym_ATimplementation] = ACTIONS(2368),
-    [anon_sym_ATprotocolclass] = ACTIONS(2368),
+    [anon_sym_ATmixin] = ACTIONS(2368),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2368),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2368),
     [anon_sym_ATsynthesize] = ACTIONS(2368),
@@ -91906,7 +91915,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2542),
     [anon_sym_ATinterface] = ACTIONS(2544),
     [anon_sym_ATimplementation] = ACTIONS(2544),
-    [anon_sym_ATprotocolclass] = ACTIONS(2544),
+    [anon_sym_ATmixin] = ACTIONS(2544),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2544),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2544),
     [anon_sym_ATsynthesize] = ACTIONS(2544),
@@ -92109,7 +92118,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATsynthesize] = ACTIONS(2536),
@@ -92312,7 +92321,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2546),
     [anon_sym_ATinterface] = ACTIONS(2548),
     [anon_sym_ATimplementation] = ACTIONS(2548),
-    [anon_sym_ATprotocolclass] = ACTIONS(2548),
+    [anon_sym_ATmixin] = ACTIONS(2548),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2548),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2548),
     [anon_sym_ATsynthesize] = ACTIONS(2548),
@@ -92515,7 +92524,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2550),
     [anon_sym_ATinterface] = ACTIONS(2552),
     [anon_sym_ATimplementation] = ACTIONS(2552),
-    [anon_sym_ATprotocolclass] = ACTIONS(2552),
+    [anon_sym_ATmixin] = ACTIONS(2552),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2552),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2552),
     [anon_sym_ATsynthesize] = ACTIONS(2552),
@@ -92718,7 +92727,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2546),
     [anon_sym_ATinterface] = ACTIONS(2548),
     [anon_sym_ATimplementation] = ACTIONS(2548),
-    [anon_sym_ATprotocolclass] = ACTIONS(2548),
+    [anon_sym_ATmixin] = ACTIONS(2548),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2548),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2548),
     [anon_sym_ATsynthesize] = ACTIONS(2548),
@@ -92921,7 +92930,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2554),
     [anon_sym_ATinterface] = ACTIONS(2556),
     [anon_sym_ATimplementation] = ACTIONS(2556),
-    [anon_sym_ATprotocolclass] = ACTIONS(2556),
+    [anon_sym_ATmixin] = ACTIONS(2556),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2556),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2556),
     [anon_sym_ATsynthesize] = ACTIONS(2556),
@@ -93124,7 +93133,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2558),
     [anon_sym_ATinterface] = ACTIONS(2560),
     [anon_sym_ATimplementation] = ACTIONS(2560),
-    [anon_sym_ATprotocolclass] = ACTIONS(2560),
+    [anon_sym_ATmixin] = ACTIONS(2560),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2560),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2560),
     [anon_sym_ATsynthesize] = ACTIONS(2560),
@@ -93327,7 +93336,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2562),
     [anon_sym_ATinterface] = ACTIONS(2564),
     [anon_sym_ATimplementation] = ACTIONS(2564),
-    [anon_sym_ATprotocolclass] = ACTIONS(2564),
+    [anon_sym_ATmixin] = ACTIONS(2564),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2564),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2564),
     [anon_sym_ATsynthesize] = ACTIONS(2564),
@@ -93530,7 +93539,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2566),
     [anon_sym_ATinterface] = ACTIONS(2568),
     [anon_sym_ATimplementation] = ACTIONS(2568),
-    [anon_sym_ATprotocolclass] = ACTIONS(2568),
+    [anon_sym_ATmixin] = ACTIONS(2568),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2568),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2568),
     [anon_sym_ATsynthesize] = ACTIONS(2568),
@@ -93733,7 +93742,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2570),
     [anon_sym_ATinterface] = ACTIONS(2572),
     [anon_sym_ATimplementation] = ACTIONS(2572),
-    [anon_sym_ATprotocolclass] = ACTIONS(2572),
+    [anon_sym_ATmixin] = ACTIONS(2572),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2572),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2572),
     [anon_sym_ATsynthesize] = ACTIONS(2572),
@@ -93936,7 +93945,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2574),
     [anon_sym_ATinterface] = ACTIONS(2576),
     [anon_sym_ATimplementation] = ACTIONS(2576),
-    [anon_sym_ATprotocolclass] = ACTIONS(2576),
+    [anon_sym_ATmixin] = ACTIONS(2576),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2576),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2576),
     [anon_sym_ATsynthesize] = ACTIONS(2576),
@@ -94139,7 +94148,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -94342,7 +94351,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2562),
     [anon_sym_ATinterface] = ACTIONS(2564),
     [anon_sym_ATimplementation] = ACTIONS(2564),
-    [anon_sym_ATprotocolclass] = ACTIONS(2564),
+    [anon_sym_ATmixin] = ACTIONS(2564),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2564),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2564),
     [anon_sym_ATsynthesize] = ACTIONS(2564),
@@ -94545,7 +94554,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2578),
     [anon_sym_ATinterface] = ACTIONS(2580),
     [anon_sym_ATimplementation] = ACTIONS(2580),
-    [anon_sym_ATprotocolclass] = ACTIONS(2580),
+    [anon_sym_ATmixin] = ACTIONS(2580),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2580),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2580),
     [anon_sym_ATsynthesize] = ACTIONS(2580),
@@ -94748,7 +94757,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2582),
     [anon_sym_ATinterface] = ACTIONS(2584),
     [anon_sym_ATimplementation] = ACTIONS(2584),
-    [anon_sym_ATprotocolclass] = ACTIONS(2584),
+    [anon_sym_ATmixin] = ACTIONS(2584),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2584),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2584),
     [anon_sym_ATsynthesize] = ACTIONS(2584),
@@ -94951,7 +94960,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2586),
     [anon_sym_ATinterface] = ACTIONS(2588),
     [anon_sym_ATimplementation] = ACTIONS(2588),
-    [anon_sym_ATprotocolclass] = ACTIONS(2588),
+    [anon_sym_ATmixin] = ACTIONS(2588),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2588),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2588),
     [anon_sym_ATsynthesize] = ACTIONS(2588),
@@ -95152,7 +95161,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2330),
     [anon_sym_ATinterface] = ACTIONS(2332),
     [anon_sym_ATimplementation] = ACTIONS(2332),
-    [anon_sym_ATprotocolclass] = ACTIONS(2332),
+    [anon_sym_ATmixin] = ACTIONS(2332),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2332),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2332),
     [anon_sym_ATtry] = ACTIONS(2332),
@@ -95357,7 +95366,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -95560,7 +95569,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -95763,7 +95772,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -95966,7 +95975,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -96169,7 +96178,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -96372,7 +96381,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2530),
     [anon_sym_ATinterface] = ACTIONS(2532),
     [anon_sym_ATimplementation] = ACTIONS(2532),
-    [anon_sym_ATprotocolclass] = ACTIONS(2532),
+    [anon_sym_ATmixin] = ACTIONS(2532),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2532),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2532),
     [anon_sym_ATsynthesize] = ACTIONS(2532),
@@ -96574,7 +96583,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2596),
     [anon_sym_ATinterface] = ACTIONS(2598),
     [anon_sym_ATimplementation] = ACTIONS(2598),
-    [anon_sym_ATprotocolclass] = ACTIONS(2598),
+    [anon_sym_ATmixin] = ACTIONS(2598),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2598),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2598),
     [anon_sym_ATsynthesize] = ACTIONS(2598),
@@ -96776,7 +96785,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2600),
     [anon_sym_ATinterface] = ACTIONS(2602),
     [anon_sym_ATimplementation] = ACTIONS(2602),
-    [anon_sym_ATprotocolclass] = ACTIONS(2602),
+    [anon_sym_ATmixin] = ACTIONS(2602),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2602),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2602),
     [anon_sym_ATsynthesize] = ACTIONS(2602),
@@ -96978,7 +96987,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2604),
     [anon_sym_ATinterface] = ACTIONS(2606),
     [anon_sym_ATimplementation] = ACTIONS(2606),
-    [anon_sym_ATprotocolclass] = ACTIONS(2606),
+    [anon_sym_ATmixin] = ACTIONS(2606),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2606),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2606),
     [anon_sym_ATsynthesize] = ACTIONS(2606),
@@ -97180,7 +97189,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2608),
     [anon_sym_ATinterface] = ACTIONS(2610),
     [anon_sym_ATimplementation] = ACTIONS(2610),
-    [anon_sym_ATprotocolclass] = ACTIONS(2610),
+    [anon_sym_ATmixin] = ACTIONS(2610),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2610),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2610),
     [anon_sym_ATsynthesize] = ACTIONS(2610),
@@ -97382,7 +97391,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2426),
     [anon_sym_ATinterface] = ACTIONS(2428),
     [anon_sym_ATimplementation] = ACTIONS(2428),
-    [anon_sym_ATprotocolclass] = ACTIONS(2428),
+    [anon_sym_ATmixin] = ACTIONS(2428),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2428),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2428),
     [anon_sym_ATsynthesize] = ACTIONS(2428),
@@ -97584,7 +97593,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2614),
     [anon_sym_ATinterface] = ACTIONS(2616),
     [anon_sym_ATimplementation] = ACTIONS(2616),
-    [anon_sym_ATprotocolclass] = ACTIONS(2616),
+    [anon_sym_ATmixin] = ACTIONS(2616),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2616),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2616),
     [anon_sym_ATsynthesize] = ACTIONS(2616),
@@ -97786,7 +97795,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2618),
     [anon_sym_ATinterface] = ACTIONS(2620),
     [anon_sym_ATimplementation] = ACTIONS(2620),
-    [anon_sym_ATprotocolclass] = ACTIONS(2620),
+    [anon_sym_ATmixin] = ACTIONS(2620),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2620),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2620),
     [anon_sym_ATsynthesize] = ACTIONS(2620),
@@ -97988,7 +97997,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2622),
     [anon_sym_ATinterface] = ACTIONS(2624),
     [anon_sym_ATimplementation] = ACTIONS(2624),
-    [anon_sym_ATprotocolclass] = ACTIONS(2624),
+    [anon_sym_ATmixin] = ACTIONS(2624),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2624),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2624),
     [anon_sym_ATsynthesize] = ACTIONS(2624),
@@ -98190,7 +98199,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2626),
     [anon_sym_ATinterface] = ACTIONS(2628),
     [anon_sym_ATimplementation] = ACTIONS(2628),
-    [anon_sym_ATprotocolclass] = ACTIONS(2628),
+    [anon_sym_ATmixin] = ACTIONS(2628),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2628),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2628),
     [anon_sym_ATsynthesize] = ACTIONS(2628),
@@ -98392,7 +98401,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2630),
     [anon_sym_ATinterface] = ACTIONS(2632),
     [anon_sym_ATimplementation] = ACTIONS(2632),
-    [anon_sym_ATprotocolclass] = ACTIONS(2632),
+    [anon_sym_ATmixin] = ACTIONS(2632),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2632),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2632),
     [anon_sym_ATsynthesize] = ACTIONS(2632),
@@ -98594,7 +98603,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2634),
     [anon_sym_ATinterface] = ACTIONS(2636),
     [anon_sym_ATimplementation] = ACTIONS(2636),
-    [anon_sym_ATprotocolclass] = ACTIONS(2636),
+    [anon_sym_ATmixin] = ACTIONS(2636),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2636),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2636),
     [anon_sym_ATsynthesize] = ACTIONS(2636),
@@ -98796,7 +98805,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2638),
     [anon_sym_ATinterface] = ACTIONS(2640),
     [anon_sym_ATimplementation] = ACTIONS(2640),
-    [anon_sym_ATprotocolclass] = ACTIONS(2640),
+    [anon_sym_ATmixin] = ACTIONS(2640),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2640),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2640),
     [anon_sym_ATsynthesize] = ACTIONS(2640),
@@ -98998,7 +99007,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2642),
     [anon_sym_ATinterface] = ACTIONS(2644),
     [anon_sym_ATimplementation] = ACTIONS(2644),
-    [anon_sym_ATprotocolclass] = ACTIONS(2644),
+    [anon_sym_ATmixin] = ACTIONS(2644),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2644),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2644),
     [anon_sym_ATsynthesize] = ACTIONS(2644),
@@ -99200,7 +99209,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2646),
     [anon_sym_ATinterface] = ACTIONS(2648),
     [anon_sym_ATimplementation] = ACTIONS(2648),
-    [anon_sym_ATprotocolclass] = ACTIONS(2648),
+    [anon_sym_ATmixin] = ACTIONS(2648),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2648),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2648),
     [anon_sym_ATsynthesize] = ACTIONS(2648),
@@ -99402,7 +99411,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2650),
     [anon_sym_ATinterface] = ACTIONS(2653),
     [anon_sym_ATimplementation] = ACTIONS(2653),
-    [anon_sym_ATprotocolclass] = ACTIONS(2653),
+    [anon_sym_ATmixin] = ACTIONS(2653),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2653),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2653),
     [anon_sym_ATsynthesize] = ACTIONS(2653),
@@ -99604,7 +99613,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2656),
     [anon_sym_ATinterface] = ACTIONS(2658),
     [anon_sym_ATimplementation] = ACTIONS(2658),
-    [anon_sym_ATprotocolclass] = ACTIONS(2658),
+    [anon_sym_ATmixin] = ACTIONS(2658),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2658),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2658),
     [anon_sym_ATsynthesize] = ACTIONS(2658),
@@ -99806,7 +99815,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2660),
     [anon_sym_ATinterface] = ACTIONS(2662),
     [anon_sym_ATimplementation] = ACTIONS(2662),
-    [anon_sym_ATprotocolclass] = ACTIONS(2662),
+    [anon_sym_ATmixin] = ACTIONS(2662),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2662),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2662),
     [anon_sym_ATsynthesize] = ACTIONS(2662),
@@ -100008,7 +100017,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2664),
     [anon_sym_ATinterface] = ACTIONS(2666),
     [anon_sym_ATimplementation] = ACTIONS(2666),
-    [anon_sym_ATprotocolclass] = ACTIONS(2666),
+    [anon_sym_ATmixin] = ACTIONS(2666),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2666),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2666),
     [anon_sym_ATsynthesize] = ACTIONS(2666),
@@ -100210,7 +100219,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2668),
     [anon_sym_ATinterface] = ACTIONS(2670),
     [anon_sym_ATimplementation] = ACTIONS(2670),
-    [anon_sym_ATprotocolclass] = ACTIONS(2670),
+    [anon_sym_ATmixin] = ACTIONS(2670),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2670),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2670),
     [anon_sym_ATsynthesize] = ACTIONS(2670),
@@ -100412,7 +100421,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2672),
     [anon_sym_ATinterface] = ACTIONS(2674),
     [anon_sym_ATimplementation] = ACTIONS(2674),
-    [anon_sym_ATprotocolclass] = ACTIONS(2674),
+    [anon_sym_ATmixin] = ACTIONS(2674),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2674),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2674),
     [anon_sym_ATsynthesize] = ACTIONS(2674),
@@ -100614,7 +100623,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2676),
     [anon_sym_ATinterface] = ACTIONS(2678),
     [anon_sym_ATimplementation] = ACTIONS(2678),
-    [anon_sym_ATprotocolclass] = ACTIONS(2678),
+    [anon_sym_ATmixin] = ACTIONS(2678),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2678),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2678),
     [anon_sym_ATsynthesize] = ACTIONS(2678),
@@ -100816,7 +100825,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2680),
     [anon_sym_ATinterface] = ACTIONS(2682),
     [anon_sym_ATimplementation] = ACTIONS(2682),
-    [anon_sym_ATprotocolclass] = ACTIONS(2682),
+    [anon_sym_ATmixin] = ACTIONS(2682),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2682),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2682),
     [anon_sym_ATsynthesize] = ACTIONS(2682),
@@ -101018,7 +101027,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2684),
     [anon_sym_ATinterface] = ACTIONS(2686),
     [anon_sym_ATimplementation] = ACTIONS(2686),
-    [anon_sym_ATprotocolclass] = ACTIONS(2686),
+    [anon_sym_ATmixin] = ACTIONS(2686),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2686),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2686),
     [anon_sym_ATsynthesize] = ACTIONS(2686),
@@ -101220,7 +101229,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2688),
     [anon_sym_ATinterface] = ACTIONS(2690),
     [anon_sym_ATimplementation] = ACTIONS(2690),
-    [anon_sym_ATprotocolclass] = ACTIONS(2690),
+    [anon_sym_ATmixin] = ACTIONS(2690),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2690),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2690),
     [anon_sym_ATsynthesize] = ACTIONS(2690),
@@ -101422,7 +101431,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2692),
     [anon_sym_ATinterface] = ACTIONS(2694),
     [anon_sym_ATimplementation] = ACTIONS(2694),
-    [anon_sym_ATprotocolclass] = ACTIONS(2694),
+    [anon_sym_ATmixin] = ACTIONS(2694),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2694),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2694),
     [anon_sym_ATsynthesize] = ACTIONS(2694),
@@ -101624,7 +101633,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2696),
     [anon_sym_ATinterface] = ACTIONS(2698),
     [anon_sym_ATimplementation] = ACTIONS(2698),
-    [anon_sym_ATprotocolclass] = ACTIONS(2698),
+    [anon_sym_ATmixin] = ACTIONS(2698),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2698),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2698),
     [anon_sym_ATsynthesize] = ACTIONS(2698),
@@ -101826,7 +101835,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2700),
     [anon_sym_ATinterface] = ACTIONS(2702),
     [anon_sym_ATimplementation] = ACTIONS(2702),
-    [anon_sym_ATprotocolclass] = ACTIONS(2702),
+    [anon_sym_ATmixin] = ACTIONS(2702),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2702),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2702),
     [anon_sym_ATsynthesize] = ACTIONS(2702),
@@ -102028,7 +102037,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2704),
     [anon_sym_ATinterface] = ACTIONS(2706),
     [anon_sym_ATimplementation] = ACTIONS(2706),
-    [anon_sym_ATprotocolclass] = ACTIONS(2706),
+    [anon_sym_ATmixin] = ACTIONS(2706),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2706),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2706),
     [anon_sym_ATsynthesize] = ACTIONS(2706),
@@ -102230,7 +102239,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2708),
     [anon_sym_ATinterface] = ACTIONS(2710),
     [anon_sym_ATimplementation] = ACTIONS(2710),
-    [anon_sym_ATprotocolclass] = ACTIONS(2710),
+    [anon_sym_ATmixin] = ACTIONS(2710),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2710),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2710),
     [anon_sym_ATsynthesize] = ACTIONS(2710),
@@ -102432,7 +102441,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2712),
     [anon_sym_ATinterface] = ACTIONS(2714),
     [anon_sym_ATimplementation] = ACTIONS(2714),
-    [anon_sym_ATprotocolclass] = ACTIONS(2714),
+    [anon_sym_ATmixin] = ACTIONS(2714),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2714),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2714),
     [anon_sym_ATsynthesize] = ACTIONS(2714),
@@ -102634,7 +102643,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2716),
     [anon_sym_ATinterface] = ACTIONS(2718),
     [anon_sym_ATimplementation] = ACTIONS(2718),
-    [anon_sym_ATprotocolclass] = ACTIONS(2718),
+    [anon_sym_ATmixin] = ACTIONS(2718),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2718),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2718),
     [anon_sym_ATsynthesize] = ACTIONS(2718),
@@ -102836,7 +102845,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2720),
     [anon_sym_ATinterface] = ACTIONS(2722),
     [anon_sym_ATimplementation] = ACTIONS(2722),
-    [anon_sym_ATprotocolclass] = ACTIONS(2722),
+    [anon_sym_ATmixin] = ACTIONS(2722),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2722),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2722),
     [anon_sym_ATsynthesize] = ACTIONS(2722),
@@ -103038,7 +103047,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2724),
     [anon_sym_ATinterface] = ACTIONS(2726),
     [anon_sym_ATimplementation] = ACTIONS(2726),
-    [anon_sym_ATprotocolclass] = ACTIONS(2726),
+    [anon_sym_ATmixin] = ACTIONS(2726),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2726),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2726),
     [anon_sym_ATsynthesize] = ACTIONS(2726),
@@ -103240,7 +103249,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2728),
     [anon_sym_ATinterface] = ACTIONS(2730),
     [anon_sym_ATimplementation] = ACTIONS(2730),
-    [anon_sym_ATprotocolclass] = ACTIONS(2730),
+    [anon_sym_ATmixin] = ACTIONS(2730),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2730),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2730),
     [anon_sym_ATsynthesize] = ACTIONS(2730),
@@ -103442,7 +103451,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2732),
     [anon_sym_ATinterface] = ACTIONS(2734),
     [anon_sym_ATimplementation] = ACTIONS(2734),
-    [anon_sym_ATprotocolclass] = ACTIONS(2734),
+    [anon_sym_ATmixin] = ACTIONS(2734),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2734),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2734),
     [anon_sym_ATsynthesize] = ACTIONS(2734),
@@ -103644,7 +103653,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2736),
     [anon_sym_ATinterface] = ACTIONS(2738),
     [anon_sym_ATimplementation] = ACTIONS(2738),
-    [anon_sym_ATprotocolclass] = ACTIONS(2738),
+    [anon_sym_ATmixin] = ACTIONS(2738),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2738),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2738),
     [anon_sym_ATsynthesize] = ACTIONS(2738),
@@ -103846,7 +103855,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2740),
     [anon_sym_ATinterface] = ACTIONS(2742),
     [anon_sym_ATimplementation] = ACTIONS(2742),
-    [anon_sym_ATprotocolclass] = ACTIONS(2742),
+    [anon_sym_ATmixin] = ACTIONS(2742),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2742),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2742),
     [anon_sym_ATsynthesize] = ACTIONS(2742),
@@ -104048,7 +104057,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2744),
     [anon_sym_ATinterface] = ACTIONS(2746),
     [anon_sym_ATimplementation] = ACTIONS(2746),
-    [anon_sym_ATprotocolclass] = ACTIONS(2746),
+    [anon_sym_ATmixin] = ACTIONS(2746),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2746),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2746),
     [anon_sym_ATsynthesize] = ACTIONS(2746),
@@ -104250,7 +104259,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2748),
     [anon_sym_ATinterface] = ACTIONS(2750),
     [anon_sym_ATimplementation] = ACTIONS(2750),
-    [anon_sym_ATprotocolclass] = ACTIONS(2750),
+    [anon_sym_ATmixin] = ACTIONS(2750),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2750),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2750),
     [anon_sym_ATsynthesize] = ACTIONS(2750),
@@ -104452,7 +104461,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2752),
     [anon_sym_ATinterface] = ACTIONS(2754),
     [anon_sym_ATimplementation] = ACTIONS(2754),
-    [anon_sym_ATprotocolclass] = ACTIONS(2754),
+    [anon_sym_ATmixin] = ACTIONS(2754),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2754),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2754),
     [anon_sym_ATsynthesize] = ACTIONS(2754),
@@ -104654,7 +104663,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2756),
     [anon_sym_ATinterface] = ACTIONS(2758),
     [anon_sym_ATimplementation] = ACTIONS(2758),
-    [anon_sym_ATprotocolclass] = ACTIONS(2758),
+    [anon_sym_ATmixin] = ACTIONS(2758),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2758),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2758),
     [anon_sym_ATsynthesize] = ACTIONS(2758),
@@ -104856,7 +104865,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2760),
     [anon_sym_ATinterface] = ACTIONS(2762),
     [anon_sym_ATimplementation] = ACTIONS(2762),
-    [anon_sym_ATprotocolclass] = ACTIONS(2762),
+    [anon_sym_ATmixin] = ACTIONS(2762),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2762),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2762),
     [anon_sym_ATsynthesize] = ACTIONS(2762),
@@ -105058,7 +105067,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2764),
     [anon_sym_ATinterface] = ACTIONS(2766),
     [anon_sym_ATimplementation] = ACTIONS(2766),
-    [anon_sym_ATprotocolclass] = ACTIONS(2766),
+    [anon_sym_ATmixin] = ACTIONS(2766),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2766),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2766),
     [anon_sym_ATsynthesize] = ACTIONS(2766),
@@ -105260,7 +105269,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2768),
     [anon_sym_ATinterface] = ACTIONS(2770),
     [anon_sym_ATimplementation] = ACTIONS(2770),
-    [anon_sym_ATprotocolclass] = ACTIONS(2770),
+    [anon_sym_ATmixin] = ACTIONS(2770),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2770),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2770),
     [anon_sym_ATsynthesize] = ACTIONS(2770),
@@ -105462,7 +105471,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2772),
     [anon_sym_ATinterface] = ACTIONS(2774),
     [anon_sym_ATimplementation] = ACTIONS(2774),
-    [anon_sym_ATprotocolclass] = ACTIONS(2774),
+    [anon_sym_ATmixin] = ACTIONS(2774),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2774),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2774),
     [anon_sym_ATsynthesize] = ACTIONS(2774),
@@ -105664,7 +105673,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2776),
     [anon_sym_ATinterface] = ACTIONS(2778),
     [anon_sym_ATimplementation] = ACTIONS(2778),
-    [anon_sym_ATprotocolclass] = ACTIONS(2778),
+    [anon_sym_ATmixin] = ACTIONS(2778),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2778),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2778),
     [anon_sym_ATsynthesize] = ACTIONS(2778),
@@ -105866,7 +105875,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2780),
     [anon_sym_ATinterface] = ACTIONS(2782),
     [anon_sym_ATimplementation] = ACTIONS(2782),
-    [anon_sym_ATprotocolclass] = ACTIONS(2782),
+    [anon_sym_ATmixin] = ACTIONS(2782),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2782),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2782),
     [anon_sym_ATsynthesize] = ACTIONS(2782),
@@ -106068,7 +106077,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2780),
     [anon_sym_ATinterface] = ACTIONS(2782),
     [anon_sym_ATimplementation] = ACTIONS(2782),
-    [anon_sym_ATprotocolclass] = ACTIONS(2782),
+    [anon_sym_ATmixin] = ACTIONS(2782),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2782),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2782),
     [anon_sym_ATsynthesize] = ACTIONS(2782),
@@ -106270,7 +106279,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2784),
     [anon_sym_ATinterface] = ACTIONS(2786),
     [anon_sym_ATimplementation] = ACTIONS(2786),
-    [anon_sym_ATprotocolclass] = ACTIONS(2786),
+    [anon_sym_ATmixin] = ACTIONS(2786),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2786),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2786),
     [anon_sym_ATsynthesize] = ACTIONS(2786),
@@ -106472,7 +106481,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2788),
     [anon_sym_ATinterface] = ACTIONS(2790),
     [anon_sym_ATimplementation] = ACTIONS(2790),
-    [anon_sym_ATprotocolclass] = ACTIONS(2790),
+    [anon_sym_ATmixin] = ACTIONS(2790),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2790),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2790),
     [anon_sym_ATsynthesize] = ACTIONS(2790),
@@ -106674,7 +106683,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2788),
     [anon_sym_ATinterface] = ACTIONS(2790),
     [anon_sym_ATimplementation] = ACTIONS(2790),
-    [anon_sym_ATprotocolclass] = ACTIONS(2790),
+    [anon_sym_ATmixin] = ACTIONS(2790),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2790),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2790),
     [anon_sym_ATsynthesize] = ACTIONS(2790),
@@ -106876,7 +106885,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2792),
     [anon_sym_ATinterface] = ACTIONS(2794),
     [anon_sym_ATimplementation] = ACTIONS(2794),
-    [anon_sym_ATprotocolclass] = ACTIONS(2794),
+    [anon_sym_ATmixin] = ACTIONS(2794),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2794),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2794),
     [anon_sym_ATsynthesize] = ACTIONS(2794),
@@ -107078,7 +107087,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2796),
     [anon_sym_ATinterface] = ACTIONS(2798),
     [anon_sym_ATimplementation] = ACTIONS(2798),
-    [anon_sym_ATprotocolclass] = ACTIONS(2798),
+    [anon_sym_ATmixin] = ACTIONS(2798),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2798),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2798),
     [anon_sym_ATsynthesize] = ACTIONS(2798),
@@ -107280,7 +107289,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2800),
     [anon_sym_ATinterface] = ACTIONS(2802),
     [anon_sym_ATimplementation] = ACTIONS(2802),
-    [anon_sym_ATprotocolclass] = ACTIONS(2802),
+    [anon_sym_ATmixin] = ACTIONS(2802),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2802),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2802),
     [anon_sym_ATsynthesize] = ACTIONS(2802),
@@ -107482,7 +107491,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2804),
     [anon_sym_ATinterface] = ACTIONS(2806),
     [anon_sym_ATimplementation] = ACTIONS(2806),
-    [anon_sym_ATprotocolclass] = ACTIONS(2806),
+    [anon_sym_ATmixin] = ACTIONS(2806),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2806),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2806),
     [anon_sym_ATsynthesize] = ACTIONS(2806),
@@ -107684,7 +107693,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2808),
     [anon_sym_ATinterface] = ACTIONS(2810),
     [anon_sym_ATimplementation] = ACTIONS(2810),
-    [anon_sym_ATprotocolclass] = ACTIONS(2810),
+    [anon_sym_ATmixin] = ACTIONS(2810),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2810),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2810),
     [anon_sym_ATsynthesize] = ACTIONS(2810),
@@ -107886,7 +107895,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2812),
     [anon_sym_ATinterface] = ACTIONS(2814),
     [anon_sym_ATimplementation] = ACTIONS(2814),
-    [anon_sym_ATprotocolclass] = ACTIONS(2814),
+    [anon_sym_ATmixin] = ACTIONS(2814),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2814),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2814),
     [anon_sym_ATsynthesize] = ACTIONS(2814),
@@ -108088,7 +108097,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2816),
     [anon_sym_ATinterface] = ACTIONS(2818),
     [anon_sym_ATimplementation] = ACTIONS(2818),
-    [anon_sym_ATprotocolclass] = ACTIONS(2818),
+    [anon_sym_ATmixin] = ACTIONS(2818),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2818),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2818),
     [anon_sym_ATsynthesize] = ACTIONS(2818),
@@ -108290,7 +108299,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2820),
     [anon_sym_ATinterface] = ACTIONS(2822),
     [anon_sym_ATimplementation] = ACTIONS(2822),
-    [anon_sym_ATprotocolclass] = ACTIONS(2822),
+    [anon_sym_ATmixin] = ACTIONS(2822),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2822),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2822),
     [anon_sym_ATsynthesize] = ACTIONS(2822),
@@ -108492,7 +108501,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2824),
     [anon_sym_ATinterface] = ACTIONS(2826),
     [anon_sym_ATimplementation] = ACTIONS(2826),
-    [anon_sym_ATprotocolclass] = ACTIONS(2826),
+    [anon_sym_ATmixin] = ACTIONS(2826),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2826),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2826),
     [anon_sym_ATsynthesize] = ACTIONS(2826),
@@ -108694,7 +108703,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2828),
     [anon_sym_ATinterface] = ACTIONS(2830),
     [anon_sym_ATimplementation] = ACTIONS(2830),
-    [anon_sym_ATprotocolclass] = ACTIONS(2830),
+    [anon_sym_ATmixin] = ACTIONS(2830),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2830),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2830),
     [anon_sym_ATsynthesize] = ACTIONS(2830),
@@ -108896,7 +108905,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2832),
     [anon_sym_ATinterface] = ACTIONS(2834),
     [anon_sym_ATimplementation] = ACTIONS(2834),
-    [anon_sym_ATprotocolclass] = ACTIONS(2834),
+    [anon_sym_ATmixin] = ACTIONS(2834),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2834),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2834),
     [anon_sym_ATsynthesize] = ACTIONS(2834),
@@ -109098,7 +109107,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2836),
     [anon_sym_ATinterface] = ACTIONS(2838),
     [anon_sym_ATimplementation] = ACTIONS(2838),
-    [anon_sym_ATprotocolclass] = ACTIONS(2838),
+    [anon_sym_ATmixin] = ACTIONS(2838),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2838),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2838),
     [anon_sym_ATsynthesize] = ACTIONS(2838),
@@ -109300,7 +109309,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2840),
     [anon_sym_ATinterface] = ACTIONS(2842),
     [anon_sym_ATimplementation] = ACTIONS(2842),
-    [anon_sym_ATprotocolclass] = ACTIONS(2842),
+    [anon_sym_ATmixin] = ACTIONS(2842),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2842),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2842),
     [anon_sym_ATsynthesize] = ACTIONS(2842),
@@ -109502,7 +109511,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2844),
     [anon_sym_ATinterface] = ACTIONS(2846),
     [anon_sym_ATimplementation] = ACTIONS(2846),
-    [anon_sym_ATprotocolclass] = ACTIONS(2846),
+    [anon_sym_ATmixin] = ACTIONS(2846),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2846),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2846),
     [anon_sym_ATsynthesize] = ACTIONS(2846),
@@ -109704,7 +109713,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2848),
     [anon_sym_ATinterface] = ACTIONS(2850),
     [anon_sym_ATimplementation] = ACTIONS(2850),
-    [anon_sym_ATprotocolclass] = ACTIONS(2850),
+    [anon_sym_ATmixin] = ACTIONS(2850),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2850),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2850),
     [anon_sym_ATsynthesize] = ACTIONS(2850),
@@ -109906,7 +109915,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2852),
     [anon_sym_ATinterface] = ACTIONS(2854),
     [anon_sym_ATimplementation] = ACTIONS(2854),
-    [anon_sym_ATprotocolclass] = ACTIONS(2854),
+    [anon_sym_ATmixin] = ACTIONS(2854),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2854),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2854),
     [anon_sym_ATsynthesize] = ACTIONS(2854),
@@ -110108,7 +110117,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2856),
     [anon_sym_ATinterface] = ACTIONS(2858),
     [anon_sym_ATimplementation] = ACTIONS(2858),
-    [anon_sym_ATprotocolclass] = ACTIONS(2858),
+    [anon_sym_ATmixin] = ACTIONS(2858),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2858),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2858),
     [anon_sym_ATsynthesize] = ACTIONS(2858),
@@ -110310,7 +110319,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2860),
     [anon_sym_ATinterface] = ACTIONS(2862),
     [anon_sym_ATimplementation] = ACTIONS(2862),
-    [anon_sym_ATprotocolclass] = ACTIONS(2862),
+    [anon_sym_ATmixin] = ACTIONS(2862),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2862),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2862),
     [anon_sym_ATsynthesize] = ACTIONS(2862),
@@ -110512,7 +110521,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2864),
     [anon_sym_ATinterface] = ACTIONS(2866),
     [anon_sym_ATimplementation] = ACTIONS(2866),
-    [anon_sym_ATprotocolclass] = ACTIONS(2866),
+    [anon_sym_ATmixin] = ACTIONS(2866),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2866),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2866),
     [anon_sym_ATsynthesize] = ACTIONS(2866),
@@ -110714,7 +110723,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2868),
     [anon_sym_ATinterface] = ACTIONS(2870),
     [anon_sym_ATimplementation] = ACTIONS(2870),
-    [anon_sym_ATprotocolclass] = ACTIONS(2870),
+    [anon_sym_ATmixin] = ACTIONS(2870),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2870),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2870),
     [anon_sym_ATsynthesize] = ACTIONS(2870),
@@ -110916,7 +110925,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2872),
     [anon_sym_ATinterface] = ACTIONS(2874),
     [anon_sym_ATimplementation] = ACTIONS(2874),
-    [anon_sym_ATprotocolclass] = ACTIONS(2874),
+    [anon_sym_ATmixin] = ACTIONS(2874),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2874),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2874),
     [anon_sym_ATsynthesize] = ACTIONS(2874),
@@ -111118,7 +111127,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2876),
     [anon_sym_ATinterface] = ACTIONS(2878),
     [anon_sym_ATimplementation] = ACTIONS(2878),
-    [anon_sym_ATprotocolclass] = ACTIONS(2878),
+    [anon_sym_ATmixin] = ACTIONS(2878),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2878),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2878),
     [anon_sym_ATsynthesize] = ACTIONS(2878),
@@ -111320,7 +111329,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2880),
     [anon_sym_ATinterface] = ACTIONS(2882),
     [anon_sym_ATimplementation] = ACTIONS(2882),
-    [anon_sym_ATprotocolclass] = ACTIONS(2882),
+    [anon_sym_ATmixin] = ACTIONS(2882),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2882),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2882),
     [anon_sym_ATsynthesize] = ACTIONS(2882),
@@ -111521,7 +111530,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2440),
     [anon_sym_ATinterface] = ACTIONS(2442),
     [anon_sym_ATimplementation] = ACTIONS(2442),
-    [anon_sym_ATprotocolclass] = ACTIONS(2442),
+    [anon_sym_ATmixin] = ACTIONS(2442),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2442),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2442),
     [anon_sym_ATsynthesize] = ACTIONS(2442),
@@ -111722,7 +111731,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2578),
     [anon_sym_ATinterface] = ACTIONS(2580),
     [anon_sym_ATimplementation] = ACTIONS(2580),
-    [anon_sym_ATprotocolclass] = ACTIONS(2580),
+    [anon_sym_ATmixin] = ACTIONS(2580),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2580),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2580),
     [anon_sym_ATsynthesize] = ACTIONS(2580),
@@ -111923,7 +111932,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2582),
     [anon_sym_ATinterface] = ACTIONS(2584),
     [anon_sym_ATimplementation] = ACTIONS(2584),
-    [anon_sym_ATprotocolclass] = ACTIONS(2584),
+    [anon_sym_ATmixin] = ACTIONS(2584),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2584),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2584),
     [anon_sym_ATsynthesize] = ACTIONS(2584),
@@ -112124,7 +112133,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2502),
     [anon_sym_ATinterface] = ACTIONS(2504),
     [anon_sym_ATimplementation] = ACTIONS(2504),
-    [anon_sym_ATprotocolclass] = ACTIONS(2504),
+    [anon_sym_ATmixin] = ACTIONS(2504),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2504),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2504),
     [anon_sym_ATsynthesize] = ACTIONS(2504),
@@ -112325,7 +112334,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -112526,7 +112535,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -112727,7 +112736,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2530),
     [anon_sym_ATinterface] = ACTIONS(2532),
     [anon_sym_ATimplementation] = ACTIONS(2532),
-    [anon_sym_ATprotocolclass] = ACTIONS(2532),
+    [anon_sym_ATmixin] = ACTIONS(2532),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2532),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2532),
     [anon_sym_ATsynthesize] = ACTIONS(2532),
@@ -112928,7 +112937,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -113129,7 +113138,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2546),
     [anon_sym_ATinterface] = ACTIONS(2548),
     [anon_sym_ATimplementation] = ACTIONS(2548),
-    [anon_sym_ATprotocolclass] = ACTIONS(2548),
+    [anon_sym_ATmixin] = ACTIONS(2548),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2548),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2548),
     [anon_sym_ATsynthesize] = ACTIONS(2548),
@@ -113330,7 +113339,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2546),
     [anon_sym_ATinterface] = ACTIONS(2548),
     [anon_sym_ATimplementation] = ACTIONS(2548),
-    [anon_sym_ATprotocolclass] = ACTIONS(2548),
+    [anon_sym_ATmixin] = ACTIONS(2548),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2548),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2548),
     [anon_sym_ATsynthesize] = ACTIONS(2548),
@@ -113529,7 +113538,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2374),
     [anon_sym_ATinterface] = ACTIONS(2376),
     [anon_sym_ATimplementation] = ACTIONS(2376),
-    [anon_sym_ATprotocolclass] = ACTIONS(2376),
+    [anon_sym_ATmixin] = ACTIONS(2376),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2376),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2376),
     [anon_sym_ATtry] = ACTIONS(2376),
@@ -113730,7 +113739,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2370),
     [anon_sym_ATinterface] = ACTIONS(2372),
     [anon_sym_ATimplementation] = ACTIONS(2372),
-    [anon_sym_ATprotocolclass] = ACTIONS(2372),
+    [anon_sym_ATmixin] = ACTIONS(2372),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2372),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2372),
     [anon_sym_ATtry] = ACTIONS(2372),
@@ -113931,7 +113940,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2378),
     [anon_sym_ATinterface] = ACTIONS(2380),
     [anon_sym_ATimplementation] = ACTIONS(2380),
-    [anon_sym_ATprotocolclass] = ACTIONS(2380),
+    [anon_sym_ATmixin] = ACTIONS(2380),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2380),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2380),
     [anon_sym_ATtry] = ACTIONS(2380),
@@ -114132,7 +114141,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2366),
     [anon_sym_ATinterface] = ACTIONS(2368),
     [anon_sym_ATimplementation] = ACTIONS(2368),
-    [anon_sym_ATprotocolclass] = ACTIONS(2368),
+    [anon_sym_ATmixin] = ACTIONS(2368),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2368),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2368),
     [anon_sym_ATtry] = ACTIONS(2368),
@@ -114335,7 +114344,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2464),
     [anon_sym_ATinterface] = ACTIONS(2466),
     [anon_sym_ATimplementation] = ACTIONS(2466),
-    [anon_sym_ATprotocolclass] = ACTIONS(2466),
+    [anon_sym_ATmixin] = ACTIONS(2466),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2466),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2466),
     [anon_sym_ATsynthesize] = ACTIONS(2466),
@@ -114534,7 +114543,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2382),
     [anon_sym_ATinterface] = ACTIONS(2384),
     [anon_sym_ATimplementation] = ACTIONS(2384),
-    [anon_sym_ATprotocolclass] = ACTIONS(2384),
+    [anon_sym_ATmixin] = ACTIONS(2384),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2384),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2384),
     [anon_sym_ATtry] = ACTIONS(2384),
@@ -114737,7 +114746,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2472),
     [anon_sym_ATinterface] = ACTIONS(2474),
     [anon_sym_ATimplementation] = ACTIONS(2474),
-    [anon_sym_ATprotocolclass] = ACTIONS(2474),
+    [anon_sym_ATmixin] = ACTIONS(2474),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2474),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2474),
     [anon_sym_ATsynthesize] = ACTIONS(2474),
@@ -114938,7 +114947,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2482),
     [anon_sym_ATinterface] = ACTIONS(2484),
     [anon_sym_ATimplementation] = ACTIONS(2484),
-    [anon_sym_ATprotocolclass] = ACTIONS(2484),
+    [anon_sym_ATmixin] = ACTIONS(2484),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2484),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2484),
     [anon_sym_ATsynthesize] = ACTIONS(2484),
@@ -115139,7 +115148,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -115340,7 +115349,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2486),
     [anon_sym_ATinterface] = ACTIONS(2488),
     [anon_sym_ATimplementation] = ACTIONS(2488),
-    [anon_sym_ATprotocolclass] = ACTIONS(2488),
+    [anon_sym_ATmixin] = ACTIONS(2488),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2488),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2488),
     [anon_sym_ATsynthesize] = ACTIONS(2488),
@@ -115539,7 +115548,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2370),
     [anon_sym_ATinterface] = ACTIONS(2372),
     [anon_sym_ATimplementation] = ACTIONS(2372),
-    [anon_sym_ATprotocolclass] = ACTIONS(2372),
+    [anon_sym_ATmixin] = ACTIONS(2372),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2372),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2372),
     [anon_sym_ATtry] = ACTIONS(2372),
@@ -115742,7 +115751,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -115941,7 +115950,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2378),
     [anon_sym_ATinterface] = ACTIONS(2380),
     [anon_sym_ATimplementation] = ACTIONS(2380),
-    [anon_sym_ATprotocolclass] = ACTIONS(2380),
+    [anon_sym_ATmixin] = ACTIONS(2380),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2380),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2380),
     [anon_sym_ATtry] = ACTIONS(2380),
@@ -116144,7 +116153,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -116345,7 +116354,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -116546,7 +116555,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -116747,7 +116756,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -116948,7 +116957,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -117149,7 +117158,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -117350,7 +117359,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -117549,7 +117558,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2366),
     [anon_sym_ATinterface] = ACTIONS(2368),
     [anon_sym_ATimplementation] = ACTIONS(2368),
-    [anon_sym_ATprotocolclass] = ACTIONS(2368),
+    [anon_sym_ATmixin] = ACTIONS(2368),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2368),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2368),
     [anon_sym_ATtry] = ACTIONS(2368),
@@ -117752,7 +117761,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2490),
     [anon_sym_ATinterface] = ACTIONS(2492),
     [anon_sym_ATimplementation] = ACTIONS(2492),
-    [anon_sym_ATprotocolclass] = ACTIONS(2492),
+    [anon_sym_ATmixin] = ACTIONS(2492),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2492),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2492),
     [anon_sym_ATsynthesize] = ACTIONS(2492),
@@ -117953,7 +117962,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2494),
     [anon_sym_ATinterface] = ACTIONS(2496),
     [anon_sym_ATimplementation] = ACTIONS(2496),
-    [anon_sym_ATprotocolclass] = ACTIONS(2496),
+    [anon_sym_ATmixin] = ACTIONS(2496),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2496),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2496),
     [anon_sym_ATsynthesize] = ACTIONS(2496),
@@ -118154,7 +118163,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2498),
     [anon_sym_ATinterface] = ACTIONS(2500),
     [anon_sym_ATimplementation] = ACTIONS(2500),
-    [anon_sym_ATprotocolclass] = ACTIONS(2500),
+    [anon_sym_ATmixin] = ACTIONS(2500),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2500),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2500),
     [anon_sym_ATsynthesize] = ACTIONS(2500),
@@ -118355,7 +118364,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2562),
     [anon_sym_ATinterface] = ACTIONS(2564),
     [anon_sym_ATimplementation] = ACTIONS(2564),
-    [anon_sym_ATprotocolclass] = ACTIONS(2564),
+    [anon_sym_ATmixin] = ACTIONS(2564),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2564),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2564),
     [anon_sym_ATsynthesize] = ACTIONS(2564),
@@ -118556,7 +118565,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2506),
     [anon_sym_ATinterface] = ACTIONS(2508),
     [anon_sym_ATimplementation] = ACTIONS(2508),
-    [anon_sym_ATprotocolclass] = ACTIONS(2508),
+    [anon_sym_ATmixin] = ACTIONS(2508),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2508),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2508),
     [anon_sym_ATsynthesize] = ACTIONS(2508),
@@ -118757,7 +118766,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2468),
     [anon_sym_ATinterface] = ACTIONS(2470),
     [anon_sym_ATimplementation] = ACTIONS(2470),
-    [anon_sym_ATprotocolclass] = ACTIONS(2470),
+    [anon_sym_ATmixin] = ACTIONS(2470),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2470),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2470),
     [anon_sym_ATsynthesize] = ACTIONS(2470),
@@ -118958,7 +118967,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2562),
     [anon_sym_ATinterface] = ACTIONS(2564),
     [anon_sym_ATimplementation] = ACTIONS(2564),
-    [anon_sym_ATprotocolclass] = ACTIONS(2564),
+    [anon_sym_ATmixin] = ACTIONS(2564),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2564),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2564),
     [anon_sym_ATsynthesize] = ACTIONS(2564),
@@ -119157,7 +119166,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2374),
     [anon_sym_ATinterface] = ACTIONS(2376),
     [anon_sym_ATimplementation] = ACTIONS(2376),
-    [anon_sym_ATprotocolclass] = ACTIONS(2376),
+    [anon_sym_ATmixin] = ACTIONS(2376),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2376),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2376),
     [anon_sym_ATtry] = ACTIONS(2376),
@@ -119360,7 +119369,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2514),
     [anon_sym_ATinterface] = ACTIONS(2516),
     [anon_sym_ATimplementation] = ACTIONS(2516),
-    [anon_sym_ATprotocolclass] = ACTIONS(2516),
+    [anon_sym_ATmixin] = ACTIONS(2516),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2516),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2516),
     [anon_sym_ATsynthesize] = ACTIONS(2516),
@@ -119561,7 +119570,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2586),
     [anon_sym_ATinterface] = ACTIONS(2588),
     [anon_sym_ATimplementation] = ACTIONS(2588),
-    [anon_sym_ATprotocolclass] = ACTIONS(2588),
+    [anon_sym_ATmixin] = ACTIONS(2588),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2588),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2588),
     [anon_sym_ATsynthesize] = ACTIONS(2588),
@@ -119762,7 +119771,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2518),
     [anon_sym_ATinterface] = ACTIONS(2520),
     [anon_sym_ATimplementation] = ACTIONS(2520),
-    [anon_sym_ATprotocolclass] = ACTIONS(2520),
+    [anon_sym_ATmixin] = ACTIONS(2520),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2520),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2520),
     [anon_sym_ATsynthesize] = ACTIONS(2520),
@@ -119963,7 +119972,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATsynthesize] = ACTIONS(2536),
@@ -120164,7 +120173,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATsynthesize] = ACTIONS(2536),
@@ -120365,7 +120374,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2432),
     [anon_sym_ATinterface] = ACTIONS(2434),
     [anon_sym_ATimplementation] = ACTIONS(2434),
-    [anon_sym_ATprotocolclass] = ACTIONS(2434),
+    [anon_sym_ATmixin] = ACTIONS(2434),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2434),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2434),
     [anon_sym_ATsynthesize] = ACTIONS(2434),
@@ -120566,7 +120575,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATsynthesize] = ACTIONS(2536),
@@ -120767,7 +120776,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2448),
     [anon_sym_ATinterface] = ACTIONS(2450),
     [anon_sym_ATimplementation] = ACTIONS(2450),
-    [anon_sym_ATprotocolclass] = ACTIONS(2450),
+    [anon_sym_ATmixin] = ACTIONS(2450),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2450),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2450),
     [anon_sym_ATsynthesize] = ACTIONS(2450),
@@ -120968,7 +120977,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2522),
     [anon_sym_ATinterface] = ACTIONS(2524),
     [anon_sym_ATimplementation] = ACTIONS(2524),
-    [anon_sym_ATprotocolclass] = ACTIONS(2524),
+    [anon_sym_ATmixin] = ACTIONS(2524),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2524),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2524),
     [anon_sym_ATsynthesize] = ACTIONS(2524),
@@ -121169,7 +121178,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2526),
     [anon_sym_ATinterface] = ACTIONS(2528),
     [anon_sym_ATimplementation] = ACTIONS(2528),
-    [anon_sym_ATprotocolclass] = ACTIONS(2528),
+    [anon_sym_ATmixin] = ACTIONS(2528),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2528),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2528),
     [anon_sym_ATsynthesize] = ACTIONS(2528),
@@ -121370,7 +121379,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -121571,7 +121580,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -121772,7 +121781,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -121973,7 +121982,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -122174,7 +122183,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -122375,7 +122384,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2370),
     [anon_sym_ATinterface] = ACTIONS(2372),
     [anon_sym_ATimplementation] = ACTIONS(2372),
-    [anon_sym_ATprotocolclass] = ACTIONS(2372),
+    [anon_sym_ATmixin] = ACTIONS(2372),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2372),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2372),
     [anon_sym_ATsynthesize] = ACTIONS(2372),
@@ -122576,7 +122585,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2306),
     [anon_sym_ATinterface] = ACTIONS(2308),
     [anon_sym_ATimplementation] = ACTIONS(2308),
-    [anon_sym_ATprotocolclass] = ACTIONS(2308),
+    [anon_sym_ATmixin] = ACTIONS(2308),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2308),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2308),
     [anon_sym_ATsynthesize] = ACTIONS(2308),
@@ -122777,7 +122786,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2378),
     [anon_sym_ATinterface] = ACTIONS(2380),
     [anon_sym_ATimplementation] = ACTIONS(2380),
-    [anon_sym_ATprotocolclass] = ACTIONS(2380),
+    [anon_sym_ATmixin] = ACTIONS(2380),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2380),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2380),
     [anon_sym_ATsynthesize] = ACTIONS(2380),
@@ -122978,7 +122987,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2452),
     [anon_sym_ATinterface] = ACTIONS(2454),
     [anon_sym_ATimplementation] = ACTIONS(2454),
-    [anon_sym_ATprotocolclass] = ACTIONS(2454),
+    [anon_sym_ATmixin] = ACTIONS(2454),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2454),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2454),
     [anon_sym_ATsynthesize] = ACTIONS(2454),
@@ -123179,7 +123188,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2538),
     [anon_sym_ATinterface] = ACTIONS(2540),
     [anon_sym_ATimplementation] = ACTIONS(2540),
-    [anon_sym_ATprotocolclass] = ACTIONS(2540),
+    [anon_sym_ATmixin] = ACTIONS(2540),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2540),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2540),
     [anon_sym_ATsynthesize] = ACTIONS(2540),
@@ -123380,7 +123389,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2542),
     [anon_sym_ATinterface] = ACTIONS(2544),
     [anon_sym_ATimplementation] = ACTIONS(2544),
-    [anon_sym_ATprotocolclass] = ACTIONS(2544),
+    [anon_sym_ATmixin] = ACTIONS(2544),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2544),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2544),
     [anon_sym_ATsynthesize] = ACTIONS(2544),
@@ -123581,7 +123590,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2456),
     [anon_sym_ATinterface] = ACTIONS(2458),
     [anon_sym_ATimplementation] = ACTIONS(2458),
-    [anon_sym_ATprotocolclass] = ACTIONS(2458),
+    [anon_sym_ATmixin] = ACTIONS(2458),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2458),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2458),
     [anon_sym_ATsynthesize] = ACTIONS(2458),
@@ -123782,7 +123791,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2448),
     [anon_sym_ATinterface] = ACTIONS(2450),
     [anon_sym_ATimplementation] = ACTIONS(2450),
-    [anon_sym_ATprotocolclass] = ACTIONS(2450),
+    [anon_sym_ATmixin] = ACTIONS(2450),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2450),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2450),
     [anon_sym_ATsynthesize] = ACTIONS(2450),
@@ -123983,7 +123992,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2550),
     [anon_sym_ATinterface] = ACTIONS(2552),
     [anon_sym_ATimplementation] = ACTIONS(2552),
-    [anon_sym_ATprotocolclass] = ACTIONS(2552),
+    [anon_sym_ATmixin] = ACTIONS(2552),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2552),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2552),
     [anon_sym_ATsynthesize] = ACTIONS(2552),
@@ -124184,7 +124193,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2456),
     [anon_sym_ATinterface] = ACTIONS(2458),
     [anon_sym_ATimplementation] = ACTIONS(2458),
-    [anon_sym_ATprotocolclass] = ACTIONS(2458),
+    [anon_sym_ATmixin] = ACTIONS(2458),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2458),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2458),
     [anon_sym_ATsynthesize] = ACTIONS(2458),
@@ -124385,7 +124394,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2452),
     [anon_sym_ATinterface] = ACTIONS(2454),
     [anon_sym_ATimplementation] = ACTIONS(2454),
-    [anon_sym_ATprotocolclass] = ACTIONS(2454),
+    [anon_sym_ATmixin] = ACTIONS(2454),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2454),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2454),
     [anon_sym_ATsynthesize] = ACTIONS(2454),
@@ -124586,7 +124595,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2502),
     [anon_sym_ATinterface] = ACTIONS(2504),
     [anon_sym_ATimplementation] = ACTIONS(2504),
-    [anon_sym_ATprotocolclass] = ACTIONS(2504),
+    [anon_sym_ATmixin] = ACTIONS(2504),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2504),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2504),
     [anon_sym_ATsynthesize] = ACTIONS(2504),
@@ -124785,7 +124794,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2382),
     [anon_sym_ATinterface] = ACTIONS(2384),
     [anon_sym_ATimplementation] = ACTIONS(2384),
-    [anon_sym_ATprotocolclass] = ACTIONS(2384),
+    [anon_sym_ATmixin] = ACTIONS(2384),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2384),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2384),
     [anon_sym_ATtry] = ACTIONS(2384),
@@ -124988,7 +124997,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2530),
     [anon_sym_ATinterface] = ACTIONS(2532),
     [anon_sym_ATimplementation] = ACTIONS(2532),
-    [anon_sym_ATprotocolclass] = ACTIONS(2532),
+    [anon_sym_ATmixin] = ACTIONS(2532),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2532),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2532),
     [anon_sym_ATsynthesize] = ACTIONS(2532),
@@ -125189,7 +125198,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2510),
     [anon_sym_ATinterface] = ACTIONS(2512),
     [anon_sym_ATimplementation] = ACTIONS(2512),
-    [anon_sym_ATprotocolclass] = ACTIONS(2512),
+    [anon_sym_ATmixin] = ACTIONS(2512),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2512),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2512),
     [anon_sym_ATsynthesize] = ACTIONS(2512),
@@ -125390,7 +125399,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2554),
     [anon_sym_ATinterface] = ACTIONS(2556),
     [anon_sym_ATimplementation] = ACTIONS(2556),
-    [anon_sym_ATprotocolclass] = ACTIONS(2556),
+    [anon_sym_ATmixin] = ACTIONS(2556),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2556),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2556),
     [anon_sym_ATsynthesize] = ACTIONS(2556),
@@ -125591,7 +125600,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2444),
     [anon_sym_ATinterface] = ACTIONS(2446),
     [anon_sym_ATimplementation] = ACTIONS(2446),
-    [anon_sym_ATprotocolclass] = ACTIONS(2446),
+    [anon_sym_ATmixin] = ACTIONS(2446),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2446),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2446),
     [anon_sym_ATsynthesize] = ACTIONS(2446),
@@ -125792,7 +125801,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2558),
     [anon_sym_ATinterface] = ACTIONS(2560),
     [anon_sym_ATimplementation] = ACTIONS(2560),
-    [anon_sym_ATprotocolclass] = ACTIONS(2560),
+    [anon_sym_ATmixin] = ACTIONS(2560),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2560),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2560),
     [anon_sym_ATsynthesize] = ACTIONS(2560),
@@ -125993,7 +126002,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2510),
     [anon_sym_ATinterface] = ACTIONS(2512),
     [anon_sym_ATimplementation] = ACTIONS(2512),
-    [anon_sym_ATprotocolclass] = ACTIONS(2512),
+    [anon_sym_ATmixin] = ACTIONS(2512),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2512),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2512),
     [anon_sym_ATsynthesize] = ACTIONS(2512),
@@ -126194,7 +126203,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2366),
     [anon_sym_ATinterface] = ACTIONS(2368),
     [anon_sym_ATimplementation] = ACTIONS(2368),
-    [anon_sym_ATprotocolclass] = ACTIONS(2368),
+    [anon_sym_ATmixin] = ACTIONS(2368),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2368),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2368),
     [anon_sym_ATsynthesize] = ACTIONS(2368),
@@ -126395,7 +126404,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2566),
     [anon_sym_ATinterface] = ACTIONS(2568),
     [anon_sym_ATimplementation] = ACTIONS(2568),
-    [anon_sym_ATprotocolclass] = ACTIONS(2568),
+    [anon_sym_ATmixin] = ACTIONS(2568),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2568),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2568),
     [anon_sym_ATsynthesize] = ACTIONS(2568),
@@ -126596,7 +126605,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2570),
     [anon_sym_ATinterface] = ACTIONS(2572),
     [anon_sym_ATimplementation] = ACTIONS(2572),
-    [anon_sym_ATprotocolclass] = ACTIONS(2572),
+    [anon_sym_ATmixin] = ACTIONS(2572),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2572),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2572),
     [anon_sym_ATsynthesize] = ACTIONS(2572),
@@ -126797,7 +126806,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATsynthesize] = ACTIONS(2462),
@@ -126998,7 +127007,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATsynthesize] = ACTIONS(2462),
@@ -127199,7 +127208,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATsynthesize] = ACTIONS(2462),
@@ -127400,7 +127409,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2574),
     [anon_sym_ATinterface] = ACTIONS(2576),
     [anon_sym_ATimplementation] = ACTIONS(2576),
-    [anon_sym_ATprotocolclass] = ACTIONS(2576),
+    [anon_sym_ATmixin] = ACTIONS(2576),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2576),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2576),
     [anon_sym_ATsynthesize] = ACTIONS(2576),
@@ -127601,7 +127610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2440),
     [anon_sym_ATinterface] = ACTIONS(2442),
     [anon_sym_ATimplementation] = ACTIONS(2442),
-    [anon_sym_ATprotocolclass] = ACTIONS(2442),
+    [anon_sym_ATmixin] = ACTIONS(2442),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2442),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2442),
     [anon_sym_ATsynthesize] = ACTIONS(2442),
@@ -127801,7 +127810,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2836),
     [anon_sym_ATinterface] = ACTIONS(2838),
     [anon_sym_ATimplementation] = ACTIONS(2838),
-    [anon_sym_ATprotocolclass] = ACTIONS(2838),
+    [anon_sym_ATmixin] = ACTIONS(2838),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2838),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2838),
     [anon_sym_ATsynthesize] = ACTIONS(2838),
@@ -128001,7 +128010,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2630),
     [anon_sym_ATinterface] = ACTIONS(2632),
     [anon_sym_ATimplementation] = ACTIONS(2632),
-    [anon_sym_ATprotocolclass] = ACTIONS(2632),
+    [anon_sym_ATmixin] = ACTIONS(2632),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2632),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2632),
     [anon_sym_ATsynthesize] = ACTIONS(2632),
@@ -128201,7 +128210,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2638),
     [anon_sym_ATinterface] = ACTIONS(2640),
     [anon_sym_ATimplementation] = ACTIONS(2640),
-    [anon_sym_ATprotocolclass] = ACTIONS(2640),
+    [anon_sym_ATmixin] = ACTIONS(2640),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2640),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2640),
     [anon_sym_ATsynthesize] = ACTIONS(2640),
@@ -128401,7 +128410,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2656),
     [anon_sym_ATinterface] = ACTIONS(2658),
     [anon_sym_ATimplementation] = ACTIONS(2658),
-    [anon_sym_ATprotocolclass] = ACTIONS(2658),
+    [anon_sym_ATmixin] = ACTIONS(2658),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2658),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2658),
     [anon_sym_ATsynthesize] = ACTIONS(2658),
@@ -128601,7 +128610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2660),
     [anon_sym_ATinterface] = ACTIONS(2662),
     [anon_sym_ATimplementation] = ACTIONS(2662),
-    [anon_sym_ATprotocolclass] = ACTIONS(2662),
+    [anon_sym_ATmixin] = ACTIONS(2662),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2662),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2662),
     [anon_sym_ATsynthesize] = ACTIONS(2662),
@@ -128801,7 +128810,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2664),
     [anon_sym_ATinterface] = ACTIONS(2666),
     [anon_sym_ATimplementation] = ACTIONS(2666),
-    [anon_sym_ATprotocolclass] = ACTIONS(2666),
+    [anon_sym_ATmixin] = ACTIONS(2666),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2666),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2666),
     [anon_sym_ATsynthesize] = ACTIONS(2666),
@@ -129001,7 +129010,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2668),
     [anon_sym_ATinterface] = ACTIONS(2670),
     [anon_sym_ATimplementation] = ACTIONS(2670),
-    [anon_sym_ATprotocolclass] = ACTIONS(2670),
+    [anon_sym_ATmixin] = ACTIONS(2670),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2670),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2670),
     [anon_sym_ATsynthesize] = ACTIONS(2670),
@@ -129201,7 +129210,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2672),
     [anon_sym_ATinterface] = ACTIONS(2674),
     [anon_sym_ATimplementation] = ACTIONS(2674),
-    [anon_sym_ATprotocolclass] = ACTIONS(2674),
+    [anon_sym_ATmixin] = ACTIONS(2674),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2674),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2674),
     [anon_sym_ATsynthesize] = ACTIONS(2674),
@@ -129401,7 +129410,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2684),
     [anon_sym_ATinterface] = ACTIONS(2686),
     [anon_sym_ATimplementation] = ACTIONS(2686),
-    [anon_sym_ATprotocolclass] = ACTIONS(2686),
+    [anon_sym_ATmixin] = ACTIONS(2686),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2686),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2686),
     [anon_sym_ATsynthesize] = ACTIONS(2686),
@@ -129601,7 +129610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2688),
     [anon_sym_ATinterface] = ACTIONS(2690),
     [anon_sym_ATimplementation] = ACTIONS(2690),
-    [anon_sym_ATprotocolclass] = ACTIONS(2690),
+    [anon_sym_ATmixin] = ACTIONS(2690),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2690),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2690),
     [anon_sym_ATsynthesize] = ACTIONS(2690),
@@ -129801,7 +129810,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2692),
     [anon_sym_ATinterface] = ACTIONS(2694),
     [anon_sym_ATimplementation] = ACTIONS(2694),
-    [anon_sym_ATprotocolclass] = ACTIONS(2694),
+    [anon_sym_ATmixin] = ACTIONS(2694),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2694),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2694),
     [anon_sym_ATsynthesize] = ACTIONS(2694),
@@ -130001,7 +130010,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2880),
     [anon_sym_ATinterface] = ACTIONS(2882),
     [anon_sym_ATimplementation] = ACTIONS(2882),
-    [anon_sym_ATprotocolclass] = ACTIONS(2882),
+    [anon_sym_ATmixin] = ACTIONS(2882),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2882),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2882),
     [anon_sym_ATsynthesize] = ACTIONS(2882),
@@ -130201,7 +130210,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2700),
     [anon_sym_ATinterface] = ACTIONS(2702),
     [anon_sym_ATimplementation] = ACTIONS(2702),
-    [anon_sym_ATprotocolclass] = ACTIONS(2702),
+    [anon_sym_ATmixin] = ACTIONS(2702),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2702),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2702),
     [anon_sym_ATsynthesize] = ACTIONS(2702),
@@ -130401,7 +130410,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2704),
     [anon_sym_ATinterface] = ACTIONS(2706),
     [anon_sym_ATimplementation] = ACTIONS(2706),
-    [anon_sym_ATprotocolclass] = ACTIONS(2706),
+    [anon_sym_ATmixin] = ACTIONS(2706),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2706),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2706),
     [anon_sym_ATsynthesize] = ACTIONS(2706),
@@ -130601,7 +130610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2708),
     [anon_sym_ATinterface] = ACTIONS(2710),
     [anon_sym_ATimplementation] = ACTIONS(2710),
-    [anon_sym_ATprotocolclass] = ACTIONS(2710),
+    [anon_sym_ATmixin] = ACTIONS(2710),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2710),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2710),
     [anon_sym_ATsynthesize] = ACTIONS(2710),
@@ -130801,7 +130810,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2712),
     [anon_sym_ATinterface] = ACTIONS(2714),
     [anon_sym_ATimplementation] = ACTIONS(2714),
-    [anon_sym_ATprotocolclass] = ACTIONS(2714),
+    [anon_sym_ATmixin] = ACTIONS(2714),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2714),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2714),
     [anon_sym_ATsynthesize] = ACTIONS(2714),
@@ -131001,7 +131010,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2716),
     [anon_sym_ATinterface] = ACTIONS(2718),
     [anon_sym_ATimplementation] = ACTIONS(2718),
-    [anon_sym_ATprotocolclass] = ACTIONS(2718),
+    [anon_sym_ATmixin] = ACTIONS(2718),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2718),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2718),
     [anon_sym_ATsynthesize] = ACTIONS(2718),
@@ -131201,7 +131210,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2720),
     [anon_sym_ATinterface] = ACTIONS(2722),
     [anon_sym_ATimplementation] = ACTIONS(2722),
-    [anon_sym_ATprotocolclass] = ACTIONS(2722),
+    [anon_sym_ATmixin] = ACTIONS(2722),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2722),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2722),
     [anon_sym_ATsynthesize] = ACTIONS(2722),
@@ -131401,7 +131410,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2724),
     [anon_sym_ATinterface] = ACTIONS(2726),
     [anon_sym_ATimplementation] = ACTIONS(2726),
-    [anon_sym_ATprotocolclass] = ACTIONS(2726),
+    [anon_sym_ATmixin] = ACTIONS(2726),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2726),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2726),
     [anon_sym_ATsynthesize] = ACTIONS(2726),
@@ -131601,7 +131610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2728),
     [anon_sym_ATinterface] = ACTIONS(2730),
     [anon_sym_ATimplementation] = ACTIONS(2730),
-    [anon_sym_ATprotocolclass] = ACTIONS(2730),
+    [anon_sym_ATmixin] = ACTIONS(2730),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2730),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2730),
     [anon_sym_ATsynthesize] = ACTIONS(2730),
@@ -131801,7 +131810,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2736),
     [anon_sym_ATinterface] = ACTIONS(2738),
     [anon_sym_ATimplementation] = ACTIONS(2738),
-    [anon_sym_ATprotocolclass] = ACTIONS(2738),
+    [anon_sym_ATmixin] = ACTIONS(2738),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2738),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2738),
     [anon_sym_ATsynthesize] = ACTIONS(2738),
@@ -132001,7 +132010,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2614),
     [anon_sym_ATinterface] = ACTIONS(2616),
     [anon_sym_ATimplementation] = ACTIONS(2616),
-    [anon_sym_ATprotocolclass] = ACTIONS(2616),
+    [anon_sym_ATmixin] = ACTIONS(2616),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2616),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2616),
     [anon_sym_ATsynthesize] = ACTIONS(2616),
@@ -132201,7 +132210,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2740),
     [anon_sym_ATinterface] = ACTIONS(2742),
     [anon_sym_ATimplementation] = ACTIONS(2742),
-    [anon_sym_ATprotocolclass] = ACTIONS(2742),
+    [anon_sym_ATmixin] = ACTIONS(2742),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2742),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2742),
     [anon_sym_ATsynthesize] = ACTIONS(2742),
@@ -132401,7 +132410,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2744),
     [anon_sym_ATinterface] = ACTIONS(2746),
     [anon_sym_ATimplementation] = ACTIONS(2746),
-    [anon_sym_ATprotocolclass] = ACTIONS(2746),
+    [anon_sym_ATmixin] = ACTIONS(2746),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2746),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2746),
     [anon_sym_ATsynthesize] = ACTIONS(2746),
@@ -132601,7 +132610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2748),
     [anon_sym_ATinterface] = ACTIONS(2750),
     [anon_sym_ATimplementation] = ACTIONS(2750),
-    [anon_sym_ATprotocolclass] = ACTIONS(2750),
+    [anon_sym_ATmixin] = ACTIONS(2750),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2750),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2750),
     [anon_sym_ATsynthesize] = ACTIONS(2750),
@@ -132801,7 +132810,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2752),
     [anon_sym_ATinterface] = ACTIONS(2754),
     [anon_sym_ATimplementation] = ACTIONS(2754),
-    [anon_sym_ATprotocolclass] = ACTIONS(2754),
+    [anon_sym_ATmixin] = ACTIONS(2754),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2754),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2754),
     [anon_sym_ATsynthesize] = ACTIONS(2754),
@@ -133001,7 +133010,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2756),
     [anon_sym_ATinterface] = ACTIONS(2758),
     [anon_sym_ATimplementation] = ACTIONS(2758),
-    [anon_sym_ATprotocolclass] = ACTIONS(2758),
+    [anon_sym_ATmixin] = ACTIONS(2758),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2758),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2758),
     [anon_sym_ATsynthesize] = ACTIONS(2758),
@@ -133201,7 +133210,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2760),
     [anon_sym_ATinterface] = ACTIONS(2762),
     [anon_sym_ATimplementation] = ACTIONS(2762),
-    [anon_sym_ATprotocolclass] = ACTIONS(2762),
+    [anon_sym_ATmixin] = ACTIONS(2762),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2762),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2762),
     [anon_sym_ATsynthesize] = ACTIONS(2762),
@@ -133401,7 +133410,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2764),
     [anon_sym_ATinterface] = ACTIONS(2766),
     [anon_sym_ATimplementation] = ACTIONS(2766),
-    [anon_sym_ATprotocolclass] = ACTIONS(2766),
+    [anon_sym_ATmixin] = ACTIONS(2766),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2766),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2766),
     [anon_sym_ATsynthesize] = ACTIONS(2766),
@@ -133601,7 +133610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2768),
     [anon_sym_ATinterface] = ACTIONS(2770),
     [anon_sym_ATimplementation] = ACTIONS(2770),
-    [anon_sym_ATprotocolclass] = ACTIONS(2770),
+    [anon_sym_ATmixin] = ACTIONS(2770),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2770),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2770),
     [anon_sym_ATsynthesize] = ACTIONS(2770),
@@ -133801,7 +133810,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2772),
     [anon_sym_ATinterface] = ACTIONS(2774),
     [anon_sym_ATimplementation] = ACTIONS(2774),
-    [anon_sym_ATprotocolclass] = ACTIONS(2774),
+    [anon_sym_ATmixin] = ACTIONS(2774),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2774),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2774),
     [anon_sym_ATsynthesize] = ACTIONS(2774),
@@ -134001,7 +134010,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2776),
     [anon_sym_ATinterface] = ACTIONS(2778),
     [anon_sym_ATimplementation] = ACTIONS(2778),
-    [anon_sym_ATprotocolclass] = ACTIONS(2778),
+    [anon_sym_ATmixin] = ACTIONS(2778),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2778),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2778),
     [anon_sym_ATsynthesize] = ACTIONS(2778),
@@ -134201,7 +134210,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2780),
     [anon_sym_ATinterface] = ACTIONS(2782),
     [anon_sym_ATimplementation] = ACTIONS(2782),
-    [anon_sym_ATprotocolclass] = ACTIONS(2782),
+    [anon_sym_ATmixin] = ACTIONS(2782),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2782),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2782),
     [anon_sym_ATsynthesize] = ACTIONS(2782),
@@ -134401,7 +134410,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2780),
     [anon_sym_ATinterface] = ACTIONS(2782),
     [anon_sym_ATimplementation] = ACTIONS(2782),
-    [anon_sym_ATprotocolclass] = ACTIONS(2782),
+    [anon_sym_ATmixin] = ACTIONS(2782),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2782),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2782),
     [anon_sym_ATsynthesize] = ACTIONS(2782),
@@ -134601,7 +134610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2784),
     [anon_sym_ATinterface] = ACTIONS(2786),
     [anon_sym_ATimplementation] = ACTIONS(2786),
-    [anon_sym_ATprotocolclass] = ACTIONS(2786),
+    [anon_sym_ATmixin] = ACTIONS(2786),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2786),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2786),
     [anon_sym_ATsynthesize] = ACTIONS(2786),
@@ -134801,7 +134810,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2788),
     [anon_sym_ATinterface] = ACTIONS(2790),
     [anon_sym_ATimplementation] = ACTIONS(2790),
-    [anon_sym_ATprotocolclass] = ACTIONS(2790),
+    [anon_sym_ATmixin] = ACTIONS(2790),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2790),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2790),
     [anon_sym_ATsynthesize] = ACTIONS(2790),
@@ -135001,7 +135010,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2788),
     [anon_sym_ATinterface] = ACTIONS(2790),
     [anon_sym_ATimplementation] = ACTIONS(2790),
-    [anon_sym_ATprotocolclass] = ACTIONS(2790),
+    [anon_sym_ATmixin] = ACTIONS(2790),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2790),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2790),
     [anon_sym_ATsynthesize] = ACTIONS(2790),
@@ -135201,7 +135210,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2792),
     [anon_sym_ATinterface] = ACTIONS(2794),
     [anon_sym_ATimplementation] = ACTIONS(2794),
-    [anon_sym_ATprotocolclass] = ACTIONS(2794),
+    [anon_sym_ATmixin] = ACTIONS(2794),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2794),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2794),
     [anon_sym_ATsynthesize] = ACTIONS(2794),
@@ -135401,7 +135410,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2804),
     [anon_sym_ATinterface] = ACTIONS(2806),
     [anon_sym_ATimplementation] = ACTIONS(2806),
-    [anon_sym_ATprotocolclass] = ACTIONS(2806),
+    [anon_sym_ATmixin] = ACTIONS(2806),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2806),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2806),
     [anon_sym_ATsynthesize] = ACTIONS(2806),
@@ -135601,7 +135610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2812),
     [anon_sym_ATinterface] = ACTIONS(2814),
     [anon_sym_ATimplementation] = ACTIONS(2814),
-    [anon_sym_ATprotocolclass] = ACTIONS(2814),
+    [anon_sym_ATmixin] = ACTIONS(2814),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2814),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2814),
     [anon_sym_ATsynthesize] = ACTIONS(2814),
@@ -135801,7 +135810,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2622),
     [anon_sym_ATinterface] = ACTIONS(2624),
     [anon_sym_ATimplementation] = ACTIONS(2624),
-    [anon_sym_ATprotocolclass] = ACTIONS(2624),
+    [anon_sym_ATmixin] = ACTIONS(2624),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2624),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2624),
     [anon_sym_ATsynthesize] = ACTIONS(2624),
@@ -136001,7 +136010,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2820),
     [anon_sym_ATinterface] = ACTIONS(2822),
     [anon_sym_ATimplementation] = ACTIONS(2822),
-    [anon_sym_ATprotocolclass] = ACTIONS(2822),
+    [anon_sym_ATmixin] = ACTIONS(2822),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2822),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2822),
     [anon_sym_ATsynthesize] = ACTIONS(2822),
@@ -136201,7 +136210,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2824),
     [anon_sym_ATinterface] = ACTIONS(2826),
     [anon_sym_ATimplementation] = ACTIONS(2826),
-    [anon_sym_ATprotocolclass] = ACTIONS(2826),
+    [anon_sym_ATmixin] = ACTIONS(2826),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2826),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2826),
     [anon_sym_ATsynthesize] = ACTIONS(2826),
@@ -136401,7 +136410,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2828),
     [anon_sym_ATinterface] = ACTIONS(2830),
     [anon_sym_ATimplementation] = ACTIONS(2830),
-    [anon_sym_ATprotocolclass] = ACTIONS(2830),
+    [anon_sym_ATmixin] = ACTIONS(2830),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2830),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2830),
     [anon_sym_ATsynthesize] = ACTIONS(2830),
@@ -136601,7 +136610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2832),
     [anon_sym_ATinterface] = ACTIONS(2834),
     [anon_sym_ATimplementation] = ACTIONS(2834),
-    [anon_sym_ATprotocolclass] = ACTIONS(2834),
+    [anon_sym_ATmixin] = ACTIONS(2834),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2834),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2834),
     [anon_sym_ATsynthesize] = ACTIONS(2834),
@@ -136801,7 +136810,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2840),
     [anon_sym_ATinterface] = ACTIONS(2842),
     [anon_sym_ATimplementation] = ACTIONS(2842),
-    [anon_sym_ATprotocolclass] = ACTIONS(2842),
+    [anon_sym_ATmixin] = ACTIONS(2842),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2842),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2842),
     [anon_sym_ATsynthesize] = ACTIONS(2842),
@@ -137001,7 +137010,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2626),
     [anon_sym_ATinterface] = ACTIONS(2628),
     [anon_sym_ATimplementation] = ACTIONS(2628),
-    [anon_sym_ATprotocolclass] = ACTIONS(2628),
+    [anon_sym_ATmixin] = ACTIONS(2628),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2628),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2628),
     [anon_sym_ATsynthesize] = ACTIONS(2628),
@@ -137201,7 +137210,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2596),
     [anon_sym_ATinterface] = ACTIONS(2598),
     [anon_sym_ATimplementation] = ACTIONS(2598),
-    [anon_sym_ATprotocolclass] = ACTIONS(2598),
+    [anon_sym_ATmixin] = ACTIONS(2598),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2598),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2598),
     [anon_sym_ATsynthesize] = ACTIONS(2598),
@@ -137401,7 +137410,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2856),
     [anon_sym_ATinterface] = ACTIONS(2858),
     [anon_sym_ATimplementation] = ACTIONS(2858),
-    [anon_sym_ATprotocolclass] = ACTIONS(2858),
+    [anon_sym_ATmixin] = ACTIONS(2858),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2858),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2858),
     [anon_sym_ATsynthesize] = ACTIONS(2858),
@@ -137601,7 +137610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2860),
     [anon_sym_ATinterface] = ACTIONS(2862),
     [anon_sym_ATimplementation] = ACTIONS(2862),
-    [anon_sym_ATprotocolclass] = ACTIONS(2862),
+    [anon_sym_ATmixin] = ACTIONS(2862),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2862),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2862),
     [anon_sym_ATsynthesize] = ACTIONS(2862),
@@ -137801,7 +137810,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2634),
     [anon_sym_ATinterface] = ACTIONS(2636),
     [anon_sym_ATimplementation] = ACTIONS(2636),
-    [anon_sym_ATprotocolclass] = ACTIONS(2636),
+    [anon_sym_ATmixin] = ACTIONS(2636),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2636),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2636),
     [anon_sym_ATsynthesize] = ACTIONS(2636),
@@ -138001,7 +138010,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2868),
     [anon_sym_ATinterface] = ACTIONS(2870),
     [anon_sym_ATimplementation] = ACTIONS(2870),
-    [anon_sym_ATprotocolclass] = ACTIONS(2870),
+    [anon_sym_ATmixin] = ACTIONS(2870),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2870),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2870),
     [anon_sym_ATsynthesize] = ACTIONS(2870),
@@ -138201,7 +138210,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2642),
     [anon_sym_ATinterface] = ACTIONS(2644),
     [anon_sym_ATimplementation] = ACTIONS(2644),
-    [anon_sym_ATprotocolclass] = ACTIONS(2644),
+    [anon_sym_ATmixin] = ACTIONS(2644),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2644),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2644),
     [anon_sym_ATsynthesize] = ACTIONS(2644),
@@ -138401,7 +138410,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2680),
     [anon_sym_ATinterface] = ACTIONS(2682),
     [anon_sym_ATimplementation] = ACTIONS(2682),
-    [anon_sym_ATprotocolclass] = ACTIONS(2682),
+    [anon_sym_ATmixin] = ACTIONS(2682),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2682),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2682),
     [anon_sym_ATsynthesize] = ACTIONS(2682),
@@ -138601,7 +138610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2608),
     [anon_sym_ATinterface] = ACTIONS(2610),
     [anon_sym_ATimplementation] = ACTIONS(2610),
-    [anon_sym_ATprotocolclass] = ACTIONS(2610),
+    [anon_sym_ATmixin] = ACTIONS(2610),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2610),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2610),
     [anon_sym_ATsynthesize] = ACTIONS(2610),
@@ -138801,7 +138810,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2676),
     [anon_sym_ATinterface] = ACTIONS(2678),
     [anon_sym_ATimplementation] = ACTIONS(2678),
-    [anon_sym_ATprotocolclass] = ACTIONS(2678),
+    [anon_sym_ATmixin] = ACTIONS(2678),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2678),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2678),
     [anon_sym_ATsynthesize] = ACTIONS(2678),
@@ -139001,7 +139010,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2808),
     [anon_sym_ATinterface] = ACTIONS(2810),
     [anon_sym_ATimplementation] = ACTIONS(2810),
-    [anon_sym_ATprotocolclass] = ACTIONS(2810),
+    [anon_sym_ATmixin] = ACTIONS(2810),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2810),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2810),
     [anon_sym_ATsynthesize] = ACTIONS(2810),
@@ -139201,7 +139210,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2852),
     [anon_sym_ATinterface] = ACTIONS(2854),
     [anon_sym_ATimplementation] = ACTIONS(2854),
-    [anon_sym_ATprotocolclass] = ACTIONS(2854),
+    [anon_sym_ATmixin] = ACTIONS(2854),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2854),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2854),
     [anon_sym_ATsynthesize] = ACTIONS(2854),
@@ -139401,7 +139410,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2864),
     [anon_sym_ATinterface] = ACTIONS(2866),
     [anon_sym_ATimplementation] = ACTIONS(2866),
-    [anon_sym_ATprotocolclass] = ACTIONS(2866),
+    [anon_sym_ATmixin] = ACTIONS(2866),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2866),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2866),
     [anon_sym_ATsynthesize] = ACTIONS(2866),
@@ -139601,7 +139610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2732),
     [anon_sym_ATinterface] = ACTIONS(2734),
     [anon_sym_ATimplementation] = ACTIONS(2734),
-    [anon_sym_ATprotocolclass] = ACTIONS(2734),
+    [anon_sym_ATmixin] = ACTIONS(2734),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2734),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2734),
     [anon_sym_ATsynthesize] = ACTIONS(2734),
@@ -139801,7 +139810,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2872),
     [anon_sym_ATinterface] = ACTIONS(2874),
     [anon_sym_ATimplementation] = ACTIONS(2874),
-    [anon_sym_ATprotocolclass] = ACTIONS(2874),
+    [anon_sym_ATmixin] = ACTIONS(2874),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2874),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2874),
     [anon_sym_ATsynthesize] = ACTIONS(2874),
@@ -140001,7 +140010,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2876),
     [anon_sym_ATinterface] = ACTIONS(2878),
     [anon_sym_ATimplementation] = ACTIONS(2878),
-    [anon_sym_ATprotocolclass] = ACTIONS(2878),
+    [anon_sym_ATmixin] = ACTIONS(2878),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2878),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2878),
     [anon_sym_ATsynthesize] = ACTIONS(2878),
@@ -140201,7 +140210,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2796),
     [anon_sym_ATinterface] = ACTIONS(2798),
     [anon_sym_ATimplementation] = ACTIONS(2798),
-    [anon_sym_ATprotocolclass] = ACTIONS(2798),
+    [anon_sym_ATmixin] = ACTIONS(2798),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2798),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2798),
     [anon_sym_ATsynthesize] = ACTIONS(2798),
@@ -140401,7 +140410,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2800),
     [anon_sym_ATinterface] = ACTIONS(2802),
     [anon_sym_ATimplementation] = ACTIONS(2802),
-    [anon_sym_ATprotocolclass] = ACTIONS(2802),
+    [anon_sym_ATmixin] = ACTIONS(2802),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2802),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2802),
     [anon_sym_ATsynthesize] = ACTIONS(2802),
@@ -140601,7 +140610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2618),
     [anon_sym_ATinterface] = ACTIONS(2620),
     [anon_sym_ATimplementation] = ACTIONS(2620),
-    [anon_sym_ATprotocolclass] = ACTIONS(2620),
+    [anon_sym_ATmixin] = ACTIONS(2620),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2620),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2620),
     [anon_sym_ATsynthesize] = ACTIONS(2620),
@@ -140801,7 +140810,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2844),
     [anon_sym_ATinterface] = ACTIONS(2846),
     [anon_sym_ATimplementation] = ACTIONS(2846),
-    [anon_sym_ATprotocolclass] = ACTIONS(2846),
+    [anon_sym_ATmixin] = ACTIONS(2846),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2846),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2846),
     [anon_sym_ATsynthesize] = ACTIONS(2846),
@@ -141003,7 +141012,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2306),
     [anon_sym_ATinterface] = ACTIONS(2308),
     [anon_sym_ATimplementation] = ACTIONS(2308),
-    [anon_sym_ATprotocolclass] = ACTIONS(2308),
+    [anon_sym_ATmixin] = ACTIONS(2308),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2308),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2308),
     [anon_sym_ATcatch] = ACTIONS(2884),
@@ -141201,7 +141210,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2848),
     [anon_sym_ATinterface] = ACTIONS(2850),
     [anon_sym_ATimplementation] = ACTIONS(2850),
-    [anon_sym_ATprotocolclass] = ACTIONS(2850),
+    [anon_sym_ATmixin] = ACTIONS(2850),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2850),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2850),
     [anon_sym_ATsynthesize] = ACTIONS(2850),
@@ -141401,7 +141410,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2426),
     [anon_sym_ATinterface] = ACTIONS(2428),
     [anon_sym_ATimplementation] = ACTIONS(2428),
-    [anon_sym_ATprotocolclass] = ACTIONS(2428),
+    [anon_sym_ATmixin] = ACTIONS(2428),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2428),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2428),
     [anon_sym_ATsynthesize] = ACTIONS(2428),
@@ -141601,7 +141610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2696),
     [anon_sym_ATinterface] = ACTIONS(2698),
     [anon_sym_ATimplementation] = ACTIONS(2698),
-    [anon_sym_ATprotocolclass] = ACTIONS(2698),
+    [anon_sym_ATmixin] = ACTIONS(2698),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2698),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2698),
     [anon_sym_ATsynthesize] = ACTIONS(2698),
@@ -141801,7 +141810,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2604),
     [anon_sym_ATinterface] = ACTIONS(2606),
     [anon_sym_ATimplementation] = ACTIONS(2606),
-    [anon_sym_ATprotocolclass] = ACTIONS(2606),
+    [anon_sym_ATmixin] = ACTIONS(2606),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2606),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2606),
     [anon_sym_ATsynthesize] = ACTIONS(2606),
@@ -142001,7 +142010,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2600),
     [anon_sym_ATinterface] = ACTIONS(2602),
     [anon_sym_ATimplementation] = ACTIONS(2602),
-    [anon_sym_ATprotocolclass] = ACTIONS(2602),
+    [anon_sym_ATmixin] = ACTIONS(2602),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2602),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2602),
     [anon_sym_ATsynthesize] = ACTIONS(2602),
@@ -142201,7 +142210,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2650),
     [anon_sym_ATinterface] = ACTIONS(2653),
     [anon_sym_ATimplementation] = ACTIONS(2653),
-    [anon_sym_ATprotocolclass] = ACTIONS(2653),
+    [anon_sym_ATmixin] = ACTIONS(2653),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2653),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2653),
     [anon_sym_ATsynthesize] = ACTIONS(2653),
@@ -142401,7 +142410,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2646),
     [anon_sym_ATinterface] = ACTIONS(2648),
     [anon_sym_ATimplementation] = ACTIONS(2648),
-    [anon_sym_ATprotocolclass] = ACTIONS(2648),
+    [anon_sym_ATmixin] = ACTIONS(2648),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2648),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2648),
     [anon_sym_ATsynthesize] = ACTIONS(2648),
@@ -142601,7 +142610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2816),
     [anon_sym_ATinterface] = ACTIONS(2818),
     [anon_sym_ATimplementation] = ACTIONS(2818),
-    [anon_sym_ATprotocolclass] = ACTIONS(2818),
+    [anon_sym_ATmixin] = ACTIONS(2818),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2818),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2818),
     [anon_sym_ATsynthesize] = ACTIONS(2818),
@@ -142800,7 +142809,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2448),
     [anon_sym_ATinterface] = ACTIONS(2450),
     [anon_sym_ATimplementation] = ACTIONS(2450),
-    [anon_sym_ATprotocolclass] = ACTIONS(2450),
+    [anon_sym_ATmixin] = ACTIONS(2450),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2450),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2450),
     [anon_sym_ATsynthesize] = ACTIONS(2450),
@@ -142999,7 +143008,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2498),
     [anon_sym_ATinterface] = ACTIONS(2500),
     [anon_sym_ATimplementation] = ACTIONS(2500),
-    [anon_sym_ATprotocolclass] = ACTIONS(2500),
+    [anon_sym_ATmixin] = ACTIONS(2500),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2500),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2500),
     [anon_sym_ATsynthesize] = ACTIONS(2500),
@@ -143198,7 +143207,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2464),
     [anon_sym_ATinterface] = ACTIONS(2466),
     [anon_sym_ATimplementation] = ACTIONS(2466),
-    [anon_sym_ATprotocolclass] = ACTIONS(2466),
+    [anon_sym_ATmixin] = ACTIONS(2466),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2466),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2466),
     [anon_sym_ATsynthesize] = ACTIONS(2466),
@@ -143397,7 +143406,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2506),
     [anon_sym_ATinterface] = ACTIONS(2508),
     [anon_sym_ATimplementation] = ACTIONS(2508),
-    [anon_sym_ATprotocolclass] = ACTIONS(2508),
+    [anon_sym_ATmixin] = ACTIONS(2508),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2508),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2508),
     [anon_sym_ATsynthesize] = ACTIONS(2508),
@@ -143596,7 +143605,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2514),
     [anon_sym_ATinterface] = ACTIONS(2516),
     [anon_sym_ATimplementation] = ACTIONS(2516),
-    [anon_sym_ATprotocolclass] = ACTIONS(2516),
+    [anon_sym_ATmixin] = ACTIONS(2516),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2516),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2516),
     [anon_sym_ATsynthesize] = ACTIONS(2516),
@@ -143795,7 +143804,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2518),
     [anon_sym_ATinterface] = ACTIONS(2520),
     [anon_sym_ATimplementation] = ACTIONS(2520),
-    [anon_sym_ATprotocolclass] = ACTIONS(2520),
+    [anon_sym_ATmixin] = ACTIONS(2520),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2520),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2520),
     [anon_sym_ATsynthesize] = ACTIONS(2520),
@@ -143994,7 +144003,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2522),
     [anon_sym_ATinterface] = ACTIONS(2524),
     [anon_sym_ATimplementation] = ACTIONS(2524),
-    [anon_sym_ATprotocolclass] = ACTIONS(2524),
+    [anon_sym_ATmixin] = ACTIONS(2524),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2524),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2524),
     [anon_sym_ATsynthesize] = ACTIONS(2524),
@@ -144193,7 +144202,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2526),
     [anon_sym_ATinterface] = ACTIONS(2528),
     [anon_sym_ATimplementation] = ACTIONS(2528),
-    [anon_sym_ATprotocolclass] = ACTIONS(2528),
+    [anon_sym_ATmixin] = ACTIONS(2528),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2528),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2528),
     [anon_sym_ATsynthesize] = ACTIONS(2528),
@@ -144392,7 +144401,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2472),
     [anon_sym_ATinterface] = ACTIONS(2474),
     [anon_sym_ATimplementation] = ACTIONS(2474),
-    [anon_sym_ATprotocolclass] = ACTIONS(2474),
+    [anon_sym_ATmixin] = ACTIONS(2474),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2474),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2474),
     [anon_sym_ATsynthesize] = ACTIONS(2474),
@@ -144591,7 +144600,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2482),
     [anon_sym_ATinterface] = ACTIONS(2484),
     [anon_sym_ATimplementation] = ACTIONS(2484),
-    [anon_sym_ATprotocolclass] = ACTIONS(2484),
+    [anon_sym_ATmixin] = ACTIONS(2484),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2484),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2484),
     [anon_sym_ATsynthesize] = ACTIONS(2484),
@@ -144790,7 +144799,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2306),
     [anon_sym_ATinterface] = ACTIONS(2308),
     [anon_sym_ATimplementation] = ACTIONS(2308),
-    [anon_sym_ATprotocolclass] = ACTIONS(2308),
+    [anon_sym_ATmixin] = ACTIONS(2308),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2308),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2308),
     [anon_sym_ATsynthesize] = ACTIONS(2308),
@@ -144989,7 +144998,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2538),
     [anon_sym_ATinterface] = ACTIONS(2540),
     [anon_sym_ATimplementation] = ACTIONS(2540),
-    [anon_sym_ATprotocolclass] = ACTIONS(2540),
+    [anon_sym_ATmixin] = ACTIONS(2540),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2540),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2540),
     [anon_sym_ATsynthesize] = ACTIONS(2540),
@@ -145188,7 +145197,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2542),
     [anon_sym_ATinterface] = ACTIONS(2544),
     [anon_sym_ATimplementation] = ACTIONS(2544),
-    [anon_sym_ATprotocolclass] = ACTIONS(2544),
+    [anon_sym_ATmixin] = ACTIONS(2544),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2544),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2544),
     [anon_sym_ATsynthesize] = ACTIONS(2544),
@@ -145387,7 +145396,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2486),
     [anon_sym_ATinterface] = ACTIONS(2488),
     [anon_sym_ATimplementation] = ACTIONS(2488),
-    [anon_sym_ATprotocolclass] = ACTIONS(2488),
+    [anon_sym_ATmixin] = ACTIONS(2488),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2488),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2488),
     [anon_sym_ATsynthesize] = ACTIONS(2488),
@@ -145586,7 +145595,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2550),
     [anon_sym_ATinterface] = ACTIONS(2552),
     [anon_sym_ATimplementation] = ACTIONS(2552),
-    [anon_sym_ATprotocolclass] = ACTIONS(2552),
+    [anon_sym_ATmixin] = ACTIONS(2552),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2552),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2552),
     [anon_sym_ATsynthesize] = ACTIONS(2552),
@@ -145785,7 +145794,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2554),
     [anon_sym_ATinterface] = ACTIONS(2556),
     [anon_sym_ATimplementation] = ACTIONS(2556),
-    [anon_sym_ATprotocolclass] = ACTIONS(2556),
+    [anon_sym_ATmixin] = ACTIONS(2556),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2556),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2556),
     [anon_sym_ATsynthesize] = ACTIONS(2556),
@@ -145984,7 +145993,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2558),
     [anon_sym_ATinterface] = ACTIONS(2560),
     [anon_sym_ATimplementation] = ACTIONS(2560),
-    [anon_sym_ATprotocolclass] = ACTIONS(2560),
+    [anon_sym_ATmixin] = ACTIONS(2560),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2560),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2560),
     [anon_sym_ATsynthesize] = ACTIONS(2560),
@@ -146183,7 +146192,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2566),
     [anon_sym_ATinterface] = ACTIONS(2568),
     [anon_sym_ATimplementation] = ACTIONS(2568),
-    [anon_sym_ATprotocolclass] = ACTIONS(2568),
+    [anon_sym_ATmixin] = ACTIONS(2568),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2568),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2568),
     [anon_sym_ATsynthesize] = ACTIONS(2568),
@@ -146382,7 +146391,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2570),
     [anon_sym_ATinterface] = ACTIONS(2572),
     [anon_sym_ATimplementation] = ACTIONS(2572),
-    [anon_sym_ATprotocolclass] = ACTIONS(2572),
+    [anon_sym_ATmixin] = ACTIONS(2572),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2572),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2572),
     [anon_sym_ATsynthesize] = ACTIONS(2572),
@@ -146581,7 +146590,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2574),
     [anon_sym_ATinterface] = ACTIONS(2576),
     [anon_sym_ATimplementation] = ACTIONS(2576),
-    [anon_sym_ATprotocolclass] = ACTIONS(2576),
+    [anon_sym_ATmixin] = ACTIONS(2576),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2576),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2576),
     [anon_sym_ATsynthesize] = ACTIONS(2576),
@@ -146780,7 +146789,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2432),
     [anon_sym_ATinterface] = ACTIONS(2434),
     [anon_sym_ATimplementation] = ACTIONS(2434),
-    [anon_sym_ATprotocolclass] = ACTIONS(2434),
+    [anon_sym_ATmixin] = ACTIONS(2434),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2434),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2434),
     [anon_sym_ATsynthesize] = ACTIONS(2434),
@@ -146979,7 +146988,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2578),
     [anon_sym_ATinterface] = ACTIONS(2580),
     [anon_sym_ATimplementation] = ACTIONS(2580),
-    [anon_sym_ATprotocolclass] = ACTIONS(2580),
+    [anon_sym_ATmixin] = ACTIONS(2580),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2580),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2580),
     [anon_sym_ATsynthesize] = ACTIONS(2580),
@@ -147178,7 +147187,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2582),
     [anon_sym_ATinterface] = ACTIONS(2584),
     [anon_sym_ATimplementation] = ACTIONS(2584),
-    [anon_sym_ATprotocolclass] = ACTIONS(2584),
+    [anon_sym_ATmixin] = ACTIONS(2584),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2584),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2584),
     [anon_sym_ATsynthesize] = ACTIONS(2584),
@@ -147377,7 +147386,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -147576,7 +147585,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -147775,7 +147784,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -147974,7 +147983,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -148173,7 +148182,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -148372,7 +148381,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -148571,7 +148580,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -148770,7 +148779,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -148969,7 +148978,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -149168,7 +149177,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -149367,7 +149376,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -149566,7 +149575,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -149765,7 +149774,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -149964,7 +149973,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2494),
     [anon_sym_ATinterface] = ACTIONS(2496),
     [anon_sym_ATimplementation] = ACTIONS(2496),
-    [anon_sym_ATprotocolclass] = ACTIONS(2496),
+    [anon_sym_ATmixin] = ACTIONS(2496),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2496),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2496),
     [anon_sym_ATsynthesize] = ACTIONS(2496),
@@ -150163,7 +150172,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -150362,7 +150371,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -150561,7 +150570,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -150760,7 +150769,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2370),
     [anon_sym_ATinterface] = ACTIONS(2372),
     [anon_sym_ATimplementation] = ACTIONS(2372),
-    [anon_sym_ATprotocolclass] = ACTIONS(2372),
+    [anon_sym_ATmixin] = ACTIONS(2372),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2372),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2372),
     [anon_sym_ATsynthesize] = ACTIONS(2372),
@@ -150959,7 +150968,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2378),
     [anon_sym_ATinterface] = ACTIONS(2380),
     [anon_sym_ATimplementation] = ACTIONS(2380),
-    [anon_sym_ATprotocolclass] = ACTIONS(2380),
+    [anon_sym_ATmixin] = ACTIONS(2380),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2380),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2380),
     [anon_sym_ATsynthesize] = ACTIONS(2380),
@@ -151158,7 +151167,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2444),
     [anon_sym_ATinterface] = ACTIONS(2446),
     [anon_sym_ATimplementation] = ACTIONS(2446),
-    [anon_sym_ATprotocolclass] = ACTIONS(2446),
+    [anon_sym_ATmixin] = ACTIONS(2446),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2446),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2446),
     [anon_sym_ATsynthesize] = ACTIONS(2446),
@@ -151357,7 +151366,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2366),
     [anon_sym_ATinterface] = ACTIONS(2368),
     [anon_sym_ATimplementation] = ACTIONS(2368),
-    [anon_sym_ATprotocolclass] = ACTIONS(2368),
+    [anon_sym_ATmixin] = ACTIONS(2368),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2368),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2368),
     [anon_sym_ATsynthesize] = ACTIONS(2368),
@@ -151556,7 +151565,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATsynthesize] = ACTIONS(2462),
@@ -151755,7 +151764,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATsynthesize] = ACTIONS(2462),
@@ -151954,7 +151963,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATsynthesize] = ACTIONS(2462),
@@ -152155,7 +152164,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2330),
     [anon_sym_ATinterface] = ACTIONS(2332),
     [anon_sym_ATimplementation] = ACTIONS(2332),
-    [anon_sym_ATprotocolclass] = ACTIONS(2332),
+    [anon_sym_ATmixin] = ACTIONS(2332),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2332),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2332),
     [anon_sym_ATcatch] = ACTIONS(2894),
@@ -152352,7 +152361,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATsynthesize] = ACTIONS(2536),
@@ -152551,7 +152560,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATsynthesize] = ACTIONS(2536),
@@ -152750,7 +152759,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATsynthesize] = ACTIONS(2536),
@@ -152949,7 +152958,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2562),
     [anon_sym_ATinterface] = ACTIONS(2564),
     [anon_sym_ATimplementation] = ACTIONS(2564),
-    [anon_sym_ATprotocolclass] = ACTIONS(2564),
+    [anon_sym_ATmixin] = ACTIONS(2564),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2564),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2564),
     [anon_sym_ATsynthesize] = ACTIONS(2564),
@@ -153148,7 +153157,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2562),
     [anon_sym_ATinterface] = ACTIONS(2564),
     [anon_sym_ATimplementation] = ACTIONS(2564),
-    [anon_sym_ATprotocolclass] = ACTIONS(2564),
+    [anon_sym_ATmixin] = ACTIONS(2564),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2564),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2564),
     [anon_sym_ATsynthesize] = ACTIONS(2564),
@@ -153347,7 +153356,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2586),
     [anon_sym_ATinterface] = ACTIONS(2588),
     [anon_sym_ATimplementation] = ACTIONS(2588),
-    [anon_sym_ATprotocolclass] = ACTIONS(2588),
+    [anon_sym_ATmixin] = ACTIONS(2588),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2588),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2588),
     [anon_sym_ATsynthesize] = ACTIONS(2588),
@@ -153546,7 +153555,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2440),
     [anon_sym_ATinterface] = ACTIONS(2442),
     [anon_sym_ATimplementation] = ACTIONS(2442),
-    [anon_sym_ATprotocolclass] = ACTIONS(2442),
+    [anon_sym_ATmixin] = ACTIONS(2442),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2442),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2442),
     [anon_sym_ATsynthesize] = ACTIONS(2442),
@@ -153745,7 +153754,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2440),
     [anon_sym_ATinterface] = ACTIONS(2442),
     [anon_sym_ATimplementation] = ACTIONS(2442),
-    [anon_sym_ATprotocolclass] = ACTIONS(2442),
+    [anon_sym_ATmixin] = ACTIONS(2442),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2442),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2442),
     [anon_sym_ATsynthesize] = ACTIONS(2442),
@@ -153944,7 +153953,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2448),
     [anon_sym_ATinterface] = ACTIONS(2450),
     [anon_sym_ATimplementation] = ACTIONS(2450),
-    [anon_sym_ATprotocolclass] = ACTIONS(2450),
+    [anon_sym_ATmixin] = ACTIONS(2450),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2450),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2450),
     [anon_sym_ATsynthesize] = ACTIONS(2450),
@@ -154143,7 +154152,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2452),
     [anon_sym_ATinterface] = ACTIONS(2454),
     [anon_sym_ATimplementation] = ACTIONS(2454),
-    [anon_sym_ATprotocolclass] = ACTIONS(2454),
+    [anon_sym_ATmixin] = ACTIONS(2454),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2454),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2454),
     [anon_sym_ATsynthesize] = ACTIONS(2454),
@@ -154342,7 +154351,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2456),
     [anon_sym_ATinterface] = ACTIONS(2458),
     [anon_sym_ATimplementation] = ACTIONS(2458),
-    [anon_sym_ATprotocolclass] = ACTIONS(2458),
+    [anon_sym_ATmixin] = ACTIONS(2458),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2458),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2458),
     [anon_sym_ATsynthesize] = ACTIONS(2458),
@@ -154541,7 +154550,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2490),
     [anon_sym_ATinterface] = ACTIONS(2492),
     [anon_sym_ATimplementation] = ACTIONS(2492),
-    [anon_sym_ATprotocolclass] = ACTIONS(2492),
+    [anon_sym_ATmixin] = ACTIONS(2492),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2492),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2492),
     [anon_sym_ATsynthesize] = ACTIONS(2492),
@@ -154740,7 +154749,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2456),
     [anon_sym_ATinterface] = ACTIONS(2458),
     [anon_sym_ATimplementation] = ACTIONS(2458),
-    [anon_sym_ATprotocolclass] = ACTIONS(2458),
+    [anon_sym_ATmixin] = ACTIONS(2458),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2458),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2458),
     [anon_sym_ATsynthesize] = ACTIONS(2458),
@@ -154939,7 +154948,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2452),
     [anon_sym_ATinterface] = ACTIONS(2454),
     [anon_sym_ATimplementation] = ACTIONS(2454),
-    [anon_sym_ATprotocolclass] = ACTIONS(2454),
+    [anon_sym_ATmixin] = ACTIONS(2454),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2454),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2454),
     [anon_sym_ATsynthesize] = ACTIONS(2454),
@@ -155138,7 +155147,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2502),
     [anon_sym_ATinterface] = ACTIONS(2504),
     [anon_sym_ATimplementation] = ACTIONS(2504),
-    [anon_sym_ATprotocolclass] = ACTIONS(2504),
+    [anon_sym_ATmixin] = ACTIONS(2504),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2504),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2504),
     [anon_sym_ATsynthesize] = ACTIONS(2504),
@@ -155337,7 +155346,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2530),
     [anon_sym_ATinterface] = ACTIONS(2532),
     [anon_sym_ATimplementation] = ACTIONS(2532),
-    [anon_sym_ATprotocolclass] = ACTIONS(2532),
+    [anon_sym_ATmixin] = ACTIONS(2532),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2532),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2532),
     [anon_sym_ATsynthesize] = ACTIONS(2532),
@@ -155536,7 +155545,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2510),
     [anon_sym_ATinterface] = ACTIONS(2512),
     [anon_sym_ATimplementation] = ACTIONS(2512),
-    [anon_sym_ATprotocolclass] = ACTIONS(2512),
+    [anon_sym_ATmixin] = ACTIONS(2512),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2512),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2512),
     [anon_sym_ATsynthesize] = ACTIONS(2512),
@@ -155735,7 +155744,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2510),
     [anon_sym_ATinterface] = ACTIONS(2512),
     [anon_sym_ATimplementation] = ACTIONS(2512),
-    [anon_sym_ATprotocolclass] = ACTIONS(2512),
+    [anon_sym_ATmixin] = ACTIONS(2512),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2512),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2512),
     [anon_sym_ATsynthesize] = ACTIONS(2512),
@@ -155934,7 +155943,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2502),
     [anon_sym_ATinterface] = ACTIONS(2504),
     [anon_sym_ATimplementation] = ACTIONS(2504),
-    [anon_sym_ATprotocolclass] = ACTIONS(2504),
+    [anon_sym_ATmixin] = ACTIONS(2504),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2504),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2504),
     [anon_sym_ATsynthesize] = ACTIONS(2504),
@@ -156133,7 +156142,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2530),
     [anon_sym_ATinterface] = ACTIONS(2532),
     [anon_sym_ATimplementation] = ACTIONS(2532),
-    [anon_sym_ATprotocolclass] = ACTIONS(2532),
+    [anon_sym_ATmixin] = ACTIONS(2532),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2532),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2532),
     [anon_sym_ATsynthesize] = ACTIONS(2532),
@@ -156332,7 +156341,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2546),
     [anon_sym_ATinterface] = ACTIONS(2548),
     [anon_sym_ATimplementation] = ACTIONS(2548),
-    [anon_sym_ATprotocolclass] = ACTIONS(2548),
+    [anon_sym_ATmixin] = ACTIONS(2548),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2548),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2548),
     [anon_sym_ATsynthesize] = ACTIONS(2548),
@@ -156531,7 +156540,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2546),
     [anon_sym_ATinterface] = ACTIONS(2548),
     [anon_sym_ATimplementation] = ACTIONS(2548),
-    [anon_sym_ATprotocolclass] = ACTIONS(2548),
+    [anon_sym_ATmixin] = ACTIONS(2548),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2548),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2548),
     [anon_sym_ATsynthesize] = ACTIONS(2548),
@@ -156730,7 +156739,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2468),
     [anon_sym_ATinterface] = ACTIONS(2470),
     [anon_sym_ATimplementation] = ACTIONS(2470),
-    [anon_sym_ATprotocolclass] = ACTIONS(2470),
+    [anon_sym_ATmixin] = ACTIONS(2470),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2470),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2470),
     [anon_sym_ATsynthesize] = ACTIONS(2470),
@@ -156929,7 +156938,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATsynthesize] = ACTIONS(2438),
@@ -157127,7 +157136,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2840),
     [anon_sym_ATinterface] = ACTIONS(2842),
     [anon_sym_ATimplementation] = ACTIONS(2842),
-    [anon_sym_ATprotocolclass] = ACTIONS(2842),
+    [anon_sym_ATmixin] = ACTIONS(2842),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2842),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2842),
     [anon_sym_ATsynthesize] = ACTIONS(2842),
@@ -157325,7 +157334,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2712),
     [anon_sym_ATinterface] = ACTIONS(2714),
     [anon_sym_ATimplementation] = ACTIONS(2714),
-    [anon_sym_ATprotocolclass] = ACTIONS(2714),
+    [anon_sym_ATmixin] = ACTIONS(2714),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2714),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2714),
     [anon_sym_ATsynthesize] = ACTIONS(2714),
@@ -157523,7 +157532,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2716),
     [anon_sym_ATinterface] = ACTIONS(2718),
     [anon_sym_ATimplementation] = ACTIONS(2718),
-    [anon_sym_ATprotocolclass] = ACTIONS(2718),
+    [anon_sym_ATmixin] = ACTIONS(2718),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2718),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2718),
     [anon_sym_ATsynthesize] = ACTIONS(2718),
@@ -157721,7 +157730,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2720),
     [anon_sym_ATinterface] = ACTIONS(2722),
     [anon_sym_ATimplementation] = ACTIONS(2722),
-    [anon_sym_ATprotocolclass] = ACTIONS(2722),
+    [anon_sym_ATmixin] = ACTIONS(2722),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2722),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2722),
     [anon_sym_ATsynthesize] = ACTIONS(2722),
@@ -157919,7 +157928,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2724),
     [anon_sym_ATinterface] = ACTIONS(2726),
     [anon_sym_ATimplementation] = ACTIONS(2726),
-    [anon_sym_ATprotocolclass] = ACTIONS(2726),
+    [anon_sym_ATmixin] = ACTIONS(2726),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2726),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2726),
     [anon_sym_ATsynthesize] = ACTIONS(2726),
@@ -158117,7 +158126,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2728),
     [anon_sym_ATinterface] = ACTIONS(2730),
     [anon_sym_ATimplementation] = ACTIONS(2730),
-    [anon_sym_ATprotocolclass] = ACTIONS(2730),
+    [anon_sym_ATmixin] = ACTIONS(2730),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2730),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2730),
     [anon_sym_ATsynthesize] = ACTIONS(2730),
@@ -158315,7 +158324,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2646),
     [anon_sym_ATinterface] = ACTIONS(2648),
     [anon_sym_ATimplementation] = ACTIONS(2648),
-    [anon_sym_ATprotocolclass] = ACTIONS(2648),
+    [anon_sym_ATmixin] = ACTIONS(2648),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2648),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2648),
     [anon_sym_ATsynthesize] = ACTIONS(2648),
@@ -158513,7 +158522,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2736),
     [anon_sym_ATinterface] = ACTIONS(2738),
     [anon_sym_ATimplementation] = ACTIONS(2738),
-    [anon_sym_ATprotocolclass] = ACTIONS(2738),
+    [anon_sym_ATmixin] = ACTIONS(2738),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2738),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2738),
     [anon_sym_ATsynthesize] = ACTIONS(2738),
@@ -158711,7 +158720,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2614),
     [anon_sym_ATinterface] = ACTIONS(2616),
     [anon_sym_ATimplementation] = ACTIONS(2616),
-    [anon_sym_ATprotocolclass] = ACTIONS(2616),
+    [anon_sym_ATmixin] = ACTIONS(2616),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2616),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2616),
     [anon_sym_ATsynthesize] = ACTIONS(2616),
@@ -158909,7 +158918,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2740),
     [anon_sym_ATinterface] = ACTIONS(2742),
     [anon_sym_ATimplementation] = ACTIONS(2742),
-    [anon_sym_ATprotocolclass] = ACTIONS(2742),
+    [anon_sym_ATmixin] = ACTIONS(2742),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2742),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2742),
     [anon_sym_ATsynthesize] = ACTIONS(2742),
@@ -159107,7 +159116,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2744),
     [anon_sym_ATinterface] = ACTIONS(2746),
     [anon_sym_ATimplementation] = ACTIONS(2746),
-    [anon_sym_ATprotocolclass] = ACTIONS(2746),
+    [anon_sym_ATmixin] = ACTIONS(2746),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2746),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2746),
     [anon_sym_ATsynthesize] = ACTIONS(2746),
@@ -159305,7 +159314,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2748),
     [anon_sym_ATinterface] = ACTIONS(2750),
     [anon_sym_ATimplementation] = ACTIONS(2750),
-    [anon_sym_ATprotocolclass] = ACTIONS(2750),
+    [anon_sym_ATmixin] = ACTIONS(2750),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2750),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2750),
     [anon_sym_ATsynthesize] = ACTIONS(2750),
@@ -159503,7 +159512,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2752),
     [anon_sym_ATinterface] = ACTIONS(2754),
     [anon_sym_ATimplementation] = ACTIONS(2754),
-    [anon_sym_ATprotocolclass] = ACTIONS(2754),
+    [anon_sym_ATmixin] = ACTIONS(2754),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2754),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2754),
     [anon_sym_ATsynthesize] = ACTIONS(2754),
@@ -159701,7 +159710,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2756),
     [anon_sym_ATinterface] = ACTIONS(2758),
     [anon_sym_ATimplementation] = ACTIONS(2758),
-    [anon_sym_ATprotocolclass] = ACTIONS(2758),
+    [anon_sym_ATmixin] = ACTIONS(2758),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2758),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2758),
     [anon_sym_ATsynthesize] = ACTIONS(2758),
@@ -159899,7 +159908,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2760),
     [anon_sym_ATinterface] = ACTIONS(2762),
     [anon_sym_ATimplementation] = ACTIONS(2762),
-    [anon_sym_ATprotocolclass] = ACTIONS(2762),
+    [anon_sym_ATmixin] = ACTIONS(2762),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2762),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2762),
     [anon_sym_ATsynthesize] = ACTIONS(2762),
@@ -160097,7 +160106,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2764),
     [anon_sym_ATinterface] = ACTIONS(2766),
     [anon_sym_ATimplementation] = ACTIONS(2766),
-    [anon_sym_ATprotocolclass] = ACTIONS(2766),
+    [anon_sym_ATmixin] = ACTIONS(2766),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2766),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2766),
     [anon_sym_ATsynthesize] = ACTIONS(2766),
@@ -160295,7 +160304,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2768),
     [anon_sym_ATinterface] = ACTIONS(2770),
     [anon_sym_ATimplementation] = ACTIONS(2770),
-    [anon_sym_ATprotocolclass] = ACTIONS(2770),
+    [anon_sym_ATmixin] = ACTIONS(2770),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2770),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2770),
     [anon_sym_ATsynthesize] = ACTIONS(2770),
@@ -160493,7 +160502,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2772),
     [anon_sym_ATinterface] = ACTIONS(2774),
     [anon_sym_ATimplementation] = ACTIONS(2774),
-    [anon_sym_ATprotocolclass] = ACTIONS(2774),
+    [anon_sym_ATmixin] = ACTIONS(2774),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2774),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2774),
     [anon_sym_ATsynthesize] = ACTIONS(2774),
@@ -160691,7 +160700,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2776),
     [anon_sym_ATinterface] = ACTIONS(2778),
     [anon_sym_ATimplementation] = ACTIONS(2778),
-    [anon_sym_ATprotocolclass] = ACTIONS(2778),
+    [anon_sym_ATmixin] = ACTIONS(2778),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2778),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2778),
     [anon_sym_ATsynthesize] = ACTIONS(2778),
@@ -160889,7 +160898,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2780),
     [anon_sym_ATinterface] = ACTIONS(2782),
     [anon_sym_ATimplementation] = ACTIONS(2782),
-    [anon_sym_ATprotocolclass] = ACTIONS(2782),
+    [anon_sym_ATmixin] = ACTIONS(2782),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2782),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2782),
     [anon_sym_ATsynthesize] = ACTIONS(2782),
@@ -161087,7 +161096,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2780),
     [anon_sym_ATinterface] = ACTIONS(2782),
     [anon_sym_ATimplementation] = ACTIONS(2782),
-    [anon_sym_ATprotocolclass] = ACTIONS(2782),
+    [anon_sym_ATmixin] = ACTIONS(2782),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2782),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2782),
     [anon_sym_ATsynthesize] = ACTIONS(2782),
@@ -161285,7 +161294,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2784),
     [anon_sym_ATinterface] = ACTIONS(2786),
     [anon_sym_ATimplementation] = ACTIONS(2786),
-    [anon_sym_ATprotocolclass] = ACTIONS(2786),
+    [anon_sym_ATmixin] = ACTIONS(2786),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2786),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2786),
     [anon_sym_ATsynthesize] = ACTIONS(2786),
@@ -161483,7 +161492,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2788),
     [anon_sym_ATinterface] = ACTIONS(2790),
     [anon_sym_ATimplementation] = ACTIONS(2790),
-    [anon_sym_ATprotocolclass] = ACTIONS(2790),
+    [anon_sym_ATmixin] = ACTIONS(2790),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2790),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2790),
     [anon_sym_ATsynthesize] = ACTIONS(2790),
@@ -161681,7 +161690,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2788),
     [anon_sym_ATinterface] = ACTIONS(2790),
     [anon_sym_ATimplementation] = ACTIONS(2790),
-    [anon_sym_ATprotocolclass] = ACTIONS(2790),
+    [anon_sym_ATmixin] = ACTIONS(2790),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2790),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2790),
     [anon_sym_ATsynthesize] = ACTIONS(2790),
@@ -161879,7 +161888,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2792),
     [anon_sym_ATinterface] = ACTIONS(2794),
     [anon_sym_ATimplementation] = ACTIONS(2794),
-    [anon_sym_ATprotocolclass] = ACTIONS(2794),
+    [anon_sym_ATmixin] = ACTIONS(2794),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2794),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2794),
     [anon_sym_ATsynthesize] = ACTIONS(2794),
@@ -162077,7 +162086,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2804),
     [anon_sym_ATinterface] = ACTIONS(2806),
     [anon_sym_ATimplementation] = ACTIONS(2806),
-    [anon_sym_ATprotocolclass] = ACTIONS(2806),
+    [anon_sym_ATmixin] = ACTIONS(2806),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2806),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2806),
     [anon_sym_ATsynthesize] = ACTIONS(2806),
@@ -162275,7 +162284,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2812),
     [anon_sym_ATinterface] = ACTIONS(2814),
     [anon_sym_ATimplementation] = ACTIONS(2814),
-    [anon_sym_ATprotocolclass] = ACTIONS(2814),
+    [anon_sym_ATmixin] = ACTIONS(2814),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2814),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2814),
     [anon_sym_ATsynthesize] = ACTIONS(2814),
@@ -162473,7 +162482,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2816),
     [anon_sym_ATinterface] = ACTIONS(2818),
     [anon_sym_ATimplementation] = ACTIONS(2818),
-    [anon_sym_ATprotocolclass] = ACTIONS(2818),
+    [anon_sym_ATmixin] = ACTIONS(2818),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2818),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2818),
     [anon_sym_ATsynthesize] = ACTIONS(2818),
@@ -162671,7 +162680,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2820),
     [anon_sym_ATinterface] = ACTIONS(2822),
     [anon_sym_ATimplementation] = ACTIONS(2822),
-    [anon_sym_ATprotocolclass] = ACTIONS(2822),
+    [anon_sym_ATmixin] = ACTIONS(2822),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2822),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2822),
     [anon_sym_ATsynthesize] = ACTIONS(2822),
@@ -162869,7 +162878,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2824),
     [anon_sym_ATinterface] = ACTIONS(2826),
     [anon_sym_ATimplementation] = ACTIONS(2826),
-    [anon_sym_ATprotocolclass] = ACTIONS(2826),
+    [anon_sym_ATmixin] = ACTIONS(2826),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2826),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2826),
     [anon_sym_ATsynthesize] = ACTIONS(2826),
@@ -163067,7 +163076,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2828),
     [anon_sym_ATinterface] = ACTIONS(2830),
     [anon_sym_ATimplementation] = ACTIONS(2830),
-    [anon_sym_ATprotocolclass] = ACTIONS(2830),
+    [anon_sym_ATmixin] = ACTIONS(2830),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2830),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2830),
     [anon_sym_ATsynthesize] = ACTIONS(2830),
@@ -163265,7 +163274,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2832),
     [anon_sym_ATinterface] = ACTIONS(2834),
     [anon_sym_ATimplementation] = ACTIONS(2834),
-    [anon_sym_ATprotocolclass] = ACTIONS(2834),
+    [anon_sym_ATmixin] = ACTIONS(2834),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2834),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2834),
     [anon_sym_ATsynthesize] = ACTIONS(2834),
@@ -163463,7 +163472,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2836),
     [anon_sym_ATinterface] = ACTIONS(2838),
     [anon_sym_ATimplementation] = ACTIONS(2838),
-    [anon_sym_ATprotocolclass] = ACTIONS(2838),
+    [anon_sym_ATmixin] = ACTIONS(2838),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2838),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2838),
     [anon_sym_ATsynthesize] = ACTIONS(2838),
@@ -163661,7 +163670,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2626),
     [anon_sym_ATinterface] = ACTIONS(2628),
     [anon_sym_ATimplementation] = ACTIONS(2628),
-    [anon_sym_ATprotocolclass] = ACTIONS(2628),
+    [anon_sym_ATmixin] = ACTIONS(2628),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2628),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2628),
     [anon_sym_ATsynthesize] = ACTIONS(2628),
@@ -163859,7 +163868,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2596),
     [anon_sym_ATinterface] = ACTIONS(2598),
     [anon_sym_ATimplementation] = ACTIONS(2598),
-    [anon_sym_ATprotocolclass] = ACTIONS(2598),
+    [anon_sym_ATmixin] = ACTIONS(2598),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2598),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2598),
     [anon_sym_ATsynthesize] = ACTIONS(2598),
@@ -164057,7 +164066,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2856),
     [anon_sym_ATinterface] = ACTIONS(2858),
     [anon_sym_ATimplementation] = ACTIONS(2858),
-    [anon_sym_ATprotocolclass] = ACTIONS(2858),
+    [anon_sym_ATmixin] = ACTIONS(2858),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2858),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2858),
     [anon_sym_ATsynthesize] = ACTIONS(2858),
@@ -164255,7 +164264,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2860),
     [anon_sym_ATinterface] = ACTIONS(2862),
     [anon_sym_ATimplementation] = ACTIONS(2862),
-    [anon_sym_ATprotocolclass] = ACTIONS(2862),
+    [anon_sym_ATmixin] = ACTIONS(2862),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2862),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2862),
     [anon_sym_ATsynthesize] = ACTIONS(2862),
@@ -164453,7 +164462,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2634),
     [anon_sym_ATinterface] = ACTIONS(2636),
     [anon_sym_ATimplementation] = ACTIONS(2636),
-    [anon_sym_ATprotocolclass] = ACTIONS(2636),
+    [anon_sym_ATmixin] = ACTIONS(2636),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2636),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2636),
     [anon_sym_ATsynthesize] = ACTIONS(2636),
@@ -164651,7 +164660,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2868),
     [anon_sym_ATinterface] = ACTIONS(2870),
     [anon_sym_ATimplementation] = ACTIONS(2870),
-    [anon_sym_ATprotocolclass] = ACTIONS(2870),
+    [anon_sym_ATmixin] = ACTIONS(2870),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2870),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2870),
     [anon_sym_ATsynthesize] = ACTIONS(2870),
@@ -164849,7 +164858,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2642),
     [anon_sym_ATinterface] = ACTIONS(2644),
     [anon_sym_ATimplementation] = ACTIONS(2644),
-    [anon_sym_ATprotocolclass] = ACTIONS(2644),
+    [anon_sym_ATmixin] = ACTIONS(2644),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2644),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2644),
     [anon_sym_ATsynthesize] = ACTIONS(2644),
@@ -165047,7 +165056,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2618),
     [anon_sym_ATinterface] = ACTIONS(2620),
     [anon_sym_ATimplementation] = ACTIONS(2620),
-    [anon_sym_ATprotocolclass] = ACTIONS(2620),
+    [anon_sym_ATmixin] = ACTIONS(2620),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2620),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2620),
     [anon_sym_ATsynthesize] = ACTIONS(2620),
@@ -165245,7 +165254,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2680),
     [anon_sym_ATinterface] = ACTIONS(2682),
     [anon_sym_ATimplementation] = ACTIONS(2682),
-    [anon_sym_ATprotocolclass] = ACTIONS(2682),
+    [anon_sym_ATmixin] = ACTIONS(2682),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2682),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2682),
     [anon_sym_ATsynthesize] = ACTIONS(2682),
@@ -165443,7 +165452,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2608),
     [anon_sym_ATinterface] = ACTIONS(2610),
     [anon_sym_ATimplementation] = ACTIONS(2610),
-    [anon_sym_ATprotocolclass] = ACTIONS(2610),
+    [anon_sym_ATmixin] = ACTIONS(2610),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2610),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2610),
     [anon_sym_ATsynthesize] = ACTIONS(2610),
@@ -165641,7 +165650,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2622),
     [anon_sym_ATinterface] = ACTIONS(2624),
     [anon_sym_ATimplementation] = ACTIONS(2624),
-    [anon_sym_ATprotocolclass] = ACTIONS(2624),
+    [anon_sym_ATmixin] = ACTIONS(2624),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2624),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2624),
     [anon_sym_ATsynthesize] = ACTIONS(2624),
@@ -165839,7 +165848,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2676),
     [anon_sym_ATinterface] = ACTIONS(2678),
     [anon_sym_ATimplementation] = ACTIONS(2678),
-    [anon_sym_ATprotocolclass] = ACTIONS(2678),
+    [anon_sym_ATmixin] = ACTIONS(2678),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2678),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2678),
     [anon_sym_ATsynthesize] = ACTIONS(2678),
@@ -166037,7 +166046,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2808),
     [anon_sym_ATinterface] = ACTIONS(2810),
     [anon_sym_ATimplementation] = ACTIONS(2810),
-    [anon_sym_ATprotocolclass] = ACTIONS(2810),
+    [anon_sym_ATmixin] = ACTIONS(2810),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2810),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2810),
     [anon_sym_ATsynthesize] = ACTIONS(2810),
@@ -166235,7 +166244,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2852),
     [anon_sym_ATinterface] = ACTIONS(2854),
     [anon_sym_ATimplementation] = ACTIONS(2854),
-    [anon_sym_ATprotocolclass] = ACTIONS(2854),
+    [anon_sym_ATmixin] = ACTIONS(2854),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2854),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2854),
     [anon_sym_ATsynthesize] = ACTIONS(2854),
@@ -166433,7 +166442,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2864),
     [anon_sym_ATinterface] = ACTIONS(2866),
     [anon_sym_ATimplementation] = ACTIONS(2866),
-    [anon_sym_ATprotocolclass] = ACTIONS(2866),
+    [anon_sym_ATmixin] = ACTIONS(2866),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2866),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2866),
     [anon_sym_ATsynthesize] = ACTIONS(2866),
@@ -166631,7 +166640,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2732),
     [anon_sym_ATinterface] = ACTIONS(2734),
     [anon_sym_ATimplementation] = ACTIONS(2734),
-    [anon_sym_ATprotocolclass] = ACTIONS(2734),
+    [anon_sym_ATmixin] = ACTIONS(2734),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2734),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2734),
     [anon_sym_ATsynthesize] = ACTIONS(2734),
@@ -166829,7 +166838,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2650),
     [anon_sym_ATinterface] = ACTIONS(2653),
     [anon_sym_ATimplementation] = ACTIONS(2653),
-    [anon_sym_ATprotocolclass] = ACTIONS(2653),
+    [anon_sym_ATmixin] = ACTIONS(2653),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2653),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2653),
     [anon_sym_ATsynthesize] = ACTIONS(2653),
@@ -167027,7 +167036,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2630),
     [anon_sym_ATinterface] = ACTIONS(2632),
     [anon_sym_ATimplementation] = ACTIONS(2632),
-    [anon_sym_ATprotocolclass] = ACTIONS(2632),
+    [anon_sym_ATmixin] = ACTIONS(2632),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2632),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2632),
     [anon_sym_ATsynthesize] = ACTIONS(2632),
@@ -167225,7 +167234,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2872),
     [anon_sym_ATinterface] = ACTIONS(2874),
     [anon_sym_ATimplementation] = ACTIONS(2874),
-    [anon_sym_ATprotocolclass] = ACTIONS(2874),
+    [anon_sym_ATmixin] = ACTIONS(2874),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2874),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2874),
     [anon_sym_ATsynthesize] = ACTIONS(2874),
@@ -167423,7 +167432,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2876),
     [anon_sym_ATinterface] = ACTIONS(2878),
     [anon_sym_ATimplementation] = ACTIONS(2878),
-    [anon_sym_ATprotocolclass] = ACTIONS(2878),
+    [anon_sym_ATmixin] = ACTIONS(2878),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2878),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2878),
     [anon_sym_ATsynthesize] = ACTIONS(2878),
@@ -167621,7 +167630,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2796),
     [anon_sym_ATinterface] = ACTIONS(2798),
     [anon_sym_ATimplementation] = ACTIONS(2798),
-    [anon_sym_ATprotocolclass] = ACTIONS(2798),
+    [anon_sym_ATmixin] = ACTIONS(2798),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2798),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2798),
     [anon_sym_ATsynthesize] = ACTIONS(2798),
@@ -167819,7 +167828,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2800),
     [anon_sym_ATinterface] = ACTIONS(2802),
     [anon_sym_ATimplementation] = ACTIONS(2802),
-    [anon_sym_ATprotocolclass] = ACTIONS(2802),
+    [anon_sym_ATmixin] = ACTIONS(2802),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2802),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2802),
     [anon_sym_ATsynthesize] = ACTIONS(2802),
@@ -168017,7 +168026,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2638),
     [anon_sym_ATinterface] = ACTIONS(2640),
     [anon_sym_ATimplementation] = ACTIONS(2640),
-    [anon_sym_ATprotocolclass] = ACTIONS(2640),
+    [anon_sym_ATmixin] = ACTIONS(2640),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2640),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2640),
     [anon_sym_ATsynthesize] = ACTIONS(2640),
@@ -168215,7 +168224,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2844),
     [anon_sym_ATinterface] = ACTIONS(2846),
     [anon_sym_ATimplementation] = ACTIONS(2846),
-    [anon_sym_ATprotocolclass] = ACTIONS(2846),
+    [anon_sym_ATmixin] = ACTIONS(2846),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2846),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2846),
     [anon_sym_ATsynthesize] = ACTIONS(2846),
@@ -168413,7 +168422,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2848),
     [anon_sym_ATinterface] = ACTIONS(2850),
     [anon_sym_ATimplementation] = ACTIONS(2850),
-    [anon_sym_ATprotocolclass] = ACTIONS(2850),
+    [anon_sym_ATmixin] = ACTIONS(2850),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2850),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2850),
     [anon_sym_ATsynthesize] = ACTIONS(2850),
@@ -168611,7 +168620,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2696),
     [anon_sym_ATinterface] = ACTIONS(2698),
     [anon_sym_ATimplementation] = ACTIONS(2698),
-    [anon_sym_ATprotocolclass] = ACTIONS(2698),
+    [anon_sym_ATmixin] = ACTIONS(2698),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2698),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2698),
     [anon_sym_ATsynthesize] = ACTIONS(2698),
@@ -168809,7 +168818,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2604),
     [anon_sym_ATinterface] = ACTIONS(2606),
     [anon_sym_ATimplementation] = ACTIONS(2606),
-    [anon_sym_ATprotocolclass] = ACTIONS(2606),
+    [anon_sym_ATmixin] = ACTIONS(2606),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2606),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2606),
     [anon_sym_ATsynthesize] = ACTIONS(2606),
@@ -169007,7 +169016,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2600),
     [anon_sym_ATinterface] = ACTIONS(2602),
     [anon_sym_ATimplementation] = ACTIONS(2602),
-    [anon_sym_ATprotocolclass] = ACTIONS(2602),
+    [anon_sym_ATmixin] = ACTIONS(2602),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2602),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2602),
     [anon_sym_ATsynthesize] = ACTIONS(2602),
@@ -169205,7 +169214,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2656),
     [anon_sym_ATinterface] = ACTIONS(2658),
     [anon_sym_ATimplementation] = ACTIONS(2658),
-    [anon_sym_ATprotocolclass] = ACTIONS(2658),
+    [anon_sym_ATmixin] = ACTIONS(2658),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2658),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2658),
     [anon_sym_ATsynthesize] = ACTIONS(2658),
@@ -169403,7 +169412,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2660),
     [anon_sym_ATinterface] = ACTIONS(2662),
     [anon_sym_ATimplementation] = ACTIONS(2662),
-    [anon_sym_ATprotocolclass] = ACTIONS(2662),
+    [anon_sym_ATmixin] = ACTIONS(2662),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2662),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2662),
     [anon_sym_ATsynthesize] = ACTIONS(2662),
@@ -169601,7 +169610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2664),
     [anon_sym_ATinterface] = ACTIONS(2666),
     [anon_sym_ATimplementation] = ACTIONS(2666),
-    [anon_sym_ATprotocolclass] = ACTIONS(2666),
+    [anon_sym_ATmixin] = ACTIONS(2666),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2666),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2666),
     [anon_sym_ATsynthesize] = ACTIONS(2666),
@@ -169799,7 +169808,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2668),
     [anon_sym_ATinterface] = ACTIONS(2670),
     [anon_sym_ATimplementation] = ACTIONS(2670),
-    [anon_sym_ATprotocolclass] = ACTIONS(2670),
+    [anon_sym_ATmixin] = ACTIONS(2670),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2670),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2670),
     [anon_sym_ATsynthesize] = ACTIONS(2670),
@@ -169997,7 +170006,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2672),
     [anon_sym_ATinterface] = ACTIONS(2674),
     [anon_sym_ATimplementation] = ACTIONS(2674),
-    [anon_sym_ATprotocolclass] = ACTIONS(2674),
+    [anon_sym_ATmixin] = ACTIONS(2674),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2674),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2674),
     [anon_sym_ATsynthesize] = ACTIONS(2674),
@@ -170197,7 +170206,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2426),
     [anon_sym_ATinterface] = ACTIONS(2428),
     [anon_sym_ATimplementation] = ACTIONS(2428),
-    [anon_sym_ATprotocolclass] = ACTIONS(2428),
+    [anon_sym_ATmixin] = ACTIONS(2428),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2428),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2428),
     [anon_sym_ATtry] = ACTIONS(2428),
@@ -170393,7 +170402,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2684),
     [anon_sym_ATinterface] = ACTIONS(2686),
     [anon_sym_ATimplementation] = ACTIONS(2686),
-    [anon_sym_ATprotocolclass] = ACTIONS(2686),
+    [anon_sym_ATmixin] = ACTIONS(2686),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2686),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2686),
     [anon_sym_ATsynthesize] = ACTIONS(2686),
@@ -170591,7 +170600,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2688),
     [anon_sym_ATinterface] = ACTIONS(2690),
     [anon_sym_ATimplementation] = ACTIONS(2690),
-    [anon_sym_ATprotocolclass] = ACTIONS(2690),
+    [anon_sym_ATmixin] = ACTIONS(2690),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2690),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2690),
     [anon_sym_ATsynthesize] = ACTIONS(2690),
@@ -170789,7 +170798,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2692),
     [anon_sym_ATinterface] = ACTIONS(2694),
     [anon_sym_ATimplementation] = ACTIONS(2694),
-    [anon_sym_ATprotocolclass] = ACTIONS(2694),
+    [anon_sym_ATmixin] = ACTIONS(2694),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2694),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2694),
     [anon_sym_ATsynthesize] = ACTIONS(2694),
@@ -170987,7 +170996,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2880),
     [anon_sym_ATinterface] = ACTIONS(2882),
     [anon_sym_ATimplementation] = ACTIONS(2882),
-    [anon_sym_ATprotocolclass] = ACTIONS(2882),
+    [anon_sym_ATmixin] = ACTIONS(2882),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2882),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2882),
     [anon_sym_ATsynthesize] = ACTIONS(2882),
@@ -171185,7 +171194,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2700),
     [anon_sym_ATinterface] = ACTIONS(2702),
     [anon_sym_ATimplementation] = ACTIONS(2702),
-    [anon_sym_ATprotocolclass] = ACTIONS(2702),
+    [anon_sym_ATmixin] = ACTIONS(2702),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2702),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2702),
     [anon_sym_ATsynthesize] = ACTIONS(2702),
@@ -171383,7 +171392,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2704),
     [anon_sym_ATinterface] = ACTIONS(2706),
     [anon_sym_ATimplementation] = ACTIONS(2706),
-    [anon_sym_ATprotocolclass] = ACTIONS(2706),
+    [anon_sym_ATmixin] = ACTIONS(2706),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2706),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2706),
     [anon_sym_ATsynthesize] = ACTIONS(2706),
@@ -171581,7 +171590,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2708),
     [anon_sym_ATinterface] = ACTIONS(2710),
     [anon_sym_ATimplementation] = ACTIONS(2710),
-    [anon_sym_ATprotocolclass] = ACTIONS(2710),
+    [anon_sym_ATmixin] = ACTIONS(2710),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2710),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2710),
     [anon_sym_ATsynthesize] = ACTIONS(2710),
@@ -171781,7 +171790,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2426),
     [anon_sym_ATinterface] = ACTIONS(2428),
     [anon_sym_ATimplementation] = ACTIONS(2428),
-    [anon_sym_ATprotocolclass] = ACTIONS(2428),
+    [anon_sym_ATmixin] = ACTIONS(2428),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2428),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2428),
     [anon_sym_ATtry] = ACTIONS(2428),
@@ -171978,7 +171987,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2550),
     [anon_sym_ATinterface] = ACTIONS(2552),
     [anon_sym_ATimplementation] = ACTIONS(2552),
-    [anon_sym_ATprotocolclass] = ACTIONS(2552),
+    [anon_sym_ATmixin] = ACTIONS(2552),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2552),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2552),
     [anon_sym_ATtry] = ACTIONS(2552),
@@ -172175,7 +172184,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATtry] = ACTIONS(2536),
@@ -172372,7 +172381,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATtry] = ACTIONS(2536),
@@ -172569,7 +172578,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2448),
     [anon_sym_ATinterface] = ACTIONS(2450),
     [anon_sym_ATimplementation] = ACTIONS(2450),
-    [anon_sym_ATprotocolclass] = ACTIONS(2450),
+    [anon_sym_ATmixin] = ACTIONS(2450),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2450),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2450),
     [anon_sym_ATtry] = ACTIONS(2450),
@@ -172766,7 +172775,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2456),
     [anon_sym_ATinterface] = ACTIONS(2458),
     [anon_sym_ATimplementation] = ACTIONS(2458),
-    [anon_sym_ATprotocolclass] = ACTIONS(2458),
+    [anon_sym_ATmixin] = ACTIONS(2458),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2458),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2458),
     [anon_sym_ATtry] = ACTIONS(2458),
@@ -172963,7 +172972,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2452),
     [anon_sym_ATinterface] = ACTIONS(2454),
     [anon_sym_ATimplementation] = ACTIONS(2454),
-    [anon_sym_ATprotocolclass] = ACTIONS(2454),
+    [anon_sym_ATmixin] = ACTIONS(2454),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2454),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2454),
     [anon_sym_ATtry] = ACTIONS(2454),
@@ -173160,7 +173169,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2498),
     [anon_sym_ATinterface] = ACTIONS(2500),
     [anon_sym_ATimplementation] = ACTIONS(2500),
-    [anon_sym_ATprotocolclass] = ACTIONS(2500),
+    [anon_sym_ATmixin] = ACTIONS(2500),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2500),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2500),
     [anon_sym_ATtry] = ACTIONS(2500),
@@ -173357,7 +173366,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2546),
     [anon_sym_ATinterface] = ACTIONS(2548),
     [anon_sym_ATimplementation] = ACTIONS(2548),
-    [anon_sym_ATprotocolclass] = ACTIONS(2548),
+    [anon_sym_ATmixin] = ACTIONS(2548),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2548),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2548),
     [anon_sym_ATtry] = ACTIONS(2548),
@@ -173554,7 +173563,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2546),
     [anon_sym_ATinterface] = ACTIONS(2548),
     [anon_sym_ATimplementation] = ACTIONS(2548),
-    [anon_sym_ATprotocolclass] = ACTIONS(2548),
+    [anon_sym_ATmixin] = ACTIONS(2548),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2548),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2548),
     [anon_sym_ATtry] = ACTIONS(2548),
@@ -173751,7 +173760,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2562),
     [anon_sym_ATinterface] = ACTIONS(2564),
     [anon_sym_ATimplementation] = ACTIONS(2564),
-    [anon_sym_ATprotocolclass] = ACTIONS(2564),
+    [anon_sym_ATmixin] = ACTIONS(2564),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2564),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2564),
     [anon_sym_ATtry] = ACTIONS(2564),
@@ -173948,7 +173957,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2562),
     [anon_sym_ATinterface] = ACTIONS(2564),
     [anon_sym_ATimplementation] = ACTIONS(2564),
-    [anon_sym_ATprotocolclass] = ACTIONS(2564),
+    [anon_sym_ATmixin] = ACTIONS(2564),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2564),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2564),
     [anon_sym_ATtry] = ACTIONS(2564),
@@ -174145,7 +174154,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2586),
     [anon_sym_ATinterface] = ACTIONS(2588),
     [anon_sym_ATimplementation] = ACTIONS(2588),
-    [anon_sym_ATprotocolclass] = ACTIONS(2588),
+    [anon_sym_ATmixin] = ACTIONS(2588),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2588),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2588),
     [anon_sym_ATtry] = ACTIONS(2588),
@@ -174342,7 +174351,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2444),
     [anon_sym_ATinterface] = ACTIONS(2446),
     [anon_sym_ATimplementation] = ACTIONS(2446),
-    [anon_sym_ATprotocolclass] = ACTIONS(2446),
+    [anon_sym_ATmixin] = ACTIONS(2446),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2446),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2446),
     [anon_sym_ATtry] = ACTIONS(2446),
@@ -174539,7 +174548,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2468),
     [anon_sym_ATinterface] = ACTIONS(2470),
     [anon_sym_ATimplementation] = ACTIONS(2470),
-    [anon_sym_ATprotocolclass] = ACTIONS(2470),
+    [anon_sym_ATmixin] = ACTIONS(2470),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2470),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2470),
     [anon_sym_ATtry] = ACTIONS(2470),
@@ -174736,7 +174745,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2574),
     [anon_sym_ATinterface] = ACTIONS(2576),
     [anon_sym_ATimplementation] = ACTIONS(2576),
-    [anon_sym_ATprotocolclass] = ACTIONS(2576),
+    [anon_sym_ATmixin] = ACTIONS(2576),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2576),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2576),
     [anon_sym_ATtry] = ACTIONS(2576),
@@ -174933,7 +174942,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2366),
     [anon_sym_ATinterface] = ACTIONS(2368),
     [anon_sym_ATimplementation] = ACTIONS(2368),
-    [anon_sym_ATprotocolclass] = ACTIONS(2368),
+    [anon_sym_ATmixin] = ACTIONS(2368),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2368),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2368),
     [anon_sym_ATtry] = ACTIONS(2368),
@@ -175130,7 +175139,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2542),
     [anon_sym_ATinterface] = ACTIONS(2544),
     [anon_sym_ATimplementation] = ACTIONS(2544),
-    [anon_sym_ATprotocolclass] = ACTIONS(2544),
+    [anon_sym_ATmixin] = ACTIONS(2544),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2544),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2544),
     [anon_sym_ATtry] = ACTIONS(2544),
@@ -175327,7 +175336,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2494),
     [anon_sym_ATinterface] = ACTIONS(2496),
     [anon_sym_ATimplementation] = ACTIONS(2496),
-    [anon_sym_ATprotocolclass] = ACTIONS(2496),
+    [anon_sym_ATmixin] = ACTIONS(2496),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2496),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2496),
     [anon_sym_ATtry] = ACTIONS(2496),
@@ -175524,7 +175533,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2494),
     [anon_sym_ATinterface] = ACTIONS(2496),
     [anon_sym_ATimplementation] = ACTIONS(2496),
-    [anon_sym_ATprotocolclass] = ACTIONS(2496),
+    [anon_sym_ATmixin] = ACTIONS(2496),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2496),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2496),
     [anon_sym_ATtry] = ACTIONS(2496),
@@ -175721,7 +175730,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2468),
     [anon_sym_ATinterface] = ACTIONS(2470),
     [anon_sym_ATimplementation] = ACTIONS(2470),
-    [anon_sym_ATprotocolclass] = ACTIONS(2470),
+    [anon_sym_ATmixin] = ACTIONS(2470),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2470),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2470),
     [anon_sym_ATtry] = ACTIONS(2470),
@@ -175918,7 +175927,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2506),
     [anon_sym_ATinterface] = ACTIONS(2508),
     [anon_sym_ATimplementation] = ACTIONS(2508),
-    [anon_sym_ATprotocolclass] = ACTIONS(2508),
+    [anon_sym_ATmixin] = ACTIONS(2508),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2508),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2508),
     [anon_sym_ATtry] = ACTIONS(2508),
@@ -176115,7 +176124,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2306),
     [anon_sym_ATinterface] = ACTIONS(2308),
     [anon_sym_ATimplementation] = ACTIONS(2308),
-    [anon_sym_ATprotocolclass] = ACTIONS(2308),
+    [anon_sym_ATmixin] = ACTIONS(2308),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2308),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2308),
     [anon_sym_ATtry] = ACTIONS(2308),
@@ -176312,7 +176321,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2538),
     [anon_sym_ATinterface] = ACTIONS(2540),
     [anon_sym_ATimplementation] = ACTIONS(2540),
-    [anon_sym_ATprotocolclass] = ACTIONS(2540),
+    [anon_sym_ATmixin] = ACTIONS(2540),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2540),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2540),
     [anon_sym_ATtry] = ACTIONS(2540),
@@ -176509,7 +176518,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2444),
     [anon_sym_ATinterface] = ACTIONS(2446),
     [anon_sym_ATimplementation] = ACTIONS(2446),
-    [anon_sym_ATprotocolclass] = ACTIONS(2446),
+    [anon_sym_ATmixin] = ACTIONS(2446),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2446),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2446),
     [anon_sym_ATtry] = ACTIONS(2446),
@@ -176706,7 +176715,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2370),
     [anon_sym_ATinterface] = ACTIONS(2372),
     [anon_sym_ATimplementation] = ACTIONS(2372),
-    [anon_sym_ATprotocolclass] = ACTIONS(2372),
+    [anon_sym_ATmixin] = ACTIONS(2372),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2372),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2372),
     [anon_sym_ATtry] = ACTIONS(2372),
@@ -176903,7 +176912,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2464),
     [anon_sym_ATinterface] = ACTIONS(2466),
     [anon_sym_ATimplementation] = ACTIONS(2466),
-    [anon_sym_ATprotocolclass] = ACTIONS(2466),
+    [anon_sym_ATmixin] = ACTIONS(2466),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2466),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2466),
     [anon_sym_ATtry] = ACTIONS(2466),
@@ -177100,7 +177109,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2542),
     [anon_sym_ATinterface] = ACTIONS(2544),
     [anon_sym_ATimplementation] = ACTIONS(2544),
-    [anon_sym_ATprotocolclass] = ACTIONS(2544),
+    [anon_sym_ATmixin] = ACTIONS(2544),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2544),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2544),
     [anon_sym_ATtry] = ACTIONS(2544),
@@ -177297,7 +177306,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2514),
     [anon_sym_ATinterface] = ACTIONS(2516),
     [anon_sym_ATimplementation] = ACTIONS(2516),
-    [anon_sym_ATprotocolclass] = ACTIONS(2516),
+    [anon_sym_ATmixin] = ACTIONS(2516),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2516),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2516),
     [anon_sym_ATtry] = ACTIONS(2516),
@@ -177494,7 +177503,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2440),
     [anon_sym_ATinterface] = ACTIONS(2442),
     [anon_sym_ATimplementation] = ACTIONS(2442),
-    [anon_sym_ATprotocolclass] = ACTIONS(2442),
+    [anon_sym_ATmixin] = ACTIONS(2442),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2442),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2442),
     [anon_sym_ATtry] = ACTIONS(2442),
@@ -177691,7 +177700,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2518),
     [anon_sym_ATinterface] = ACTIONS(2520),
     [anon_sym_ATimplementation] = ACTIONS(2520),
-    [anon_sym_ATprotocolclass] = ACTIONS(2520),
+    [anon_sym_ATmixin] = ACTIONS(2520),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2520),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2520),
     [anon_sym_ATtry] = ACTIONS(2520),
@@ -177888,7 +177897,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2464),
     [anon_sym_ATinterface] = ACTIONS(2466),
     [anon_sym_ATimplementation] = ACTIONS(2466),
-    [anon_sym_ATprotocolclass] = ACTIONS(2466),
+    [anon_sym_ATmixin] = ACTIONS(2466),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2466),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2466),
     [anon_sym_ATtry] = ACTIONS(2466),
@@ -178085,7 +178094,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2522),
     [anon_sym_ATinterface] = ACTIONS(2524),
     [anon_sym_ATimplementation] = ACTIONS(2524),
-    [anon_sym_ATprotocolclass] = ACTIONS(2524),
+    [anon_sym_ATmixin] = ACTIONS(2524),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2524),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2524),
     [anon_sym_ATtry] = ACTIONS(2524),
@@ -178282,7 +178291,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2432),
     [anon_sym_ATinterface] = ACTIONS(2434),
     [anon_sym_ATimplementation] = ACTIONS(2434),
-    [anon_sym_ATprotocolclass] = ACTIONS(2434),
+    [anon_sym_ATmixin] = ACTIONS(2434),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2434),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2434),
     [anon_sym_ATtry] = ACTIONS(2434),
@@ -178479,7 +178488,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2526),
     [anon_sym_ATinterface] = ACTIONS(2528),
     [anon_sym_ATimplementation] = ACTIONS(2528),
-    [anon_sym_ATprotocolclass] = ACTIONS(2528),
+    [anon_sym_ATmixin] = ACTIONS(2528),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2528),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2528),
     [anon_sym_ATtry] = ACTIONS(2528),
@@ -178676,7 +178685,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2550),
     [anon_sym_ATinterface] = ACTIONS(2552),
     [anon_sym_ATimplementation] = ACTIONS(2552),
-    [anon_sym_ATprotocolclass] = ACTIONS(2552),
+    [anon_sym_ATmixin] = ACTIONS(2552),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2552),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2552),
     [anon_sym_ATtry] = ACTIONS(2552),
@@ -178873,7 +178882,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2554),
     [anon_sym_ATinterface] = ACTIONS(2556),
     [anon_sym_ATimplementation] = ACTIONS(2556),
-    [anon_sym_ATprotocolclass] = ACTIONS(2556),
+    [anon_sym_ATmixin] = ACTIONS(2556),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2556),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2556),
     [anon_sym_ATtry] = ACTIONS(2556),
@@ -179070,7 +179079,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2558),
     [anon_sym_ATinterface] = ACTIONS(2560),
     [anon_sym_ATimplementation] = ACTIONS(2560),
-    [anon_sym_ATprotocolclass] = ACTIONS(2560),
+    [anon_sym_ATmixin] = ACTIONS(2560),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2560),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2560),
     [anon_sym_ATtry] = ACTIONS(2560),
@@ -179267,7 +179276,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATtry] = ACTIONS(2462),
@@ -179464,7 +179473,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATtry] = ACTIONS(2462),
@@ -179661,7 +179670,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATtry] = ACTIONS(2462),
@@ -179858,7 +179867,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2472),
     [anon_sym_ATinterface] = ACTIONS(2474),
     [anon_sym_ATimplementation] = ACTIONS(2474),
-    [anon_sym_ATprotocolclass] = ACTIONS(2474),
+    [anon_sym_ATmixin] = ACTIONS(2474),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2474),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2474),
     [anon_sym_ATtry] = ACTIONS(2474),
@@ -180055,7 +180064,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2472),
     [anon_sym_ATinterface] = ACTIONS(2474),
     [anon_sym_ATimplementation] = ACTIONS(2474),
-    [anon_sym_ATprotocolclass] = ACTIONS(2474),
+    [anon_sym_ATmixin] = ACTIONS(2474),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2474),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2474),
     [anon_sym_ATtry] = ACTIONS(2474),
@@ -180252,7 +180261,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2482),
     [anon_sym_ATinterface] = ACTIONS(2484),
     [anon_sym_ATimplementation] = ACTIONS(2484),
-    [anon_sym_ATprotocolclass] = ACTIONS(2484),
+    [anon_sym_ATmixin] = ACTIONS(2484),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2484),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2484),
     [anon_sym_ATtry] = ACTIONS(2484),
@@ -180449,7 +180458,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2448),
     [anon_sym_ATinterface] = ACTIONS(2450),
     [anon_sym_ATimplementation] = ACTIONS(2450),
-    [anon_sym_ATprotocolclass] = ACTIONS(2450),
+    [anon_sym_ATmixin] = ACTIONS(2450),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2450),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2450),
     [anon_sym_ATtry] = ACTIONS(2450),
@@ -180646,7 +180655,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2522),
     [anon_sym_ATinterface] = ACTIONS(2524),
     [anon_sym_ATimplementation] = ACTIONS(2524),
-    [anon_sym_ATprotocolclass] = ACTIONS(2524),
+    [anon_sym_ATmixin] = ACTIONS(2524),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2524),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2524),
     [anon_sym_ATtry] = ACTIONS(2524),
@@ -180843,7 +180852,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2452),
     [anon_sym_ATinterface] = ACTIONS(2454),
     [anon_sym_ATimplementation] = ACTIONS(2454),
-    [anon_sym_ATprotocolclass] = ACTIONS(2454),
+    [anon_sym_ATmixin] = ACTIONS(2454),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2454),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2454),
     [anon_sym_ATtry] = ACTIONS(2454),
@@ -181040,7 +181049,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2456),
     [anon_sym_ATinterface] = ACTIONS(2458),
     [anon_sym_ATimplementation] = ACTIONS(2458),
-    [anon_sym_ATprotocolclass] = ACTIONS(2458),
+    [anon_sym_ATmixin] = ACTIONS(2458),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2458),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2458),
     [anon_sym_ATtry] = ACTIONS(2458),
@@ -181434,7 +181443,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2486),
     [anon_sym_ATinterface] = ACTIONS(2488),
     [anon_sym_ATimplementation] = ACTIONS(2488),
-    [anon_sym_ATprotocolclass] = ACTIONS(2488),
+    [anon_sym_ATmixin] = ACTIONS(2488),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2488),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2488),
     [anon_sym_ATtry] = ACTIONS(2488),
@@ -181631,7 +181640,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2448),
     [anon_sym_ATinterface] = ACTIONS(2450),
     [anon_sym_ATimplementation] = ACTIONS(2450),
-    [anon_sym_ATprotocolclass] = ACTIONS(2450),
+    [anon_sym_ATmixin] = ACTIONS(2450),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2450),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2450),
     [anon_sym_ATtry] = ACTIONS(2450),
@@ -181828,7 +181837,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2456),
     [anon_sym_ATinterface] = ACTIONS(2458),
     [anon_sym_ATimplementation] = ACTIONS(2458),
-    [anon_sym_ATprotocolclass] = ACTIONS(2458),
+    [anon_sym_ATmixin] = ACTIONS(2458),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2458),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2458),
     [anon_sym_ATtry] = ACTIONS(2458),
@@ -182025,7 +182034,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2482),
     [anon_sym_ATinterface] = ACTIONS(2484),
     [anon_sym_ATimplementation] = ACTIONS(2484),
-    [anon_sym_ATprotocolclass] = ACTIONS(2484),
+    [anon_sym_ATmixin] = ACTIONS(2484),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2484),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2484),
     [anon_sym_ATtry] = ACTIONS(2484),
@@ -182222,7 +182231,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2452),
     [anon_sym_ATinterface] = ACTIONS(2454),
     [anon_sym_ATimplementation] = ACTIONS(2454),
-    [anon_sym_ATprotocolclass] = ACTIONS(2454),
+    [anon_sym_ATmixin] = ACTIONS(2454),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2454),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2454),
     [anon_sym_ATtry] = ACTIONS(2454),
@@ -182419,7 +182428,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2578),
     [anon_sym_ATinterface] = ACTIONS(2580),
     [anon_sym_ATimplementation] = ACTIONS(2580),
-    [anon_sym_ATprotocolclass] = ACTIONS(2580),
+    [anon_sym_ATmixin] = ACTIONS(2580),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2580),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2580),
     [anon_sym_ATtry] = ACTIONS(2580),
@@ -182616,7 +182625,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2582),
     [anon_sym_ATinterface] = ACTIONS(2584),
     [anon_sym_ATimplementation] = ACTIONS(2584),
-    [anon_sym_ATprotocolclass] = ACTIONS(2584),
+    [anon_sym_ATmixin] = ACTIONS(2584),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2584),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2584),
     [anon_sym_ATtry] = ACTIONS(2584),
@@ -182813,7 +182822,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2440),
     [anon_sym_ATinterface] = ACTIONS(2442),
     [anon_sym_ATimplementation] = ACTIONS(2442),
-    [anon_sym_ATprotocolclass] = ACTIONS(2442),
+    [anon_sym_ATmixin] = ACTIONS(2442),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2442),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2442),
     [anon_sym_ATtry] = ACTIONS(2442),
@@ -183010,7 +183019,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2486),
     [anon_sym_ATinterface] = ACTIONS(2488),
     [anon_sym_ATimplementation] = ACTIONS(2488),
-    [anon_sym_ATprotocolclass] = ACTIONS(2488),
+    [anon_sym_ATmixin] = ACTIONS(2488),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2488),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2488),
     [anon_sym_ATtry] = ACTIONS(2488),
@@ -183207,7 +183216,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2498),
     [anon_sym_ATinterface] = ACTIONS(2500),
     [anon_sym_ATimplementation] = ACTIONS(2500),
-    [anon_sym_ATprotocolclass] = ACTIONS(2500),
+    [anon_sym_ATmixin] = ACTIONS(2500),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2500),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2500),
     [anon_sym_ATtry] = ACTIONS(2500),
@@ -183404,7 +183413,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -183601,7 +183610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -183798,7 +183807,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -183995,7 +184004,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -184192,7 +184201,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -184389,7 +184398,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -184586,7 +184595,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -184783,7 +184792,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -184980,7 +184989,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -185177,7 +185186,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -185374,7 +185383,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -185571,7 +185580,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -185768,7 +185777,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -185965,7 +185974,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATtry] = ACTIONS(2536),
@@ -186162,7 +186171,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -186359,7 +186368,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -186556,7 +186565,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -186753,7 +186762,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2554),
     [anon_sym_ATinterface] = ACTIONS(2556),
     [anon_sym_ATimplementation] = ACTIONS(2556),
-    [anon_sym_ATprotocolclass] = ACTIONS(2556),
+    [anon_sym_ATmixin] = ACTIONS(2556),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2556),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2556),
     [anon_sym_ATtry] = ACTIONS(2556),
@@ -186950,7 +186959,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2370),
     [anon_sym_ATinterface] = ACTIONS(2372),
     [anon_sym_ATimplementation] = ACTIONS(2372),
-    [anon_sym_ATprotocolclass] = ACTIONS(2372),
+    [anon_sym_ATmixin] = ACTIONS(2372),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2372),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2372),
     [anon_sym_ATtry] = ACTIONS(2372),
@@ -187147,7 +187156,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2558),
     [anon_sym_ATinterface] = ACTIONS(2560),
     [anon_sym_ATimplementation] = ACTIONS(2560),
-    [anon_sym_ATprotocolclass] = ACTIONS(2560),
+    [anon_sym_ATmixin] = ACTIONS(2560),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2560),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2560),
     [anon_sym_ATtry] = ACTIONS(2560),
@@ -187344,7 +187353,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2440),
     [anon_sym_ATinterface] = ACTIONS(2442),
     [anon_sym_ATimplementation] = ACTIONS(2442),
-    [anon_sym_ATprotocolclass] = ACTIONS(2442),
+    [anon_sym_ATmixin] = ACTIONS(2442),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2442),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2442),
     [anon_sym_ATtry] = ACTIONS(2442),
@@ -187541,7 +187550,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2526),
     [anon_sym_ATinterface] = ACTIONS(2528),
     [anon_sym_ATimplementation] = ACTIONS(2528),
-    [anon_sym_ATprotocolclass] = ACTIONS(2528),
+    [anon_sym_ATmixin] = ACTIONS(2528),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2528),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2528),
     [anon_sym_ATtry] = ACTIONS(2528),
@@ -187738,7 +187747,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2490),
     [anon_sym_ATinterface] = ACTIONS(2492),
     [anon_sym_ATimplementation] = ACTIONS(2492),
-    [anon_sym_ATprotocolclass] = ACTIONS(2492),
+    [anon_sym_ATmixin] = ACTIONS(2492),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2492),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2492),
     [anon_sym_ATtry] = ACTIONS(2492),
@@ -187935,7 +187944,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATtry] = ACTIONS(2462),
@@ -188132,7 +188141,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATtry] = ACTIONS(2462),
@@ -188329,7 +188338,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATtry] = ACTIONS(2462),
@@ -188526,7 +188535,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2366),
     [anon_sym_ATinterface] = ACTIONS(2368),
     [anon_sym_ATimplementation] = ACTIONS(2368),
-    [anon_sym_ATprotocolclass] = ACTIONS(2368),
+    [anon_sym_ATmixin] = ACTIONS(2368),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2368),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2368),
     [anon_sym_ATtry] = ACTIONS(2368),
@@ -188723,7 +188732,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2382),
     [anon_sym_ATinterface] = ACTIONS(2384),
     [anon_sym_ATimplementation] = ACTIONS(2384),
-    [anon_sym_ATprotocolclass] = ACTIONS(2384),
+    [anon_sym_ATmixin] = ACTIONS(2384),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2384),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2384),
     [anon_sym_ATcatch] = ACTIONS(2384),
@@ -188920,7 +188929,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2448),
     [anon_sym_ATinterface] = ACTIONS(2450),
     [anon_sym_ATimplementation] = ACTIONS(2450),
-    [anon_sym_ATprotocolclass] = ACTIONS(2450),
+    [anon_sym_ATmixin] = ACTIONS(2450),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2450),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2450),
     [anon_sym_ATtry] = ACTIONS(2450),
@@ -189117,7 +189126,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2566),
     [anon_sym_ATinterface] = ACTIONS(2568),
     [anon_sym_ATimplementation] = ACTIONS(2568),
-    [anon_sym_ATprotocolclass] = ACTIONS(2568),
+    [anon_sym_ATmixin] = ACTIONS(2568),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2568),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2568),
     [anon_sym_ATtry] = ACTIONS(2568),
@@ -189314,7 +189323,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2502),
     [anon_sym_ATinterface] = ACTIONS(2504),
     [anon_sym_ATimplementation] = ACTIONS(2504),
-    [anon_sym_ATprotocolclass] = ACTIONS(2504),
+    [anon_sym_ATmixin] = ACTIONS(2504),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2504),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2504),
     [anon_sym_ATtry] = ACTIONS(2504),
@@ -189511,7 +189520,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2530),
     [anon_sym_ATinterface] = ACTIONS(2532),
     [anon_sym_ATimplementation] = ACTIONS(2532),
-    [anon_sym_ATprotocolclass] = ACTIONS(2532),
+    [anon_sym_ATmixin] = ACTIONS(2532),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2532),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2532),
     [anon_sym_ATtry] = ACTIONS(2532),
@@ -189708,7 +189717,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2570),
     [anon_sym_ATinterface] = ACTIONS(2572),
     [anon_sym_ATimplementation] = ACTIONS(2572),
-    [anon_sym_ATprotocolclass] = ACTIONS(2572),
+    [anon_sym_ATmixin] = ACTIONS(2572),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2572),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2572),
     [anon_sym_ATtry] = ACTIONS(2572),
@@ -189905,7 +189914,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2574),
     [anon_sym_ATinterface] = ACTIONS(2576),
     [anon_sym_ATimplementation] = ACTIONS(2576),
-    [anon_sym_ATprotocolclass] = ACTIONS(2576),
+    [anon_sym_ATmixin] = ACTIONS(2576),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2576),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2576),
     [anon_sym_ATtry] = ACTIONS(2576),
@@ -190102,7 +190111,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2432),
     [anon_sym_ATinterface] = ACTIONS(2434),
     [anon_sym_ATimplementation] = ACTIONS(2434),
-    [anon_sym_ATprotocolclass] = ACTIONS(2434),
+    [anon_sym_ATmixin] = ACTIONS(2434),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2434),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2434),
     [anon_sym_ATtry] = ACTIONS(2434),
@@ -190299,7 +190308,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2578),
     [anon_sym_ATinterface] = ACTIONS(2580),
     [anon_sym_ATimplementation] = ACTIONS(2580),
-    [anon_sym_ATprotocolclass] = ACTIONS(2580),
+    [anon_sym_ATmixin] = ACTIONS(2580),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2580),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2580),
     [anon_sym_ATtry] = ACTIONS(2580),
@@ -190496,7 +190505,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2510),
     [anon_sym_ATinterface] = ACTIONS(2512),
     [anon_sym_ATimplementation] = ACTIONS(2512),
-    [anon_sym_ATprotocolclass] = ACTIONS(2512),
+    [anon_sym_ATmixin] = ACTIONS(2512),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2512),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2512),
     [anon_sym_ATtry] = ACTIONS(2512),
@@ -190693,7 +190702,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2378),
     [anon_sym_ATinterface] = ACTIONS(2380),
     [anon_sym_ATimplementation] = ACTIONS(2380),
-    [anon_sym_ATprotocolclass] = ACTIONS(2380),
+    [anon_sym_ATmixin] = ACTIONS(2380),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2380),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2380),
     [anon_sym_ATtry] = ACTIONS(2380),
@@ -190890,7 +190899,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2378),
     [anon_sym_ATinterface] = ACTIONS(2380),
     [anon_sym_ATimplementation] = ACTIONS(2380),
-    [anon_sym_ATprotocolclass] = ACTIONS(2380),
+    [anon_sym_ATmixin] = ACTIONS(2380),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2380),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2380),
     [anon_sym_ATtry] = ACTIONS(2380),
@@ -191087,7 +191096,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2510),
     [anon_sym_ATinterface] = ACTIONS(2512),
     [anon_sym_ATimplementation] = ACTIONS(2512),
-    [anon_sym_ATprotocolclass] = ACTIONS(2512),
+    [anon_sym_ATmixin] = ACTIONS(2512),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2512),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2512),
     [anon_sym_ATtry] = ACTIONS(2512),
@@ -191284,7 +191293,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2506),
     [anon_sym_ATinterface] = ACTIONS(2508),
     [anon_sym_ATimplementation] = ACTIONS(2508),
-    [anon_sym_ATprotocolclass] = ACTIONS(2508),
+    [anon_sym_ATmixin] = ACTIONS(2508),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2508),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2508),
     [anon_sym_ATtry] = ACTIONS(2508),
@@ -191481,7 +191490,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2514),
     [anon_sym_ATinterface] = ACTIONS(2516),
     [anon_sym_ATimplementation] = ACTIONS(2516),
-    [anon_sym_ATprotocolclass] = ACTIONS(2516),
+    [anon_sym_ATmixin] = ACTIONS(2516),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2516),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2516),
     [anon_sym_ATtry] = ACTIONS(2516),
@@ -191678,7 +191687,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2518),
     [anon_sym_ATinterface] = ACTIONS(2520),
     [anon_sym_ATimplementation] = ACTIONS(2520),
-    [anon_sym_ATprotocolclass] = ACTIONS(2520),
+    [anon_sym_ATmixin] = ACTIONS(2520),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2520),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2520),
     [anon_sym_ATtry] = ACTIONS(2520),
@@ -191875,7 +191884,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2502),
     [anon_sym_ATinterface] = ACTIONS(2504),
     [anon_sym_ATimplementation] = ACTIONS(2504),
-    [anon_sym_ATprotocolclass] = ACTIONS(2504),
+    [anon_sym_ATmixin] = ACTIONS(2504),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2504),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2504),
     [anon_sym_ATtry] = ACTIONS(2504),
@@ -192072,7 +192081,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2490),
     [anon_sym_ATinterface] = ACTIONS(2492),
     [anon_sym_ATimplementation] = ACTIONS(2492),
-    [anon_sym_ATprotocolclass] = ACTIONS(2492),
+    [anon_sym_ATmixin] = ACTIONS(2492),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2492),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2492),
     [anon_sym_ATtry] = ACTIONS(2492),
@@ -192269,7 +192278,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2530),
     [anon_sym_ATinterface] = ACTIONS(2532),
     [anon_sym_ATimplementation] = ACTIONS(2532),
-    [anon_sym_ATprotocolclass] = ACTIONS(2532),
+    [anon_sym_ATmixin] = ACTIONS(2532),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2532),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2532),
     [anon_sym_ATtry] = ACTIONS(2532),
@@ -192466,7 +192475,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2452),
     [anon_sym_ATinterface] = ACTIONS(2454),
     [anon_sym_ATimplementation] = ACTIONS(2454),
-    [anon_sym_ATprotocolclass] = ACTIONS(2454),
+    [anon_sym_ATmixin] = ACTIONS(2454),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2454),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2454),
     [anon_sym_ATtry] = ACTIONS(2454),
@@ -192663,7 +192672,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2456),
     [anon_sym_ATinterface] = ACTIONS(2458),
     [anon_sym_ATimplementation] = ACTIONS(2458),
-    [anon_sym_ATprotocolclass] = ACTIONS(2458),
+    [anon_sym_ATmixin] = ACTIONS(2458),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2458),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2458),
     [anon_sym_ATtry] = ACTIONS(2458),
@@ -192860,7 +192869,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2566),
     [anon_sym_ATinterface] = ACTIONS(2568),
     [anon_sym_ATimplementation] = ACTIONS(2568),
-    [anon_sym_ATprotocolclass] = ACTIONS(2568),
+    [anon_sym_ATmixin] = ACTIONS(2568),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2568),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2568),
     [anon_sym_ATtry] = ACTIONS(2568),
@@ -193057,7 +193066,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2502),
     [anon_sym_ATinterface] = ACTIONS(2504),
     [anon_sym_ATimplementation] = ACTIONS(2504),
-    [anon_sym_ATprotocolclass] = ACTIONS(2504),
+    [anon_sym_ATmixin] = ACTIONS(2504),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2504),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2504),
     [anon_sym_ATtry] = ACTIONS(2504),
@@ -193254,7 +193263,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2370),
     [anon_sym_ATinterface] = ACTIONS(2372),
     [anon_sym_ATimplementation] = ACTIONS(2372),
-    [anon_sym_ATprotocolclass] = ACTIONS(2372),
+    [anon_sym_ATmixin] = ACTIONS(2372),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2372),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2372),
     [anon_sym_ATcatch] = ACTIONS(2372),
@@ -193451,7 +193460,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2378),
     [anon_sym_ATinterface] = ACTIONS(2380),
     [anon_sym_ATimplementation] = ACTIONS(2380),
-    [anon_sym_ATprotocolclass] = ACTIONS(2380),
+    [anon_sym_ATmixin] = ACTIONS(2380),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2380),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2380),
     [anon_sym_ATcatch] = ACTIONS(2380),
@@ -193648,7 +193657,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2366),
     [anon_sym_ATinterface] = ACTIONS(2368),
     [anon_sym_ATimplementation] = ACTIONS(2368),
-    [anon_sym_ATprotocolclass] = ACTIONS(2368),
+    [anon_sym_ATmixin] = ACTIONS(2368),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2368),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2368),
     [anon_sym_ATcatch] = ACTIONS(2368),
@@ -193845,7 +193854,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2530),
     [anon_sym_ATinterface] = ACTIONS(2532),
     [anon_sym_ATimplementation] = ACTIONS(2532),
-    [anon_sym_ATprotocolclass] = ACTIONS(2532),
+    [anon_sym_ATmixin] = ACTIONS(2532),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2532),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2532),
     [anon_sym_ATtry] = ACTIONS(2532),
@@ -194042,7 +194051,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2510),
     [anon_sym_ATinterface] = ACTIONS(2512),
     [anon_sym_ATimplementation] = ACTIONS(2512),
-    [anon_sym_ATprotocolclass] = ACTIONS(2512),
+    [anon_sym_ATmixin] = ACTIONS(2512),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2512),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2512),
     [anon_sym_ATtry] = ACTIONS(2512),
@@ -194239,7 +194248,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2510),
     [anon_sym_ATinterface] = ACTIONS(2512),
     [anon_sym_ATimplementation] = ACTIONS(2512),
-    [anon_sym_ATprotocolclass] = ACTIONS(2512),
+    [anon_sym_ATmixin] = ACTIONS(2512),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2512),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2512),
     [anon_sym_ATtry] = ACTIONS(2512),
@@ -194436,7 +194445,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2502),
     [anon_sym_ATinterface] = ACTIONS(2504),
     [anon_sym_ATimplementation] = ACTIONS(2504),
-    [anon_sym_ATprotocolclass] = ACTIONS(2504),
+    [anon_sym_ATmixin] = ACTIONS(2504),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2504),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2504),
     [anon_sym_ATtry] = ACTIONS(2504),
@@ -194633,7 +194642,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2530),
     [anon_sym_ATinterface] = ACTIONS(2532),
     [anon_sym_ATimplementation] = ACTIONS(2532),
-    [anon_sym_ATprotocolclass] = ACTIONS(2532),
+    [anon_sym_ATmixin] = ACTIONS(2532),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2532),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2532),
     [anon_sym_ATtry] = ACTIONS(2532),
@@ -194830,7 +194839,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATtry] = ACTIONS(2536),
@@ -195027,7 +195036,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATtry] = ACTIONS(2536),
@@ -195224,7 +195233,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATtry] = ACTIONS(2536),
@@ -195421,7 +195430,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2546),
     [anon_sym_ATinterface] = ACTIONS(2548),
     [anon_sym_ATimplementation] = ACTIONS(2548),
-    [anon_sym_ATprotocolclass] = ACTIONS(2548),
+    [anon_sym_ATmixin] = ACTIONS(2548),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2548),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2548),
     [anon_sym_ATtry] = ACTIONS(2548),
@@ -195618,7 +195627,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2546),
     [anon_sym_ATinterface] = ACTIONS(2548),
     [anon_sym_ATimplementation] = ACTIONS(2548),
-    [anon_sym_ATprotocolclass] = ACTIONS(2548),
+    [anon_sym_ATmixin] = ACTIONS(2548),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2548),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2548),
     [anon_sym_ATtry] = ACTIONS(2548),
@@ -195815,7 +195824,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2562),
     [anon_sym_ATinterface] = ACTIONS(2564),
     [anon_sym_ATimplementation] = ACTIONS(2564),
-    [anon_sym_ATprotocolclass] = ACTIONS(2564),
+    [anon_sym_ATmixin] = ACTIONS(2564),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2564),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2564),
     [anon_sym_ATtry] = ACTIONS(2564),
@@ -196012,7 +196021,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2562),
     [anon_sym_ATinterface] = ACTIONS(2564),
     [anon_sym_ATimplementation] = ACTIONS(2564),
-    [anon_sym_ATprotocolclass] = ACTIONS(2564),
+    [anon_sym_ATmixin] = ACTIONS(2564),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2564),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2564),
     [anon_sym_ATtry] = ACTIONS(2564),
@@ -196209,7 +196218,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2582),
     [anon_sym_ATinterface] = ACTIONS(2584),
     [anon_sym_ATimplementation] = ACTIONS(2584),
-    [anon_sym_ATprotocolclass] = ACTIONS(2584),
+    [anon_sym_ATmixin] = ACTIONS(2584),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2584),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2584),
     [anon_sym_ATtry] = ACTIONS(2584),
@@ -196406,7 +196415,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2586),
     [anon_sym_ATinterface] = ACTIONS(2588),
     [anon_sym_ATimplementation] = ACTIONS(2588),
-    [anon_sym_ATprotocolclass] = ACTIONS(2588),
+    [anon_sym_ATmixin] = ACTIONS(2588),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2588),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2588),
     [anon_sym_ATtry] = ACTIONS(2588),
@@ -196603,7 +196612,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2374),
     [anon_sym_ATinterface] = ACTIONS(2376),
     [anon_sym_ATimplementation] = ACTIONS(2376),
-    [anon_sym_ATprotocolclass] = ACTIONS(2376),
+    [anon_sym_ATmixin] = ACTIONS(2376),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2376),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2376),
     [anon_sym_ATcatch] = ACTIONS(2376),
@@ -196800,7 +196809,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -196997,7 +197006,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -197194,7 +197203,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -197391,7 +197400,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -197588,7 +197597,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -197785,7 +197794,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -197982,7 +197991,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -198179,7 +198188,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -198376,7 +198385,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -198573,7 +198582,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -198770,7 +198779,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -198967,7 +198976,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -199164,7 +199173,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -199361,7 +199370,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -199558,7 +199567,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -199755,7 +199764,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -199952,7 +199961,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -200149,7 +200158,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2570),
     [anon_sym_ATinterface] = ACTIONS(2572),
     [anon_sym_ATimplementation] = ACTIONS(2572),
-    [anon_sym_ATprotocolclass] = ACTIONS(2572),
+    [anon_sym_ATmixin] = ACTIONS(2572),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2572),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2572),
     [anon_sym_ATtry] = ACTIONS(2572),
@@ -200346,7 +200355,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2440),
     [anon_sym_ATinterface] = ACTIONS(2442),
     [anon_sym_ATimplementation] = ACTIONS(2442),
-    [anon_sym_ATprotocolclass] = ACTIONS(2442),
+    [anon_sym_ATmixin] = ACTIONS(2442),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2442),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2442),
     [anon_sym_ATtry] = ACTIONS(2442),
@@ -200543,7 +200552,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2306),
     [anon_sym_ATinterface] = ACTIONS(2308),
     [anon_sym_ATimplementation] = ACTIONS(2308),
-    [anon_sym_ATprotocolclass] = ACTIONS(2308),
+    [anon_sym_ATmixin] = ACTIONS(2308),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2308),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2308),
     [anon_sym_ATtry] = ACTIONS(2308),
@@ -200740,7 +200749,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2538),
     [anon_sym_ATinterface] = ACTIONS(2540),
     [anon_sym_ATimplementation] = ACTIONS(2540),
-    [anon_sym_ATprotocolclass] = ACTIONS(2540),
+    [anon_sym_ATmixin] = ACTIONS(2540),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2540),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2540),
     [anon_sym_ATtry] = ACTIONS(2540),
@@ -200937,7 +200946,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATtry] = ACTIONS(2438),
@@ -201133,7 +201142,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2650),
     [anon_sym_ATinterface] = ACTIONS(2653),
     [anon_sym_ATimplementation] = ACTIONS(2653),
-    [anon_sym_ATprotocolclass] = ACTIONS(2653),
+    [anon_sym_ATmixin] = ACTIONS(2653),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2653),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2653),
     [anon_sym_ATtry] = ACTIONS(2653),
@@ -201329,7 +201338,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2688),
     [anon_sym_ATinterface] = ACTIONS(2690),
     [anon_sym_ATimplementation] = ACTIONS(2690),
-    [anon_sym_ATprotocolclass] = ACTIONS(2690),
+    [anon_sym_ATmixin] = ACTIONS(2690),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2690),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2690),
     [anon_sym_ATtry] = ACTIONS(2690),
@@ -201525,7 +201534,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2764),
     [anon_sym_ATinterface] = ACTIONS(2766),
     [anon_sym_ATimplementation] = ACTIONS(2766),
-    [anon_sym_ATprotocolclass] = ACTIONS(2766),
+    [anon_sym_ATmixin] = ACTIONS(2766),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2766),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2766),
     [anon_sym_ATtry] = ACTIONS(2766),
@@ -201721,7 +201730,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2646),
     [anon_sym_ATinterface] = ACTIONS(2648),
     [anon_sym_ATimplementation] = ACTIONS(2648),
-    [anon_sym_ATprotocolclass] = ACTIONS(2648),
+    [anon_sym_ATmixin] = ACTIONS(2648),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2648),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2648),
     [anon_sym_ATtry] = ACTIONS(2648),
@@ -201917,7 +201926,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2736),
     [anon_sym_ATinterface] = ACTIONS(2738),
     [anon_sym_ATimplementation] = ACTIONS(2738),
-    [anon_sym_ATprotocolclass] = ACTIONS(2738),
+    [anon_sym_ATmixin] = ACTIONS(2738),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2738),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2738),
     [anon_sym_ATtry] = ACTIONS(2738),
@@ -202113,7 +202122,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2768),
     [anon_sym_ATinterface] = ACTIONS(2770),
     [anon_sym_ATimplementation] = ACTIONS(2770),
-    [anon_sym_ATprotocolclass] = ACTIONS(2770),
+    [anon_sym_ATmixin] = ACTIONS(2770),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2770),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2770),
     [anon_sym_ATtry] = ACTIONS(2770),
@@ -202309,7 +202318,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2720),
     [anon_sym_ATinterface] = ACTIONS(2722),
     [anon_sym_ATimplementation] = ACTIONS(2722),
-    [anon_sym_ATprotocolclass] = ACTIONS(2722),
+    [anon_sym_ATmixin] = ACTIONS(2722),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2722),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2722),
     [anon_sym_ATtry] = ACTIONS(2722),
@@ -202505,7 +202514,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2724),
     [anon_sym_ATinterface] = ACTIONS(2726),
     [anon_sym_ATimplementation] = ACTIONS(2726),
-    [anon_sym_ATprotocolclass] = ACTIONS(2726),
+    [anon_sym_ATmixin] = ACTIONS(2726),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2726),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2726),
     [anon_sym_ATtry] = ACTIONS(2726),
@@ -202701,7 +202710,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2692),
     [anon_sym_ATinterface] = ACTIONS(2694),
     [anon_sym_ATimplementation] = ACTIONS(2694),
-    [anon_sym_ATprotocolclass] = ACTIONS(2694),
+    [anon_sym_ATmixin] = ACTIONS(2694),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2694),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2694),
     [anon_sym_ATtry] = ACTIONS(2694),
@@ -202897,7 +202906,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2752),
     [anon_sym_ATinterface] = ACTIONS(2754),
     [anon_sym_ATimplementation] = ACTIONS(2754),
-    [anon_sym_ATprotocolclass] = ACTIONS(2754),
+    [anon_sym_ATmixin] = ACTIONS(2754),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2754),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2754),
     [anon_sym_ATtry] = ACTIONS(2754),
@@ -203093,7 +203102,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2716),
     [anon_sym_ATinterface] = ACTIONS(2718),
     [anon_sym_ATimplementation] = ACTIONS(2718),
-    [anon_sym_ATprotocolclass] = ACTIONS(2718),
+    [anon_sym_ATmixin] = ACTIONS(2718),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2718),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2718),
     [anon_sym_ATtry] = ACTIONS(2718),
@@ -203289,7 +203298,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2676),
     [anon_sym_ATinterface] = ACTIONS(2678),
     [anon_sym_ATimplementation] = ACTIONS(2678),
-    [anon_sym_ATprotocolclass] = ACTIONS(2678),
+    [anon_sym_ATmixin] = ACTIONS(2678),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2678),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2678),
     [anon_sym_ATtry] = ACTIONS(2678),
@@ -203485,7 +203494,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2728),
     [anon_sym_ATinterface] = ACTIONS(2730),
     [anon_sym_ATimplementation] = ACTIONS(2730),
-    [anon_sym_ATprotocolclass] = ACTIONS(2730),
+    [anon_sym_ATmixin] = ACTIONS(2730),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2730),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2730),
     [anon_sym_ATtry] = ACTIONS(2730),
@@ -203681,7 +203690,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2816),
     [anon_sym_ATinterface] = ACTIONS(2818),
     [anon_sym_ATimplementation] = ACTIONS(2818),
-    [anon_sym_ATprotocolclass] = ACTIONS(2818),
+    [anon_sym_ATmixin] = ACTIONS(2818),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2818),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2818),
     [anon_sym_ATtry] = ACTIONS(2818),
@@ -203877,7 +203886,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2820),
     [anon_sym_ATinterface] = ACTIONS(2822),
     [anon_sym_ATimplementation] = ACTIONS(2822),
-    [anon_sym_ATprotocolclass] = ACTIONS(2822),
+    [anon_sym_ATmixin] = ACTIONS(2822),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2822),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2822),
     [anon_sym_ATtry] = ACTIONS(2822),
@@ -204073,7 +204082,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2824),
     [anon_sym_ATinterface] = ACTIONS(2826),
     [anon_sym_ATimplementation] = ACTIONS(2826),
-    [anon_sym_ATprotocolclass] = ACTIONS(2826),
+    [anon_sym_ATmixin] = ACTIONS(2826),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2826),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2826),
     [anon_sym_ATtry] = ACTIONS(2826),
@@ -204269,7 +204278,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2880),
     [anon_sym_ATinterface] = ACTIONS(2882),
     [anon_sym_ATimplementation] = ACTIONS(2882),
-    [anon_sym_ATprotocolclass] = ACTIONS(2882),
+    [anon_sym_ATmixin] = ACTIONS(2882),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2882),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2882),
     [anon_sym_ATtry] = ACTIONS(2882),
@@ -204465,7 +204474,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2700),
     [anon_sym_ATinterface] = ACTIONS(2702),
     [anon_sym_ATimplementation] = ACTIONS(2702),
-    [anon_sym_ATprotocolclass] = ACTIONS(2702),
+    [anon_sym_ATmixin] = ACTIONS(2702),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2702),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2702),
     [anon_sym_ATtry] = ACTIONS(2702),
@@ -204661,7 +204670,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2704),
     [anon_sym_ATinterface] = ACTIONS(2706),
     [anon_sym_ATimplementation] = ACTIONS(2706),
-    [anon_sym_ATprotocolclass] = ACTIONS(2706),
+    [anon_sym_ATmixin] = ACTIONS(2706),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2706),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2706),
     [anon_sym_ATtry] = ACTIONS(2706),
@@ -204857,7 +204866,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2708),
     [anon_sym_ATinterface] = ACTIONS(2710),
     [anon_sym_ATimplementation] = ACTIONS(2710),
-    [anon_sym_ATprotocolclass] = ACTIONS(2710),
+    [anon_sym_ATmixin] = ACTIONS(2710),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2710),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2710),
     [anon_sym_ATtry] = ACTIONS(2710),
@@ -205053,7 +205062,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2756),
     [anon_sym_ATinterface] = ACTIONS(2758),
     [anon_sym_ATimplementation] = ACTIONS(2758),
-    [anon_sym_ATprotocolclass] = ACTIONS(2758),
+    [anon_sym_ATmixin] = ACTIONS(2758),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2758),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2758),
     [anon_sym_ATtry] = ACTIONS(2758),
@@ -205249,7 +205258,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2772),
     [anon_sym_ATinterface] = ACTIONS(2774),
     [anon_sym_ATimplementation] = ACTIONS(2774),
-    [anon_sym_ATprotocolclass] = ACTIONS(2774),
+    [anon_sym_ATmixin] = ACTIONS(2774),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2774),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2774),
     [anon_sym_ATtry] = ACTIONS(2774),
@@ -205445,7 +205454,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2664),
     [anon_sym_ATinterface] = ACTIONS(2666),
     [anon_sym_ATimplementation] = ACTIONS(2666),
-    [anon_sym_ATprotocolclass] = ACTIONS(2666),
+    [anon_sym_ATmixin] = ACTIONS(2666),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2666),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2666),
     [anon_sym_ATtry] = ACTIONS(2666),
@@ -205641,7 +205650,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2760),
     [anon_sym_ATinterface] = ACTIONS(2762),
     [anon_sym_ATimplementation] = ACTIONS(2762),
-    [anon_sym_ATprotocolclass] = ACTIONS(2762),
+    [anon_sym_ATmixin] = ACTIONS(2762),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2762),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2762),
     [anon_sym_ATtry] = ACTIONS(2762),
@@ -205837,7 +205846,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2712),
     [anon_sym_ATinterface] = ACTIONS(2714),
     [anon_sym_ATimplementation] = ACTIONS(2714),
-    [anon_sym_ATprotocolclass] = ACTIONS(2714),
+    [anon_sym_ATmixin] = ACTIONS(2714),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2714),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2714),
     [anon_sym_ATtry] = ACTIONS(2714),
@@ -206033,7 +206042,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2828),
     [anon_sym_ATinterface] = ACTIONS(2830),
     [anon_sym_ATimplementation] = ACTIONS(2830),
-    [anon_sym_ATprotocolclass] = ACTIONS(2830),
+    [anon_sym_ATmixin] = ACTIONS(2830),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2830),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2830),
     [anon_sym_ATtry] = ACTIONS(2830),
@@ -206229,7 +206238,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2832),
     [anon_sym_ATinterface] = ACTIONS(2834),
     [anon_sym_ATimplementation] = ACTIONS(2834),
-    [anon_sym_ATprotocolclass] = ACTIONS(2834),
+    [anon_sym_ATmixin] = ACTIONS(2834),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2834),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2834),
     [anon_sym_ATtry] = ACTIONS(2834),
@@ -206425,7 +206434,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2836),
     [anon_sym_ATinterface] = ACTIONS(2838),
     [anon_sym_ATimplementation] = ACTIONS(2838),
-    [anon_sym_ATprotocolclass] = ACTIONS(2838),
+    [anon_sym_ATmixin] = ACTIONS(2838),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2838),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2838),
     [anon_sym_ATtry] = ACTIONS(2838),
@@ -206621,7 +206630,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2840),
     [anon_sym_ATinterface] = ACTIONS(2842),
     [anon_sym_ATimplementation] = ACTIONS(2842),
-    [anon_sym_ATprotocolclass] = ACTIONS(2842),
+    [anon_sym_ATmixin] = ACTIONS(2842),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2842),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2842),
     [anon_sym_ATtry] = ACTIONS(2842),
@@ -206817,7 +206826,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2844),
     [anon_sym_ATinterface] = ACTIONS(2846),
     [anon_sym_ATimplementation] = ACTIONS(2846),
-    [anon_sym_ATprotocolclass] = ACTIONS(2846),
+    [anon_sym_ATmixin] = ACTIONS(2846),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2846),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2846),
     [anon_sym_ATtry] = ACTIONS(2846),
@@ -207013,7 +207022,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2788),
     [anon_sym_ATinterface] = ACTIONS(2790),
     [anon_sym_ATimplementation] = ACTIONS(2790),
-    [anon_sym_ATprotocolclass] = ACTIONS(2790),
+    [anon_sym_ATmixin] = ACTIONS(2790),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2790),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2790),
     [anon_sym_ATtry] = ACTIONS(2790),
@@ -207209,7 +207218,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2792),
     [anon_sym_ATinterface] = ACTIONS(2794),
     [anon_sym_ATimplementation] = ACTIONS(2794),
-    [anon_sym_ATprotocolclass] = ACTIONS(2794),
+    [anon_sym_ATmixin] = ACTIONS(2794),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2794),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2794),
     [anon_sym_ATtry] = ACTIONS(2794),
@@ -207405,7 +207414,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2876),
     [anon_sym_ATinterface] = ACTIONS(2878),
     [anon_sym_ATimplementation] = ACTIONS(2878),
-    [anon_sym_ATprotocolclass] = ACTIONS(2878),
+    [anon_sym_ATmixin] = ACTIONS(2878),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2878),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2878),
     [anon_sym_ATtry] = ACTIONS(2878),
@@ -207601,7 +207610,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2812),
     [anon_sym_ATinterface] = ACTIONS(2814),
     [anon_sym_ATimplementation] = ACTIONS(2814),
-    [anon_sym_ATprotocolclass] = ACTIONS(2814),
+    [anon_sym_ATmixin] = ACTIONS(2814),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2814),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2814),
     [anon_sym_ATtry] = ACTIONS(2814),
@@ -207797,7 +207806,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2596),
     [anon_sym_ATinterface] = ACTIONS(2598),
     [anon_sym_ATimplementation] = ACTIONS(2598),
-    [anon_sym_ATprotocolclass] = ACTIONS(2598),
+    [anon_sym_ATmixin] = ACTIONS(2598),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2598),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2598),
     [anon_sym_ATtry] = ACTIONS(2598),
@@ -207993,7 +208002,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2856),
     [anon_sym_ATinterface] = ACTIONS(2858),
     [anon_sym_ATimplementation] = ACTIONS(2858),
-    [anon_sym_ATprotocolclass] = ACTIONS(2858),
+    [anon_sym_ATmixin] = ACTIONS(2858),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2858),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2858),
     [anon_sym_ATtry] = ACTIONS(2858),
@@ -208189,7 +208198,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2860),
     [anon_sym_ATinterface] = ACTIONS(2862),
     [anon_sym_ATimplementation] = ACTIONS(2862),
-    [anon_sym_ATprotocolclass] = ACTIONS(2862),
+    [anon_sym_ATmixin] = ACTIONS(2862),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2862),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2862),
     [anon_sym_ATtry] = ACTIONS(2862),
@@ -208385,7 +208394,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2852),
     [anon_sym_ATinterface] = ACTIONS(2854),
     [anon_sym_ATimplementation] = ACTIONS(2854),
-    [anon_sym_ATprotocolclass] = ACTIONS(2854),
+    [anon_sym_ATmixin] = ACTIONS(2854),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2854),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2854),
     [anon_sym_ATtry] = ACTIONS(2854),
@@ -208581,7 +208590,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2744),
     [anon_sym_ATinterface] = ACTIONS(2746),
     [anon_sym_ATimplementation] = ACTIONS(2746),
-    [anon_sym_ATprotocolclass] = ACTIONS(2746),
+    [anon_sym_ATmixin] = ACTIONS(2746),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2746),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2746),
     [anon_sym_ATtry] = ACTIONS(2746),
@@ -208777,7 +208786,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2668),
     [anon_sym_ATinterface] = ACTIONS(2670),
     [anon_sym_ATimplementation] = ACTIONS(2670),
-    [anon_sym_ATprotocolclass] = ACTIONS(2670),
+    [anon_sym_ATmixin] = ACTIONS(2670),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2670),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2670),
     [anon_sym_ATtry] = ACTIONS(2670),
@@ -208973,7 +208982,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2796),
     [anon_sym_ATinterface] = ACTIONS(2798),
     [anon_sym_ATimplementation] = ACTIONS(2798),
-    [anon_sym_ATprotocolclass] = ACTIONS(2798),
+    [anon_sym_ATmixin] = ACTIONS(2798),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2798),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2798),
     [anon_sym_ATtry] = ACTIONS(2798),
@@ -209169,7 +209178,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2868),
     [anon_sym_ATinterface] = ACTIONS(2870),
     [anon_sym_ATimplementation] = ACTIONS(2870),
-    [anon_sym_ATprotocolclass] = ACTIONS(2870),
+    [anon_sym_ATmixin] = ACTIONS(2870),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2870),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2870),
     [anon_sym_ATtry] = ACTIONS(2870),
@@ -209365,7 +209374,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2800),
     [anon_sym_ATinterface] = ACTIONS(2802),
     [anon_sym_ATimplementation] = ACTIONS(2802),
-    [anon_sym_ATprotocolclass] = ACTIONS(2802),
+    [anon_sym_ATmixin] = ACTIONS(2802),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2802),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2802),
     [anon_sym_ATtry] = ACTIONS(2802),
@@ -209561,7 +209570,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2600),
     [anon_sym_ATinterface] = ACTIONS(2602),
     [anon_sym_ATimplementation] = ACTIONS(2602),
-    [anon_sym_ATprotocolclass] = ACTIONS(2602),
+    [anon_sym_ATmixin] = ACTIONS(2602),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2602),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2602),
     [anon_sym_ATtry] = ACTIONS(2602),
@@ -209757,7 +209766,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2864),
     [anon_sym_ATinterface] = ACTIONS(2866),
     [anon_sym_ATimplementation] = ACTIONS(2866),
-    [anon_sym_ATprotocolclass] = ACTIONS(2866),
+    [anon_sym_ATmixin] = ACTIONS(2866),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2866),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2866),
     [anon_sym_ATtry] = ACTIONS(2866),
@@ -209953,7 +209962,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2872),
     [anon_sym_ATinterface] = ACTIONS(2874),
     [anon_sym_ATimplementation] = ACTIONS(2874),
-    [anon_sym_ATprotocolclass] = ACTIONS(2874),
+    [anon_sym_ATmixin] = ACTIONS(2874),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2874),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2874),
     [anon_sym_ATtry] = ACTIONS(2874),
@@ -210149,7 +210158,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2748),
     [anon_sym_ATinterface] = ACTIONS(2750),
     [anon_sym_ATimplementation] = ACTIONS(2750),
-    [anon_sym_ATprotocolclass] = ACTIONS(2750),
+    [anon_sym_ATmixin] = ACTIONS(2750),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2750),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2750),
     [anon_sym_ATtry] = ACTIONS(2750),
@@ -210345,7 +210354,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2804),
     [anon_sym_ATinterface] = ACTIONS(2806),
     [anon_sym_ATimplementation] = ACTIONS(2806),
-    [anon_sym_ATprotocolclass] = ACTIONS(2806),
+    [anon_sym_ATmixin] = ACTIONS(2806),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2806),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2806),
     [anon_sym_ATtry] = ACTIONS(2806),
@@ -210541,7 +210550,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2684),
     [anon_sym_ATinterface] = ACTIONS(2686),
     [anon_sym_ATimplementation] = ACTIONS(2686),
-    [anon_sym_ATprotocolclass] = ACTIONS(2686),
+    [anon_sym_ATmixin] = ACTIONS(2686),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2686),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2686),
     [anon_sym_ATtry] = ACTIONS(2686),
@@ -210737,7 +210746,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2680),
     [anon_sym_ATinterface] = ACTIONS(2682),
     [anon_sym_ATimplementation] = ACTIONS(2682),
-    [anon_sym_ATprotocolclass] = ACTIONS(2682),
+    [anon_sym_ATmixin] = ACTIONS(2682),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2682),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2682),
     [anon_sym_ATtry] = ACTIONS(2682),
@@ -210933,7 +210942,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2848),
     [anon_sym_ATinterface] = ACTIONS(2850),
     [anon_sym_ATimplementation] = ACTIONS(2850),
-    [anon_sym_ATprotocolclass] = ACTIONS(2850),
+    [anon_sym_ATmixin] = ACTIONS(2850),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2850),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2850),
     [anon_sym_ATtry] = ACTIONS(2850),
@@ -211129,7 +211138,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2732),
     [anon_sym_ATinterface] = ACTIONS(2734),
     [anon_sym_ATimplementation] = ACTIONS(2734),
-    [anon_sym_ATprotocolclass] = ACTIONS(2734),
+    [anon_sym_ATmixin] = ACTIONS(2734),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2734),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2734),
     [anon_sym_ATtry] = ACTIONS(2734),
@@ -211325,7 +211334,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2656),
     [anon_sym_ATinterface] = ACTIONS(2658),
     [anon_sym_ATimplementation] = ACTIONS(2658),
-    [anon_sym_ATprotocolclass] = ACTIONS(2658),
+    [anon_sym_ATmixin] = ACTIONS(2658),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2658),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2658),
     [anon_sym_ATtry] = ACTIONS(2658),
@@ -211521,7 +211530,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2808),
     [anon_sym_ATinterface] = ACTIONS(2810),
     [anon_sym_ATimplementation] = ACTIONS(2810),
-    [anon_sym_ATprotocolclass] = ACTIONS(2810),
+    [anon_sym_ATmixin] = ACTIONS(2810),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2810),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2810),
     [anon_sym_ATtry] = ACTIONS(2810),
@@ -211717,7 +211726,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2776),
     [anon_sym_ATinterface] = ACTIONS(2778),
     [anon_sym_ATimplementation] = ACTIONS(2778),
-    [anon_sym_ATprotocolclass] = ACTIONS(2778),
+    [anon_sym_ATmixin] = ACTIONS(2778),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2778),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2778),
     [anon_sym_ATtry] = ACTIONS(2778),
@@ -211913,7 +211922,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2780),
     [anon_sym_ATinterface] = ACTIONS(2782),
     [anon_sym_ATimplementation] = ACTIONS(2782),
-    [anon_sym_ATprotocolclass] = ACTIONS(2782),
+    [anon_sym_ATmixin] = ACTIONS(2782),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2782),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2782),
     [anon_sym_ATtry] = ACTIONS(2782),
@@ -212109,7 +212118,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2608),
     [anon_sym_ATinterface] = ACTIONS(2610),
     [anon_sym_ATimplementation] = ACTIONS(2610),
-    [anon_sym_ATprotocolclass] = ACTIONS(2610),
+    [anon_sym_ATmixin] = ACTIONS(2610),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2610),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2610),
     [anon_sym_ATtry] = ACTIONS(2610),
@@ -212305,7 +212314,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2780),
     [anon_sym_ATinterface] = ACTIONS(2782),
     [anon_sym_ATimplementation] = ACTIONS(2782),
-    [anon_sym_ATprotocolclass] = ACTIONS(2782),
+    [anon_sym_ATmixin] = ACTIONS(2782),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2782),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2782),
     [anon_sym_ATtry] = ACTIONS(2782),
@@ -212501,7 +212510,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2660),
     [anon_sym_ATinterface] = ACTIONS(2662),
     [anon_sym_ATimplementation] = ACTIONS(2662),
-    [anon_sym_ATprotocolclass] = ACTIONS(2662),
+    [anon_sym_ATmixin] = ACTIONS(2662),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2662),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2662),
     [anon_sym_ATtry] = ACTIONS(2662),
@@ -212697,7 +212706,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2784),
     [anon_sym_ATinterface] = ACTIONS(2786),
     [anon_sym_ATimplementation] = ACTIONS(2786),
-    [anon_sym_ATprotocolclass] = ACTIONS(2786),
+    [anon_sym_ATmixin] = ACTIONS(2786),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2786),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2786),
     [anon_sym_ATtry] = ACTIONS(2786),
@@ -212893,7 +212902,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2696),
     [anon_sym_ATinterface] = ACTIONS(2698),
     [anon_sym_ATimplementation] = ACTIONS(2698),
-    [anon_sym_ATprotocolclass] = ACTIONS(2698),
+    [anon_sym_ATmixin] = ACTIONS(2698),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2698),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2698),
     [anon_sym_ATtry] = ACTIONS(2698),
@@ -213089,7 +213098,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2604),
     [anon_sym_ATinterface] = ACTIONS(2606),
     [anon_sym_ATimplementation] = ACTIONS(2606),
-    [anon_sym_ATprotocolclass] = ACTIONS(2606),
+    [anon_sym_ATmixin] = ACTIONS(2606),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2606),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2606),
     [anon_sym_ATtry] = ACTIONS(2606),
@@ -213285,7 +213294,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2642),
     [anon_sym_ATinterface] = ACTIONS(2644),
     [anon_sym_ATimplementation] = ACTIONS(2644),
-    [anon_sym_ATprotocolclass] = ACTIONS(2644),
+    [anon_sym_ATmixin] = ACTIONS(2644),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2644),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2644),
     [anon_sym_ATtry] = ACTIONS(2644),
@@ -213481,7 +213490,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2672),
     [anon_sym_ATinterface] = ACTIONS(2674),
     [anon_sym_ATimplementation] = ACTIONS(2674),
-    [anon_sym_ATprotocolclass] = ACTIONS(2674),
+    [anon_sym_ATmixin] = ACTIONS(2674),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2674),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2674),
     [anon_sym_ATtry] = ACTIONS(2674),
@@ -213677,7 +213686,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2788),
     [anon_sym_ATinterface] = ACTIONS(2790),
     [anon_sym_ATimplementation] = ACTIONS(2790),
-    [anon_sym_ATprotocolclass] = ACTIONS(2790),
+    [anon_sym_ATmixin] = ACTIONS(2790),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2790),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2790),
     [anon_sym_ATtry] = ACTIONS(2790),
@@ -213873,7 +213882,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2740),
     [anon_sym_ATinterface] = ACTIONS(2742),
     [anon_sym_ATimplementation] = ACTIONS(2742),
-    [anon_sym_ATprotocolclass] = ACTIONS(2742),
+    [anon_sym_ATmixin] = ACTIONS(2742),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2742),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2742),
     [anon_sym_ATtry] = ACTIONS(2742),
@@ -214072,7 +214081,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2378),
     [anon_sym_ATinterface] = ACTIONS(2380),
     [anon_sym_ATimplementation] = ACTIONS(2380),
-    [anon_sym_ATprotocolclass] = ACTIONS(2380),
+    [anon_sym_ATmixin] = ACTIONS(2380),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2380),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2380),
     [anon_sym_ATselector] = ACTIONS(2380),
@@ -214462,7 +214471,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2370),
     [anon_sym_ATinterface] = ACTIONS(2372),
     [anon_sym_ATimplementation] = ACTIONS(2372),
-    [anon_sym_ATprotocolclass] = ACTIONS(2372),
+    [anon_sym_ATmixin] = ACTIONS(2372),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2372),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2372),
     [anon_sym_ATselector] = ACTIONS(2372),
@@ -214657,7 +214666,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2366),
     [anon_sym_ATinterface] = ACTIONS(2368),
     [anon_sym_ATimplementation] = ACTIONS(2368),
-    [anon_sym_ATprotocolclass] = ACTIONS(2368),
+    [anon_sym_ATmixin] = ACTIONS(2368),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2368),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2368),
     [anon_sym_ATselector] = ACTIONS(2368),
@@ -214851,7 +214860,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2426),
     [anon_sym_ATinterface] = ACTIONS(2428),
     [anon_sym_ATimplementation] = ACTIONS(2428),
-    [anon_sym_ATprotocolclass] = ACTIONS(2428),
+    [anon_sym_ATmixin] = ACTIONS(2428),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2428),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2428),
     [anon_sym_ATselector] = ACTIONS(2428),
@@ -215044,7 +215053,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2490),
     [anon_sym_ATinterface] = ACTIONS(2492),
     [anon_sym_ATimplementation] = ACTIONS(2492),
-    [anon_sym_ATprotocolclass] = ACTIONS(2492),
+    [anon_sym_ATmixin] = ACTIONS(2492),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2492),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2492),
     [anon_sym_ATselector] = ACTIONS(2492),
@@ -215237,7 +215246,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -215430,7 +215439,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2494),
     [anon_sym_ATinterface] = ACTIONS(2496),
     [anon_sym_ATimplementation] = ACTIONS(2496),
-    [anon_sym_ATprotocolclass] = ACTIONS(2496),
+    [anon_sym_ATmixin] = ACTIONS(2496),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2496),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2496),
     [anon_sym_ATselector] = ACTIONS(2496),
@@ -215623,7 +215632,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2550),
     [anon_sym_ATinterface] = ACTIONS(2552),
     [anon_sym_ATimplementation] = ACTIONS(2552),
-    [anon_sym_ATprotocolclass] = ACTIONS(2552),
+    [anon_sym_ATmixin] = ACTIONS(2552),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2552),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2552),
     [anon_sym_ATselector] = ACTIONS(2552),
@@ -215816,7 +215825,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2554),
     [anon_sym_ATinterface] = ACTIONS(2556),
     [anon_sym_ATimplementation] = ACTIONS(2556),
-    [anon_sym_ATprotocolclass] = ACTIONS(2556),
+    [anon_sym_ATmixin] = ACTIONS(2556),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2556),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2556),
     [anon_sym_ATselector] = ACTIONS(2556),
@@ -216009,7 +216018,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2558),
     [anon_sym_ATinterface] = ACTIONS(2560),
     [anon_sym_ATimplementation] = ACTIONS(2560),
-    [anon_sym_ATprotocolclass] = ACTIONS(2560),
+    [anon_sym_ATmixin] = ACTIONS(2560),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2560),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2560),
     [anon_sym_ATselector] = ACTIONS(2560),
@@ -216202,7 +216211,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2498),
     [anon_sym_ATinterface] = ACTIONS(2500),
     [anon_sym_ATimplementation] = ACTIONS(2500),
-    [anon_sym_ATprotocolclass] = ACTIONS(2500),
+    [anon_sym_ATmixin] = ACTIONS(2500),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2500),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2500),
     [anon_sym_ATselector] = ACTIONS(2500),
@@ -216395,7 +216404,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2582),
     [anon_sym_ATinterface] = ACTIONS(2584),
     [anon_sym_ATimplementation] = ACTIONS(2584),
-    [anon_sym_ATprotocolclass] = ACTIONS(2584),
+    [anon_sym_ATmixin] = ACTIONS(2584),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2584),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2584),
     [anon_sym_ATselector] = ACTIONS(2584),
@@ -216588,7 +216597,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2464),
     [anon_sym_ATinterface] = ACTIONS(2466),
     [anon_sym_ATimplementation] = ACTIONS(2466),
-    [anon_sym_ATprotocolclass] = ACTIONS(2466),
+    [anon_sym_ATmixin] = ACTIONS(2466),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2466),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2466),
     [anon_sym_ATselector] = ACTIONS(2466),
@@ -216781,7 +216790,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2468),
     [anon_sym_ATinterface] = ACTIONS(2470),
     [anon_sym_ATimplementation] = ACTIONS(2470),
-    [anon_sym_ATprotocolclass] = ACTIONS(2470),
+    [anon_sym_ATmixin] = ACTIONS(2470),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2470),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2470),
     [anon_sym_ATselector] = ACTIONS(2470),
@@ -216974,7 +216983,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -217167,7 +217176,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -217360,7 +217369,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2566),
     [anon_sym_ATinterface] = ACTIONS(2568),
     [anon_sym_ATimplementation] = ACTIONS(2568),
-    [anon_sym_ATprotocolclass] = ACTIONS(2568),
+    [anon_sym_ATmixin] = ACTIONS(2568),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2568),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2568),
     [anon_sym_ATselector] = ACTIONS(2568),
@@ -217553,7 +217562,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -217746,7 +217755,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2570),
     [anon_sym_ATinterface] = ACTIONS(2572),
     [anon_sym_ATimplementation] = ACTIONS(2572),
-    [anon_sym_ATprotocolclass] = ACTIONS(2572),
+    [anon_sym_ATmixin] = ACTIONS(2572),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2572),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2572),
     [anon_sym_ATselector] = ACTIONS(2572),
@@ -217939,7 +217948,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2574),
     [anon_sym_ATinterface] = ACTIONS(2576),
     [anon_sym_ATimplementation] = ACTIONS(2576),
-    [anon_sym_ATprotocolclass] = ACTIONS(2576),
+    [anon_sym_ATmixin] = ACTIONS(2576),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2576),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2576),
     [anon_sym_ATselector] = ACTIONS(2576),
@@ -218132,7 +218141,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -218325,7 +218334,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -218518,7 +218527,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2546),
     [anon_sym_ATinterface] = ACTIONS(2548),
     [anon_sym_ATimplementation] = ACTIONS(2548),
-    [anon_sym_ATprotocolclass] = ACTIONS(2548),
+    [anon_sym_ATmixin] = ACTIONS(2548),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2548),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2548),
     [anon_sym_ATselector] = ACTIONS(2548),
@@ -218711,7 +218720,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2546),
     [anon_sym_ATinterface] = ACTIONS(2548),
     [anon_sym_ATimplementation] = ACTIONS(2548),
-    [anon_sym_ATprotocolclass] = ACTIONS(2548),
+    [anon_sym_ATmixin] = ACTIONS(2548),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2548),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2548),
     [anon_sym_ATselector] = ACTIONS(2548),
@@ -218904,7 +218913,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2306),
     [anon_sym_ATinterface] = ACTIONS(2308),
     [anon_sym_ATimplementation] = ACTIONS(2308),
-    [anon_sym_ATprotocolclass] = ACTIONS(2308),
+    [anon_sym_ATmixin] = ACTIONS(2308),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2308),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2308),
     [anon_sym_ATselector] = ACTIONS(2308),
@@ -219097,7 +219106,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -219290,7 +219299,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2538),
     [anon_sym_ATinterface] = ACTIONS(2540),
     [anon_sym_ATimplementation] = ACTIONS(2540),
-    [anon_sym_ATprotocolclass] = ACTIONS(2540),
+    [anon_sym_ATmixin] = ACTIONS(2540),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2540),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2540),
     [anon_sym_ATselector] = ACTIONS(2540),
@@ -219483,7 +219492,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -219676,7 +219685,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -219869,7 +219878,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2432),
     [anon_sym_ATinterface] = ACTIONS(2434),
     [anon_sym_ATimplementation] = ACTIONS(2434),
-    [anon_sym_ATprotocolclass] = ACTIONS(2434),
+    [anon_sym_ATmixin] = ACTIONS(2434),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2434),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2434),
     [anon_sym_ATselector] = ACTIONS(2434),
@@ -220062,7 +220071,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -220255,7 +220264,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -220448,7 +220457,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -220641,7 +220650,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -220834,7 +220843,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2502),
     [anon_sym_ATinterface] = ACTIONS(2504),
     [anon_sym_ATimplementation] = ACTIONS(2504),
-    [anon_sym_ATprotocolclass] = ACTIONS(2504),
+    [anon_sym_ATmixin] = ACTIONS(2504),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2504),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2504),
     [anon_sym_ATselector] = ACTIONS(2504),
@@ -221027,7 +221036,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2530),
     [anon_sym_ATinterface] = ACTIONS(2532),
     [anon_sym_ATimplementation] = ACTIONS(2532),
-    [anon_sym_ATprotocolclass] = ACTIONS(2532),
+    [anon_sym_ATmixin] = ACTIONS(2532),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2532),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2532),
     [anon_sym_ATselector] = ACTIONS(2532),
@@ -221220,7 +221229,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2578),
     [anon_sym_ATinterface] = ACTIONS(2580),
     [anon_sym_ATimplementation] = ACTIONS(2580),
-    [anon_sym_ATprotocolclass] = ACTIONS(2580),
+    [anon_sym_ATmixin] = ACTIONS(2580),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2580),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2580),
     [anon_sym_ATselector] = ACTIONS(2580),
@@ -221413,7 +221422,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2506),
     [anon_sym_ATinterface] = ACTIONS(2508),
     [anon_sym_ATimplementation] = ACTIONS(2508),
-    [anon_sym_ATprotocolclass] = ACTIONS(2508),
+    [anon_sym_ATmixin] = ACTIONS(2508),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2508),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2508),
     [anon_sym_ATselector] = ACTIONS(2508),
@@ -221606,7 +221615,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2510),
     [anon_sym_ATinterface] = ACTIONS(2512),
     [anon_sym_ATimplementation] = ACTIONS(2512),
-    [anon_sym_ATprotocolclass] = ACTIONS(2512),
+    [anon_sym_ATmixin] = ACTIONS(2512),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2512),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2512),
     [anon_sym_ATselector] = ACTIONS(2512),
@@ -221799,7 +221808,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2510),
     [anon_sym_ATinterface] = ACTIONS(2512),
     [anon_sym_ATimplementation] = ACTIONS(2512),
-    [anon_sym_ATprotocolclass] = ACTIONS(2512),
+    [anon_sym_ATmixin] = ACTIONS(2512),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2512),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2512),
     [anon_sym_ATselector] = ACTIONS(2512),
@@ -221992,7 +222001,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2502),
     [anon_sym_ATinterface] = ACTIONS(2504),
     [anon_sym_ATimplementation] = ACTIONS(2504),
-    [anon_sym_ATprotocolclass] = ACTIONS(2504),
+    [anon_sym_ATmixin] = ACTIONS(2504),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2504),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2504),
     [anon_sym_ATselector] = ACTIONS(2504),
@@ -222185,7 +222194,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2530),
     [anon_sym_ATinterface] = ACTIONS(2532),
     [anon_sym_ATimplementation] = ACTIONS(2532),
-    [anon_sym_ATprotocolclass] = ACTIONS(2532),
+    [anon_sym_ATmixin] = ACTIONS(2532),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2532),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2532),
     [anon_sym_ATselector] = ACTIONS(2532),
@@ -222378,7 +222387,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -222571,7 +222580,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -222764,7 +222773,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2514),
     [anon_sym_ATinterface] = ACTIONS(2516),
     [anon_sym_ATimplementation] = ACTIONS(2516),
-    [anon_sym_ATprotocolclass] = ACTIONS(2516),
+    [anon_sym_ATmixin] = ACTIONS(2516),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2516),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2516),
     [anon_sym_ATselector] = ACTIONS(2516),
@@ -222957,7 +222966,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2518),
     [anon_sym_ATinterface] = ACTIONS(2520),
     [anon_sym_ATimplementation] = ACTIONS(2520),
-    [anon_sym_ATprotocolclass] = ACTIONS(2520),
+    [anon_sym_ATmixin] = ACTIONS(2520),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2520),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2520),
     [anon_sym_ATselector] = ACTIONS(2520),
@@ -223150,7 +223159,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2522),
     [anon_sym_ATinterface] = ACTIONS(2524),
     [anon_sym_ATimplementation] = ACTIONS(2524),
-    [anon_sym_ATprotocolclass] = ACTIONS(2524),
+    [anon_sym_ATmixin] = ACTIONS(2524),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2524),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2524),
     [anon_sym_ATselector] = ACTIONS(2524),
@@ -223343,7 +223352,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2526),
     [anon_sym_ATinterface] = ACTIONS(2528),
     [anon_sym_ATimplementation] = ACTIONS(2528),
-    [anon_sym_ATprotocolclass] = ACTIONS(2528),
+    [anon_sym_ATmixin] = ACTIONS(2528),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2528),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2528),
     [anon_sym_ATselector] = ACTIONS(2528),
@@ -223536,7 +223545,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2440),
     [anon_sym_ATinterface] = ACTIONS(2442),
     [anon_sym_ATimplementation] = ACTIONS(2442),
-    [anon_sym_ATprotocolclass] = ACTIONS(2442),
+    [anon_sym_ATmixin] = ACTIONS(2442),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2442),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2442),
     [anon_sym_ATselector] = ACTIONS(2442),
@@ -223729,7 +223738,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2440),
     [anon_sym_ATinterface] = ACTIONS(2442),
     [anon_sym_ATimplementation] = ACTIONS(2442),
-    [anon_sym_ATprotocolclass] = ACTIONS(2442),
+    [anon_sym_ATmixin] = ACTIONS(2442),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2442),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2442),
     [anon_sym_ATselector] = ACTIONS(2442),
@@ -223922,7 +223931,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2472),
     [anon_sym_ATinterface] = ACTIONS(2474),
     [anon_sym_ATimplementation] = ACTIONS(2474),
-    [anon_sym_ATprotocolclass] = ACTIONS(2474),
+    [anon_sym_ATmixin] = ACTIONS(2474),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2474),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2474),
     [anon_sym_ATselector] = ACTIONS(2474),
@@ -224115,7 +224124,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2482),
     [anon_sym_ATinterface] = ACTIONS(2484),
     [anon_sym_ATimplementation] = ACTIONS(2484),
-    [anon_sym_ATprotocolclass] = ACTIONS(2484),
+    [anon_sym_ATmixin] = ACTIONS(2484),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2484),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2484),
     [anon_sym_ATselector] = ACTIONS(2484),
@@ -224308,7 +224317,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2486),
     [anon_sym_ATinterface] = ACTIONS(2488),
     [anon_sym_ATimplementation] = ACTIONS(2488),
-    [anon_sym_ATprotocolclass] = ACTIONS(2488),
+    [anon_sym_ATmixin] = ACTIONS(2488),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2488),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2488),
     [anon_sym_ATselector] = ACTIONS(2488),
@@ -224501,7 +224510,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -224694,7 +224703,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2542),
     [anon_sym_ATinterface] = ACTIONS(2544),
     [anon_sym_ATimplementation] = ACTIONS(2544),
-    [anon_sym_ATprotocolclass] = ACTIONS(2544),
+    [anon_sym_ATmixin] = ACTIONS(2544),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2544),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2544),
     [anon_sym_ATselector] = ACTIONS(2544),
@@ -224887,7 +224896,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2448),
     [anon_sym_ATinterface] = ACTIONS(2450),
     [anon_sym_ATimplementation] = ACTIONS(2450),
-    [anon_sym_ATprotocolclass] = ACTIONS(2450),
+    [anon_sym_ATmixin] = ACTIONS(2450),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2450),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2450),
     [anon_sym_ATselector] = ACTIONS(2450),
@@ -225080,7 +225089,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2452),
     [anon_sym_ATinterface] = ACTIONS(2454),
     [anon_sym_ATimplementation] = ACTIONS(2454),
-    [anon_sym_ATprotocolclass] = ACTIONS(2454),
+    [anon_sym_ATmixin] = ACTIONS(2454),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2454),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2454),
     [anon_sym_ATselector] = ACTIONS(2454),
@@ -225273,7 +225282,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2456),
     [anon_sym_ATinterface] = ACTIONS(2458),
     [anon_sym_ATimplementation] = ACTIONS(2458),
-    [anon_sym_ATprotocolclass] = ACTIONS(2458),
+    [anon_sym_ATmixin] = ACTIONS(2458),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2458),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2458),
     [anon_sym_ATselector] = ACTIONS(2458),
@@ -225466,7 +225475,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2448),
     [anon_sym_ATinterface] = ACTIONS(2450),
     [anon_sym_ATimplementation] = ACTIONS(2450),
-    [anon_sym_ATprotocolclass] = ACTIONS(2450),
+    [anon_sym_ATmixin] = ACTIONS(2450),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2450),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2450),
     [anon_sym_ATselector] = ACTIONS(2450),
@@ -225659,7 +225668,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2456),
     [anon_sym_ATinterface] = ACTIONS(2458),
     [anon_sym_ATimplementation] = ACTIONS(2458),
-    [anon_sym_ATprotocolclass] = ACTIONS(2458),
+    [anon_sym_ATmixin] = ACTIONS(2458),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2458),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2458),
     [anon_sym_ATselector] = ACTIONS(2458),
@@ -225852,7 +225861,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2452),
     [anon_sym_ATinterface] = ACTIONS(2454),
     [anon_sym_ATimplementation] = ACTIONS(2454),
-    [anon_sym_ATprotocolclass] = ACTIONS(2454),
+    [anon_sym_ATmixin] = ACTIONS(2454),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2454),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2454),
     [anon_sym_ATselector] = ACTIONS(2454),
@@ -226045,7 +226054,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2436),
     [anon_sym_ATinterface] = ACTIONS(2438),
     [anon_sym_ATimplementation] = ACTIONS(2438),
-    [anon_sym_ATprotocolclass] = ACTIONS(2438),
+    [anon_sym_ATmixin] = ACTIONS(2438),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2438),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2438),
     [anon_sym_ATselector] = ACTIONS(2438),
@@ -226237,7 +226246,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATselector] = ACTIONS(2462),
@@ -226429,7 +226438,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2664),
     [anon_sym_ATinterface] = ACTIONS(2666),
     [anon_sym_ATimplementation] = ACTIONS(2666),
-    [anon_sym_ATprotocolclass] = ACTIONS(2666),
+    [anon_sym_ATmixin] = ACTIONS(2666),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2666),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2666),
     [anon_sym_ATselector] = ACTIONS(2666),
@@ -226621,7 +226630,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2804),
     [anon_sym_ATinterface] = ACTIONS(2806),
     [anon_sym_ATimplementation] = ACTIONS(2806),
-    [anon_sym_ATprotocolclass] = ACTIONS(2806),
+    [anon_sym_ATmixin] = ACTIONS(2806),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2806),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2806),
     [anon_sym_ATselector] = ACTIONS(2806),
@@ -226813,7 +226822,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2928),
     [anon_sym_ATinterface] = ACTIONS(2926),
     [anon_sym_ATimplementation] = ACTIONS(2926),
-    [anon_sym_ATprotocolclass] = ACTIONS(2926),
+    [anon_sym_ATmixin] = ACTIONS(2926),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2926),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2926),
     [anon_sym_ATselector] = ACTIONS(2926),
@@ -227005,7 +227014,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2836),
     [anon_sym_ATinterface] = ACTIONS(2838),
     [anon_sym_ATimplementation] = ACTIONS(2838),
-    [anon_sym_ATprotocolclass] = ACTIONS(2838),
+    [anon_sym_ATmixin] = ACTIONS(2838),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2838),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2838),
     [anon_sym_ATselector] = ACTIONS(2838),
@@ -227197,7 +227206,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2680),
     [anon_sym_ATinterface] = ACTIONS(2682),
     [anon_sym_ATimplementation] = ACTIONS(2682),
-    [anon_sym_ATprotocolclass] = ACTIONS(2682),
+    [anon_sym_ATmixin] = ACTIONS(2682),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2682),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2682),
     [anon_sym_ATselector] = ACTIONS(2682),
@@ -227389,7 +227398,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2596),
     [anon_sym_ATinterface] = ACTIONS(2598),
     [anon_sym_ATimplementation] = ACTIONS(2598),
-    [anon_sym_ATprotocolclass] = ACTIONS(2598),
+    [anon_sym_ATmixin] = ACTIONS(2598),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2598),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2598),
     [anon_sym_ATselector] = ACTIONS(2598),
@@ -227581,7 +227590,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2868),
     [anon_sym_ATinterface] = ACTIONS(2870),
     [anon_sym_ATimplementation] = ACTIONS(2870),
-    [anon_sym_ATprotocolclass] = ACTIONS(2870),
+    [anon_sym_ATmixin] = ACTIONS(2870),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2870),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2870),
     [anon_sym_ATselector] = ACTIONS(2870),
@@ -227773,7 +227782,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2586),
     [anon_sym_ATinterface] = ACTIONS(2588),
     [anon_sym_ATimplementation] = ACTIONS(2588),
-    [anon_sym_ATprotocolclass] = ACTIONS(2588),
+    [anon_sym_ATmixin] = ACTIONS(2588),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2588),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2588),
     [anon_sym_ATselector] = ACTIONS(2588),
@@ -228157,7 +228166,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2828),
     [anon_sym_ATinterface] = ACTIONS(2830),
     [anon_sym_ATimplementation] = ACTIONS(2830),
-    [anon_sym_ATprotocolclass] = ACTIONS(2830),
+    [anon_sym_ATmixin] = ACTIONS(2830),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2830),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2830),
     [anon_sym_ATselector] = ACTIONS(2830),
@@ -228349,7 +228358,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2668),
     [anon_sym_ATinterface] = ACTIONS(2670),
     [anon_sym_ATimplementation] = ACTIONS(2670),
-    [anon_sym_ATprotocolclass] = ACTIONS(2670),
+    [anon_sym_ATmixin] = ACTIONS(2670),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2670),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2670),
     [anon_sym_ATselector] = ACTIONS(2670),
@@ -228541,7 +228550,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2856),
     [anon_sym_ATinterface] = ACTIONS(2858),
     [anon_sym_ATimplementation] = ACTIONS(2858),
-    [anon_sym_ATprotocolclass] = ACTIONS(2858),
+    [anon_sym_ATmixin] = ACTIONS(2858),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2858),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2858),
     [anon_sym_ATselector] = ACTIONS(2858),
@@ -228733,7 +228742,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2848),
     [anon_sym_ATinterface] = ACTIONS(2850),
     [anon_sym_ATimplementation] = ACTIONS(2850),
-    [anon_sym_ATprotocolclass] = ACTIONS(2850),
+    [anon_sym_ATmixin] = ACTIONS(2850),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2850),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2850),
     [anon_sym_ATselector] = ACTIONS(2850),
@@ -228925,7 +228934,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATselector] = ACTIONS(2462),
@@ -229117,7 +229126,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2812),
     [anon_sym_ATinterface] = ACTIONS(2814),
     [anon_sym_ATimplementation] = ACTIONS(2814),
-    [anon_sym_ATprotocolclass] = ACTIONS(2814),
+    [anon_sym_ATmixin] = ACTIONS(2814),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2814),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2814),
     [anon_sym_ATselector] = ACTIONS(2814),
@@ -229309,7 +229318,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2816),
     [anon_sym_ATinterface] = ACTIONS(2818),
     [anon_sym_ATimplementation] = ACTIONS(2818),
-    [anon_sym_ATprotocolclass] = ACTIONS(2818),
+    [anon_sym_ATmixin] = ACTIONS(2818),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2818),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2818),
     [anon_sym_ATselector] = ACTIONS(2818),
@@ -229501,7 +229510,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2460),
     [anon_sym_ATinterface] = ACTIONS(2462),
     [anon_sym_ATimplementation] = ACTIONS(2462),
-    [anon_sym_ATprotocolclass] = ACTIONS(2462),
+    [anon_sym_ATmixin] = ACTIONS(2462),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2462),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2462),
     [anon_sym_ATselector] = ACTIONS(2462),
@@ -229693,7 +229702,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2820),
     [anon_sym_ATinterface] = ACTIONS(2822),
     [anon_sym_ATimplementation] = ACTIONS(2822),
-    [anon_sym_ATprotocolclass] = ACTIONS(2822),
+    [anon_sym_ATmixin] = ACTIONS(2822),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2822),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2822),
     [anon_sym_ATselector] = ACTIONS(2822),
@@ -229885,7 +229894,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2608),
     [anon_sym_ATinterface] = ACTIONS(2610),
     [anon_sym_ATimplementation] = ACTIONS(2610),
-    [anon_sym_ATprotocolclass] = ACTIONS(2610),
+    [anon_sym_ATmixin] = ACTIONS(2610),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2610),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2610),
     [anon_sym_ATselector] = ACTIONS(2610),
@@ -230077,7 +230086,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2860),
     [anon_sym_ATinterface] = ACTIONS(2862),
     [anon_sym_ATimplementation] = ACTIONS(2862),
-    [anon_sym_ATprotocolclass] = ACTIONS(2862),
+    [anon_sym_ATmixin] = ACTIONS(2862),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2862),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2862),
     [anon_sym_ATselector] = ACTIONS(2862),
@@ -230269,7 +230278,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2840),
     [anon_sym_ATinterface] = ACTIONS(2842),
     [anon_sym_ATimplementation] = ACTIONS(2842),
-    [anon_sym_ATprotocolclass] = ACTIONS(2842),
+    [anon_sym_ATmixin] = ACTIONS(2842),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2842),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2842),
     [anon_sym_ATselector] = ACTIONS(2842),
@@ -230461,7 +230470,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2832),
     [anon_sym_ATinterface] = ACTIONS(2834),
     [anon_sym_ATimplementation] = ACTIONS(2834),
-    [anon_sym_ATprotocolclass] = ACTIONS(2834),
+    [anon_sym_ATmixin] = ACTIONS(2834),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2834),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2834),
     [anon_sym_ATselector] = ACTIONS(2834),
@@ -230653,7 +230662,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2844),
     [anon_sym_ATinterface] = ACTIONS(2846),
     [anon_sym_ATimplementation] = ACTIONS(2846),
-    [anon_sym_ATprotocolclass] = ACTIONS(2846),
+    [anon_sym_ATmixin] = ACTIONS(2846),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2846),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2846),
     [anon_sym_ATselector] = ACTIONS(2846),
@@ -230845,7 +230854,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2642),
     [anon_sym_ATinterface] = ACTIONS(2644),
     [anon_sym_ATimplementation] = ACTIONS(2644),
-    [anon_sym_ATprotocolclass] = ACTIONS(2644),
+    [anon_sym_ATmixin] = ACTIONS(2644),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2644),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2644),
     [anon_sym_ATselector] = ACTIONS(2644),
@@ -231037,7 +231046,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2672),
     [anon_sym_ATinterface] = ACTIONS(2674),
     [anon_sym_ATimplementation] = ACTIONS(2674),
-    [anon_sym_ATprotocolclass] = ACTIONS(2674),
+    [anon_sym_ATmixin] = ACTIONS(2674),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2674),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2674),
     [anon_sym_ATselector] = ACTIONS(2674),
@@ -231229,7 +231238,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2824),
     [anon_sym_ATinterface] = ACTIONS(2826),
     [anon_sym_ATimplementation] = ACTIONS(2826),
-    [anon_sym_ATprotocolclass] = ACTIONS(2826),
+    [anon_sym_ATmixin] = ACTIONS(2826),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2826),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2826),
     [anon_sym_ATselector] = ACTIONS(2826),
@@ -231421,7 +231430,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATselector] = ACTIONS(2536),
@@ -231613,7 +231622,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATselector] = ACTIONS(2536),
@@ -231805,7 +231814,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2534),
     [anon_sym_ATinterface] = ACTIONS(2536),
     [anon_sym_ATimplementation] = ACTIONS(2536),
-    [anon_sym_ATprotocolclass] = ACTIONS(2536),
+    [anon_sym_ATmixin] = ACTIONS(2536),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2536),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2536),
     [anon_sym_ATselector] = ACTIONS(2536),
@@ -231997,7 +232006,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2562),
     [anon_sym_ATinterface] = ACTIONS(2564),
     [anon_sym_ATimplementation] = ACTIONS(2564),
-    [anon_sym_ATprotocolclass] = ACTIONS(2564),
+    [anon_sym_ATmixin] = ACTIONS(2564),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2564),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2564),
     [anon_sym_ATselector] = ACTIONS(2564),
@@ -232189,7 +232198,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2562),
     [anon_sym_ATinterface] = ACTIONS(2564),
     [anon_sym_ATimplementation] = ACTIONS(2564),
-    [anon_sym_ATprotocolclass] = ACTIONS(2564),
+    [anon_sym_ATmixin] = ACTIONS(2564),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2564),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2564),
     [anon_sym_ATselector] = ACTIONS(2564),
@@ -232381,7 +232390,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2947),
     [anon_sym_ATinterface] = ACTIONS(2944),
     [anon_sym_ATimplementation] = ACTIONS(2944),
-    [anon_sym_ATprotocolclass] = ACTIONS(2944),
+    [anon_sym_ATmixin] = ACTIONS(2944),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2944),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2944),
     [anon_sym_ATselector] = ACTIONS(2944),
@@ -232573,7 +232582,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2952),
     [anon_sym_ATinterface] = ACTIONS(2950),
     [anon_sym_ATimplementation] = ACTIONS(2950),
-    [anon_sym_ATprotocolclass] = ACTIONS(2950),
+    [anon_sym_ATmixin] = ACTIONS(2950),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2950),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2950),
     [anon_sym_ATselector] = ACTIONS(2950),
@@ -232765,7 +232774,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2684),
     [anon_sym_ATinterface] = ACTIONS(2686),
     [anon_sym_ATimplementation] = ACTIONS(2686),
-    [anon_sym_ATprotocolclass] = ACTIONS(2686),
+    [anon_sym_ATmixin] = ACTIONS(2686),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2686),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2686),
     [anon_sym_ATselector] = ACTIONS(2686),
@@ -232957,7 +232966,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2676),
     [anon_sym_ATinterface] = ACTIONS(2678),
     [anon_sym_ATimplementation] = ACTIONS(2678),
-    [anon_sym_ATprotocolclass] = ACTIONS(2678),
+    [anon_sym_ATmixin] = ACTIONS(2678),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2678),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2678),
     [anon_sym_ATselector] = ACTIONS(2678),
@@ -233149,7 +233158,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2688),
     [anon_sym_ATinterface] = ACTIONS(2690),
     [anon_sym_ATimplementation] = ACTIONS(2690),
-    [anon_sym_ATprotocolclass] = ACTIONS(2690),
+    [anon_sym_ATmixin] = ACTIONS(2690),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2690),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2690),
     [anon_sym_ATselector] = ACTIONS(2690),
@@ -233341,7 +233350,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2692),
     [anon_sym_ATinterface] = ACTIONS(2694),
     [anon_sym_ATimplementation] = ACTIONS(2694),
-    [anon_sym_ATprotocolclass] = ACTIONS(2694),
+    [anon_sym_ATmixin] = ACTIONS(2694),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2694),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2694),
     [anon_sym_ATselector] = ACTIONS(2694),
@@ -233533,7 +233542,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2880),
     [anon_sym_ATinterface] = ACTIONS(2882),
     [anon_sym_ATimplementation] = ACTIONS(2882),
-    [anon_sym_ATprotocolclass] = ACTIONS(2882),
+    [anon_sym_ATmixin] = ACTIONS(2882),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2882),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2882),
     [anon_sym_ATselector] = ACTIONS(2882),
@@ -233725,7 +233734,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2700),
     [anon_sym_ATinterface] = ACTIONS(2702),
     [anon_sym_ATimplementation] = ACTIONS(2702),
-    [anon_sym_ATprotocolclass] = ACTIONS(2702),
+    [anon_sym_ATmixin] = ACTIONS(2702),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2702),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2702),
     [anon_sym_ATselector] = ACTIONS(2702),
@@ -233917,7 +233926,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2600),
     [anon_sym_ATinterface] = ACTIONS(2602),
     [anon_sym_ATimplementation] = ACTIONS(2602),
-    [anon_sym_ATprotocolclass] = ACTIONS(2602),
+    [anon_sym_ATmixin] = ACTIONS(2602),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2602),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2602),
     [anon_sym_ATselector] = ACTIONS(2602),
@@ -234109,7 +234118,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2708),
     [anon_sym_ATinterface] = ACTIONS(2710),
     [anon_sym_ATimplementation] = ACTIONS(2710),
-    [anon_sym_ATprotocolclass] = ACTIONS(2710),
+    [anon_sym_ATmixin] = ACTIONS(2710),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2710),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2710),
     [anon_sym_ATselector] = ACTIONS(2710),
@@ -234301,7 +234310,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2808),
     [anon_sym_ATinterface] = ACTIONS(2810),
     [anon_sym_ATimplementation] = ACTIONS(2810),
-    [anon_sym_ATprotocolclass] = ACTIONS(2810),
+    [anon_sym_ATmixin] = ACTIONS(2810),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2810),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2810),
     [anon_sym_ATselector] = ACTIONS(2810),
@@ -234493,7 +234502,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2712),
     [anon_sym_ATinterface] = ACTIONS(2714),
     [anon_sym_ATimplementation] = ACTIONS(2714),
-    [anon_sym_ATprotocolclass] = ACTIONS(2714),
+    [anon_sym_ATmixin] = ACTIONS(2714),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2714),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2714),
     [anon_sym_ATselector] = ACTIONS(2714),
@@ -234685,7 +234694,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2716),
     [anon_sym_ATinterface] = ACTIONS(2718),
     [anon_sym_ATimplementation] = ACTIONS(2718),
-    [anon_sym_ATprotocolclass] = ACTIONS(2718),
+    [anon_sym_ATmixin] = ACTIONS(2718),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2718),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2718),
     [anon_sym_ATselector] = ACTIONS(2718),
@@ -234877,7 +234886,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2720),
     [anon_sym_ATinterface] = ACTIONS(2722),
     [anon_sym_ATimplementation] = ACTIONS(2722),
-    [anon_sym_ATprotocolclass] = ACTIONS(2722),
+    [anon_sym_ATmixin] = ACTIONS(2722),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2722),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2722),
     [anon_sym_ATselector] = ACTIONS(2722),
@@ -235069,7 +235078,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2724),
     [anon_sym_ATinterface] = ACTIONS(2726),
     [anon_sym_ATimplementation] = ACTIONS(2726),
-    [anon_sym_ATprotocolclass] = ACTIONS(2726),
+    [anon_sym_ATmixin] = ACTIONS(2726),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2726),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2726),
     [anon_sym_ATselector] = ACTIONS(2726),
@@ -235261,7 +235270,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2728),
     [anon_sym_ATinterface] = ACTIONS(2730),
     [anon_sym_ATimplementation] = ACTIONS(2730),
-    [anon_sym_ATprotocolclass] = ACTIONS(2730),
+    [anon_sym_ATmixin] = ACTIONS(2730),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2730),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2730),
     [anon_sym_ATselector] = ACTIONS(2730),
@@ -235453,7 +235462,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2852),
     [anon_sym_ATinterface] = ACTIONS(2854),
     [anon_sym_ATimplementation] = ACTIONS(2854),
-    [anon_sym_ATprotocolclass] = ACTIONS(2854),
+    [anon_sym_ATmixin] = ACTIONS(2854),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2854),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2854),
     [anon_sym_ATselector] = ACTIONS(2854),
@@ -235645,7 +235654,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2864),
     [anon_sym_ATinterface] = ACTIONS(2866),
     [anon_sym_ATimplementation] = ACTIONS(2866),
-    [anon_sym_ATprotocolclass] = ACTIONS(2866),
+    [anon_sym_ATmixin] = ACTIONS(2866),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2866),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2866),
     [anon_sym_ATselector] = ACTIONS(2866),
@@ -235837,7 +235846,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2732),
     [anon_sym_ATinterface] = ACTIONS(2734),
     [anon_sym_ATimplementation] = ACTIONS(2734),
-    [anon_sym_ATprotocolclass] = ACTIONS(2734),
+    [anon_sym_ATmixin] = ACTIONS(2734),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2734),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2734),
     [anon_sym_ATselector] = ACTIONS(2734),
@@ -236029,7 +236038,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2696),
     [anon_sym_ATinterface] = ACTIONS(2698),
     [anon_sym_ATimplementation] = ACTIONS(2698),
-    [anon_sym_ATprotocolclass] = ACTIONS(2698),
+    [anon_sym_ATmixin] = ACTIONS(2698),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2698),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2698),
     [anon_sym_ATselector] = ACTIONS(2698),
@@ -236221,7 +236230,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2604),
     [anon_sym_ATinterface] = ACTIONS(2606),
     [anon_sym_ATimplementation] = ACTIONS(2606),
-    [anon_sym_ATprotocolclass] = ACTIONS(2606),
+    [anon_sym_ATmixin] = ACTIONS(2606),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2606),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2606),
     [anon_sym_ATselector] = ACTIONS(2606),
@@ -236413,7 +236422,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2444),
     [anon_sym_ATinterface] = ACTIONS(2446),
     [anon_sym_ATimplementation] = ACTIONS(2446),
-    [anon_sym_ATprotocolclass] = ACTIONS(2446),
+    [anon_sym_ATmixin] = ACTIONS(2446),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2446),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2446),
     [anon_sym_ATselector] = ACTIONS(2446),
@@ -236605,7 +236614,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2736),
     [anon_sym_ATinterface] = ACTIONS(2738),
     [anon_sym_ATimplementation] = ACTIONS(2738),
-    [anon_sym_ATprotocolclass] = ACTIONS(2738),
+    [anon_sym_ATmixin] = ACTIONS(2738),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2738),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2738),
     [anon_sym_ATselector] = ACTIONS(2738),
@@ -236797,7 +236806,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2956),
     [anon_sym_ATinterface] = ACTIONS(2954),
     [anon_sym_ATimplementation] = ACTIONS(2954),
-    [anon_sym_ATprotocolclass] = ACTIONS(2954),
+    [anon_sym_ATmixin] = ACTIONS(2954),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2954),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2954),
     [anon_sym_ATselector] = ACTIONS(2954),
@@ -236989,7 +236998,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2960),
     [anon_sym_ATinterface] = ACTIONS(2958),
     [anon_sym_ATimplementation] = ACTIONS(2958),
-    [anon_sym_ATprotocolclass] = ACTIONS(2958),
+    [anon_sym_ATmixin] = ACTIONS(2958),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2958),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2958),
     [anon_sym_ATselector] = ACTIONS(2958),
@@ -237181,7 +237190,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2740),
     [anon_sym_ATinterface] = ACTIONS(2742),
     [anon_sym_ATimplementation] = ACTIONS(2742),
-    [anon_sym_ATprotocolclass] = ACTIONS(2742),
+    [anon_sym_ATmixin] = ACTIONS(2742),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2742),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2742),
     [anon_sym_ATselector] = ACTIONS(2742),
@@ -237373,7 +237382,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2744),
     [anon_sym_ATinterface] = ACTIONS(2746),
     [anon_sym_ATimplementation] = ACTIONS(2746),
-    [anon_sym_ATprotocolclass] = ACTIONS(2746),
+    [anon_sym_ATmixin] = ACTIONS(2746),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2746),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2746),
     [anon_sym_ATselector] = ACTIONS(2746),
@@ -237565,7 +237574,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2748),
     [anon_sym_ATinterface] = ACTIONS(2750),
     [anon_sym_ATimplementation] = ACTIONS(2750),
-    [anon_sym_ATprotocolclass] = ACTIONS(2750),
+    [anon_sym_ATmixin] = ACTIONS(2750),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2750),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2750),
     [anon_sym_ATselector] = ACTIONS(2750),
@@ -237757,7 +237766,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2752),
     [anon_sym_ATinterface] = ACTIONS(2754),
     [anon_sym_ATimplementation] = ACTIONS(2754),
-    [anon_sym_ATprotocolclass] = ACTIONS(2754),
+    [anon_sym_ATmixin] = ACTIONS(2754),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2754),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2754),
     [anon_sym_ATselector] = ACTIONS(2754),
@@ -237949,7 +237958,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2756),
     [anon_sym_ATinterface] = ACTIONS(2758),
     [anon_sym_ATimplementation] = ACTIONS(2758),
-    [anon_sym_ATprotocolclass] = ACTIONS(2758),
+    [anon_sym_ATmixin] = ACTIONS(2758),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2758),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2758),
     [anon_sym_ATselector] = ACTIONS(2758),
@@ -238141,7 +238150,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2760),
     [anon_sym_ATinterface] = ACTIONS(2762),
     [anon_sym_ATimplementation] = ACTIONS(2762),
-    [anon_sym_ATprotocolclass] = ACTIONS(2762),
+    [anon_sym_ATmixin] = ACTIONS(2762),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2762),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2762),
     [anon_sym_ATselector] = ACTIONS(2762),
@@ -238333,7 +238342,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2764),
     [anon_sym_ATinterface] = ACTIONS(2766),
     [anon_sym_ATimplementation] = ACTIONS(2766),
-    [anon_sym_ATprotocolclass] = ACTIONS(2766),
+    [anon_sym_ATmixin] = ACTIONS(2766),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2766),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2766),
     [anon_sym_ATselector] = ACTIONS(2766),
@@ -238525,7 +238534,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2768),
     [anon_sym_ATinterface] = ACTIONS(2770),
     [anon_sym_ATimplementation] = ACTIONS(2770),
-    [anon_sym_ATprotocolclass] = ACTIONS(2770),
+    [anon_sym_ATmixin] = ACTIONS(2770),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2770),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2770),
     [anon_sym_ATselector] = ACTIONS(2770),
@@ -238717,7 +238726,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2772),
     [anon_sym_ATinterface] = ACTIONS(2774),
     [anon_sym_ATimplementation] = ACTIONS(2774),
-    [anon_sym_ATprotocolclass] = ACTIONS(2774),
+    [anon_sym_ATmixin] = ACTIONS(2774),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2774),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2774),
     [anon_sym_ATselector] = ACTIONS(2774),
@@ -238909,7 +238918,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2872),
     [anon_sym_ATinterface] = ACTIONS(2874),
     [anon_sym_ATimplementation] = ACTIONS(2874),
-    [anon_sym_ATprotocolclass] = ACTIONS(2874),
+    [anon_sym_ATmixin] = ACTIONS(2874),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2874),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2874),
     [anon_sym_ATselector] = ACTIONS(2874),
@@ -239101,7 +239110,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2776),
     [anon_sym_ATinterface] = ACTIONS(2778),
     [anon_sym_ATimplementation] = ACTIONS(2778),
-    [anon_sym_ATprotocolclass] = ACTIONS(2778),
+    [anon_sym_ATmixin] = ACTIONS(2778),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2778),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2778),
     [anon_sym_ATselector] = ACTIONS(2778),
@@ -239293,7 +239302,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2780),
     [anon_sym_ATinterface] = ACTIONS(2782),
     [anon_sym_ATimplementation] = ACTIONS(2782),
-    [anon_sym_ATprotocolclass] = ACTIONS(2782),
+    [anon_sym_ATmixin] = ACTIONS(2782),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2782),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2782),
     [anon_sym_ATselector] = ACTIONS(2782),
@@ -239485,7 +239494,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2780),
     [anon_sym_ATinterface] = ACTIONS(2782),
     [anon_sym_ATimplementation] = ACTIONS(2782),
-    [anon_sym_ATprotocolclass] = ACTIONS(2782),
+    [anon_sym_ATmixin] = ACTIONS(2782),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2782),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2782),
     [anon_sym_ATselector] = ACTIONS(2782),
@@ -239677,7 +239686,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2784),
     [anon_sym_ATinterface] = ACTIONS(2786),
     [anon_sym_ATimplementation] = ACTIONS(2786),
-    [anon_sym_ATprotocolclass] = ACTIONS(2786),
+    [anon_sym_ATmixin] = ACTIONS(2786),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2786),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2786),
     [anon_sym_ATselector] = ACTIONS(2786),
@@ -239869,7 +239878,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2788),
     [anon_sym_ATinterface] = ACTIONS(2790),
     [anon_sym_ATimplementation] = ACTIONS(2790),
-    [anon_sym_ATprotocolclass] = ACTIONS(2790),
+    [anon_sym_ATmixin] = ACTIONS(2790),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2790),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2790),
     [anon_sym_ATselector] = ACTIONS(2790),
@@ -240061,7 +240070,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2788),
     [anon_sym_ATinterface] = ACTIONS(2790),
     [anon_sym_ATimplementation] = ACTIONS(2790),
-    [anon_sym_ATprotocolclass] = ACTIONS(2790),
+    [anon_sym_ATmixin] = ACTIONS(2790),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2790),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2790),
     [anon_sym_ATselector] = ACTIONS(2790),
@@ -240253,7 +240262,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2792),
     [anon_sym_ATinterface] = ACTIONS(2794),
     [anon_sym_ATimplementation] = ACTIONS(2794),
-    [anon_sym_ATprotocolclass] = ACTIONS(2794),
+    [anon_sym_ATmixin] = ACTIONS(2794),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2794),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2794),
     [anon_sym_ATselector] = ACTIONS(2794),
@@ -240445,7 +240454,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2876),
     [anon_sym_ATinterface] = ACTIONS(2878),
     [anon_sym_ATimplementation] = ACTIONS(2878),
-    [anon_sym_ATprotocolclass] = ACTIONS(2878),
+    [anon_sym_ATmixin] = ACTIONS(2878),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2878),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2878),
     [anon_sym_ATselector] = ACTIONS(2878),
@@ -240637,7 +240646,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2796),
     [anon_sym_ATinterface] = ACTIONS(2798),
     [anon_sym_ATimplementation] = ACTIONS(2798),
-    [anon_sym_ATprotocolclass] = ACTIONS(2798),
+    [anon_sym_ATmixin] = ACTIONS(2798),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2798),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2798),
     [anon_sym_ATselector] = ACTIONS(2798),
@@ -240829,7 +240838,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2800),
     [anon_sym_ATinterface] = ACTIONS(2802),
     [anon_sym_ATimplementation] = ACTIONS(2802),
-    [anon_sym_ATprotocolclass] = ACTIONS(2802),
+    [anon_sym_ATmixin] = ACTIONS(2802),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2802),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2802),
     [anon_sym_ATselector] = ACTIONS(2802),
@@ -241021,7 +241030,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2656),
     [anon_sym_ATinterface] = ACTIONS(2658),
     [anon_sym_ATimplementation] = ACTIONS(2658),
-    [anon_sym_ATprotocolclass] = ACTIONS(2658),
+    [anon_sym_ATmixin] = ACTIONS(2658),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2658),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2658),
     [anon_sym_ATselector] = ACTIONS(2658),
@@ -241213,7 +241222,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2660),
     [anon_sym_ATinterface] = ACTIONS(2662),
     [anon_sym_ATimplementation] = ACTIONS(2662),
-    [anon_sym_ATprotocolclass] = ACTIONS(2662),
+    [anon_sym_ATmixin] = ACTIONS(2662),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2662),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2662),
     [anon_sym_ATselector] = ACTIONS(2662),
@@ -242173,7 +242182,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_ATprotocol] = ACTIONS(2704),
     [anon_sym_ATinterface] = ACTIONS(2706),
     [anon_sym_ATimplementation] = ACTIONS(2706),
-    [anon_sym_ATprotocolclass] = ACTIONS(2706),
+    [anon_sym_ATmixin] = ACTIONS(2706),
     [anon_sym_ATprotocolimplementation] = ACTIONS(2706),
     [anon_sym_ATcompatibility_alias] = ACTIONS(2706),
     [anon_sym_ATselector] = ACTIONS(2706),
@@ -615922,8 +615931,8 @@ static const TSParseActionEntry ts_parse_actions[] = {
   [2694] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_protocol_declaration, 3, 0, 0),
   [2696] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_preproc_ifdef, 4, 0, 48),
   [2698] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_preproc_ifdef, 4, 0, 48),
-  [2700] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_protocolclass_declaration, 3, 0, 0),
-  [2702] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_protocolclass_declaration, 3, 0, 0),
+  [2700] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_mixin_declaration, 3, 0, 0),
+  [2702] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_mixin_declaration, 3, 0, 0),
   [2704] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_protocolimplementation_definition, 3, 0, 0),
   [2706] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_protocolimplementation_definition, 3, 0, 0),
   [2708] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_compatibility_alias_declaration, 3, 0, 34),
@@ -615952,10 +615961,10 @@ static const TSParseActionEntry ts_parse_actions[] = {
   [2754] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_protocol_declaration, 4, 0, 0),
   [2756] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_protocol_forward_declaration, 4, 0, 0),
   [2758] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_protocol_forward_declaration, 4, 0, 0),
-  [2760] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_protocolclass_declaration, 4, 0, 0),
-  [2762] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_protocolclass_declaration, 4, 0, 0),
-  [2764] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_protocolclass_forward_declaration, 4, 0, 0),
-  [2766] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_protocolclass_forward_declaration, 4, 0, 0),
+  [2760] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_mixin_declaration, 4, 0, 0),
+  [2762] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_mixin_declaration, 4, 0, 0),
+  [2764] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_mixin_forward_declaration, 4, 0, 0),
+  [2766] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_mixin_forward_declaration, 4, 0, 0),
   [2768] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_protocolimplementation_definition, 4, 0, 0),
   [2770] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_protocolimplementation_definition, 4, 0, 0),
   [2772] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym__old_style_function_definition, 4, 0, 76),
@@ -615984,8 +615993,8 @@ static const TSParseActionEntry ts_parse_actions[] = {
   [2818] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_preproc_linemarker, 5, 0, 105),
   [2820] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_protocol_declaration, 5, 0, 0),
   [2822] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_protocol_declaration, 5, 0, 0),
-  [2824] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_protocolclass_declaration, 5, 0, 0),
-  [2826] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_protocolclass_declaration, 5, 0, 0),
+  [2824] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_mixin_declaration, 5, 0, 0),
+  [2826] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_mixin_declaration, 5, 0, 0),
   [2828] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym__old_style_function_definition, 5, 0, 111),
   [2830] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym__old_style_function_definition, 5, 0, 111),
   [2832] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_class_interface, 5, 0, 42),
@@ -616002,8 +616011,8 @@ static const TSParseActionEntry ts_parse_actions[] = {
   [2854] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_preproc_def, 4, 0, 45),
   [2856] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_protocol_declaration, 6, 0, 0),
   [2858] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_protocol_declaration, 6, 0, 0),
-  [2860] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_protocolclass_declaration, 6, 0, 0),
-  [2862] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_protocolclass_declaration, 6, 0, 0),
+  [2860] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_mixin_declaration, 6, 0, 0),
+  [2862] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_mixin_declaration, 6, 0, 0),
   [2864] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_preproc_function_def, 4, 0, 46),
   [2866] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_preproc_function_def, 4, 0, 46),
   [2868] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_protocol_declaration, 7, 0, 0),
@@ -616012,8 +616021,8 @@ static const TSParseActionEntry ts_parse_actions[] = {
   [2874] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_function_definition, 4, 0, 77),
   [2876] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_preproc_function_def, 5, 0, 83),
   [2878] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_preproc_function_def, 5, 0, 83),
-  [2880] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_protocolclass_forward_declaration, 3, 0, 0),
-  [2882] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_protocolclass_forward_declaration, 3, 0, 0),
+  [2880] = {.entry = {.count = 1, .reusable = false}}, REDUCE(sym_mixin_forward_declaration, 3, 0, 0),
+  [2882] = {.entry = {.count = 1, .reusable = true}}, REDUCE(sym_mixin_forward_declaration, 3, 0, 0),
   [2884] = {.entry = {.count = 1, .reusable = true}}, SHIFT(4847),
   [2886] = {.entry = {.count = 1, .reusable = false}}, SHIFT(4847),
   [2888] = {.entry = {.count = 1, .reusable = true}}, SHIFT(4897),

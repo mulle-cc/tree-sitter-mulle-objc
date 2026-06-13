@@ -102,11 +102,11 @@
         },
         {
           "type": "SYMBOL",
-          "name": "protocolclass_forward_declaration"
+          "name": "mixin_forward_declaration"
         },
         {
           "type": "SYMBOL",
-          "name": "protocolclass_declaration"
+          "name": "mixin_declaration"
         },
         {
           "type": "SYMBOL",
@@ -221,11 +221,11 @@
         },
         {
           "type": "SYMBOL",
-          "name": "protocolclass_forward_declaration"
+          "name": "mixin_forward_declaration"
         },
         {
           "type": "SYMBOL",
-          "name": "protocolclass_declaration"
+          "name": "mixin_declaration"
         },
         {
           "type": "SYMBOL",
@@ -13153,12 +13153,12 @@
         }
       ]
     },
-    "protocolclass_forward_declaration": {
+    "mixin_forward_declaration": {
       "type": "SEQ",
       "members": [
         {
           "type": "STRING",
-          "value": "@protocolclass"
+          "value": "@mixin"
         },
         {
           "type": "SEQ",
@@ -13191,12 +13191,12 @@
         }
       ]
     },
-    "protocolclass_declaration": {
+    "mixin_declaration": {
       "type": "SEQ",
       "members": [
         {
           "type": "STRING",
-          "value": "@protocolclass"
+          "value": "@mixin"
         },
         {
           "type": "SYMBOL",

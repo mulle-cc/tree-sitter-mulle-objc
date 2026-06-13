@@ -1692,6 +1692,14 @@
           "named": true
         },
         {
+          "type": "mixin_declaration",
+          "named": true
+        },
+        {
+          "type": "mixin_forward_declaration",
+          "named": true
+        },
+        {
           "type": "module_import",
           "named": true
         },
@@ -1733,14 +1741,6 @@
         },
         {
           "type": "protocol_forward_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_forward_declaration",
           "named": true
         },
         {
@@ -1931,6 +1931,14 @@
           "named": true
         },
         {
+          "type": "mixin_declaration",
+          "named": true
+        },
+        {
+          "type": "mixin_forward_declaration",
+          "named": true
+        },
+        {
           "type": "module_import",
           "named": true
         },
@@ -1972,14 +1980,6 @@
         },
         {
           "type": "protocol_forward_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_forward_declaration",
           "named": true
         },
         {
@@ -3636,6 +3636,88 @@
     }
   },
   {
+    "type": "mixin_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "declaration",
+          "named": true
+        },
+        {
+          "type": "function_definition",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "method_declaration",
+          "named": true
+        },
+        {
+          "type": "preproc_call",
+          "named": true
+        },
+        {
+          "type": "preproc_def",
+          "named": true
+        },
+        {
+          "type": "preproc_if",
+          "named": true
+        },
+        {
+          "type": "preproc_ifdef",
+          "named": true
+        },
+        {
+          "type": "preproc_undef",
+          "named": true
+        },
+        {
+          "type": "property_declaration",
+          "named": true
+        },
+        {
+          "type": "protocol_reference_list",
+          "named": true
+        },
+        {
+          "type": "qualified_protocol_interface_declaration",
+          "named": true
+        },
+        {
+          "type": "struct_specifier",
+          "named": true
+        },
+        {
+          "type": "type_definition",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "mixin_forward_declaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "module_import",
     "named": true,
     "fields": {
@@ -4248,6 +4330,14 @@
           "named": true
         },
         {
+          "type": "mixin_declaration",
+          "named": true
+        },
+        {
+          "type": "mixin_forward_declaration",
+          "named": true
+        },
+        {
           "type": "module_import",
           "named": true
         },
@@ -4297,14 +4387,6 @@
         },
         {
           "type": "protocol_forward_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_forward_declaration",
           "named": true
         },
         {
@@ -4404,6 +4486,14 @@
           "named": true
         },
         {
+          "type": "mixin_declaration",
+          "named": true
+        },
+        {
+          "type": "mixin_forward_declaration",
+          "named": true
+        },
+        {
           "type": "module_import",
           "named": true
         },
@@ -4449,14 +4539,6 @@
         },
         {
           "type": "protocol_forward_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_forward_declaration",
           "named": true
         },
         {
@@ -4539,6 +4621,14 @@
           "named": true
         },
         {
+          "type": "mixin_declaration",
+          "named": true
+        },
+        {
+          "type": "mixin_forward_declaration",
+          "named": true
+        },
+        {
           "type": "module_import",
           "named": true
         },
@@ -4588,14 +4678,6 @@
         },
         {
           "type": "protocol_forward_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_forward_declaration",
           "named": true
         },
         {
@@ -4771,6 +4853,14 @@
           "named": true
         },
         {
+          "type": "mixin_declaration",
+          "named": true
+        },
+        {
+          "type": "mixin_forward_declaration",
+          "named": true
+        },
+        {
           "type": "module_import",
           "named": true
         },
@@ -4820,14 +4910,6 @@
         },
         {
           "type": "protocol_forward_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_forward_declaration",
           "named": true
         },
         {
@@ -4931,6 +5013,14 @@
           "named": true
         },
         {
+          "type": "mixin_declaration",
+          "named": true
+        },
+        {
+          "type": "mixin_forward_declaration",
+          "named": true
+        },
+        {
           "type": "module_import",
           "named": true
         },
@@ -4976,14 +5066,6 @@
         },
         {
           "type": "protocol_forward_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_forward_declaration",
           "named": true
         },
         {
@@ -5353,88 +5435,6 @@
   },
   {
     "type": "protocol_reference_list",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "identifier",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "protocolclass_declaration",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "declaration",
-          "named": true
-        },
-        {
-          "type": "function_definition",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "method_declaration",
-          "named": true
-        },
-        {
-          "type": "preproc_call",
-          "named": true
-        },
-        {
-          "type": "preproc_def",
-          "named": true
-        },
-        {
-          "type": "preproc_if",
-          "named": true
-        },
-        {
-          "type": "preproc_ifdef",
-          "named": true
-        },
-        {
-          "type": "preproc_undef",
-          "named": true
-        },
-        {
-          "type": "property_declaration",
-          "named": true
-        },
-        {
-          "type": "protocol_reference_list",
-          "named": true
-        },
-        {
-          "type": "qualified_protocol_interface_declaration",
-          "named": true
-        },
-        {
-          "type": "struct_specifier",
-          "named": true
-        },
-        {
-          "type": "type_definition",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "protocolclass_forward_declaration",
     "named": true,
     "fields": {},
     "children": {
@@ -5962,6 +5962,14 @@
           "named": true
         },
         {
+          "type": "mixin_declaration",
+          "named": true
+        },
+        {
+          "type": "mixin_forward_declaration",
+          "named": true
+        },
+        {
           "type": "module_import",
           "named": true
         },
@@ -6003,14 +6011,6 @@
         },
         {
           "type": "protocol_forward_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolclass_forward_declaration",
           "named": true
         },
         {
@@ -6706,6 +6706,10 @@
     "named": false
   },
   {
+    "type": "@mixin",
+    "named": false
+  },
+  {
     "type": "@optional",
     "named": false
   },
@@ -6723,10 +6727,6 @@
   },
   {
     "type": "@protocol",
-    "named": false
-  },
-  {
-    "type": "@protocolclass",
     "named": false
   },
   {
