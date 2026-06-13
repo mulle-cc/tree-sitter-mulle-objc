@@ -192,6 +192,10 @@
         "named": true
       },
       {
+        "type": "invocation_expression",
+        "named": true
+      },
+      {
         "type": "message_expression",
         "named": true
       },
@@ -221,6 +225,10 @@
       },
       {
         "type": "selector_expression",
+        "named": true
+      },
+      {
+        "type": "signature_expression",
         "named": true
       },
       {
@@ -1684,6 +1692,10 @@
           "named": true
         },
         {
+          "type": "dependency_declaration",
+          "named": true
+        },
+        {
           "type": "function_definition",
           "named": true
         },
@@ -1923,6 +1935,10 @@
           "named": true
         },
         {
+          "type": "dependency_declaration",
+          "named": true
+        },
+        {
           "type": "function_definition",
           "named": true
         },
@@ -1999,6 +2015,32 @@
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "dependency_declaration",
+    "named": true,
+    "fields": {
+      "category": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "class": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -3030,6 +3072,10 @@
           "named": true
         },
         {
+          "type": "dependency_declaration",
+          "named": true
+        },
+        {
           "type": "function_definition",
           "named": true
         },
@@ -3238,6 +3284,60 @@
         },
         {
           "type": "instance_variable",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "invocation_expression",
+    "named": true,
+    "fields": {
+      "selector": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          },
+          {
+            "type": "method_prototype",
+            "named": true
+          }
+        ]
+      },
+      "signature": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "target": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "compound_statement",
+          "named": true
+        },
+        {
+          "type": "expression",
           "named": true
         }
       ]
@@ -3611,6 +3711,29 @@
         },
         {
           "type": "type_qualifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "method_prototype",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "method_parameter",
+          "named": true
+        },
+        {
+          "type": "method_type",
           "named": true
         }
       ]
@@ -4306,6 +4429,10 @@
           "named": true
         },
         {
+          "type": "dependency_declaration",
+          "named": true
+        },
+        {
           "type": "enumerator",
           "named": true
         },
@@ -4474,6 +4601,10 @@
           "named": true
         },
         {
+          "type": "dependency_declaration",
+          "named": true
+        },
+        {
           "type": "field_declaration",
           "named": true
         },
@@ -4594,6 +4725,10 @@
         },
         {
           "type": "declaration",
+          "named": true
+        },
+        {
+          "type": "dependency_declaration",
           "named": true
         },
         {
@@ -4833,6 +4968,10 @@
           "named": true
         },
         {
+          "type": "dependency_declaration",
+          "named": true
+        },
+        {
           "type": "field_declaration",
           "named": true
         },
@@ -4994,6 +5133,10 @@
         },
         {
           "type": "declaration",
+          "named": true
+        },
+        {
+          "type": "dependency_declaration",
           "named": true
         },
         {
@@ -5576,6 +5719,29 @@
     }
   },
   {
+    "type": "signature_expression",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "method_identifier",
+          "named": true
+        },
+        {
+          "type": "method_prototype",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "sized_type_specifier",
     "named": true,
     "fields": {
@@ -5927,6 +6093,10 @@
         },
         {
           "type": "declaration",
+          "named": true
+        },
+        {
+          "type": "dependency_declaration",
           "named": true
         },
         {
@@ -6674,6 +6844,10 @@
     "named": false
   },
   {
+    "type": "@dependency",
+    "named": false
+  },
+  {
     "type": "@dynamic",
     "named": false
   },
@@ -6699,6 +6873,10 @@
   },
   {
     "type": "@interface",
+    "named": false
+  },
+  {
+    "type": "@invocation",
     "named": false
   },
   {
@@ -6743,6 +6921,10 @@
   },
   {
     "type": "@selector",
+    "named": false
+  },
+  {
+    "type": "@signature",
     "named": false
   },
   {

@@ -1,0 +1,44 @@
+================================================================================
+File scope dependency
+================================================================================
+
+@dependency Shared;
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (dependency_declaration (identifier)))
+
+================================================================================
+Dependency with category
+================================================================================
+
+@dependency Foundation(Base);
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (dependency_declaration (identifier) (identifier)))
+
+================================================================================
+Implementation scope dependency
+================================================================================
+
+@interface Foo
+@end
+
+@implementation Foo
+@dependency Local;
+@dependency Foundation(Base);
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_interface (identifier))
+  (class_implementation
+    (identifier)
+    (implementation_definition
+      (dependency_declaration (identifier)))
+    (implementation_definition
+      (dependency_declaration (identifier) (identifier)))))

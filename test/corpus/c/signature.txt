@@ -1,0 +1,81 @@
+================================================================================
+Selector form
+================================================================================
+
+void *sig = @signature( bar:);
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (primitive_type)
+    (init_declarator
+      (pointer_declarator (identifier))
+      (signature_expression (method_identifier (identifier))))))
+
+================================================================================
+Multi-keyword selector form
+================================================================================
+
+void *sig = @signature( add:to:);
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (primitive_type)
+    (init_declarator
+      (pointer_declarator (identifier))
+      (signature_expression (method_identifier (identifier) (identifier))))))
+
+================================================================================
+Simple selector form
+================================================================================
+
+void *sig = @signature( make);
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (primitive_type)
+    (init_declarator
+      (pointer_declarator (identifier))
+      (signature_expression (identifier)))))
+
+================================================================================
+Prototype form instance method
+================================================================================
+
+void *sig = @signature( -(void) bar:(int) x);
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (primitive_type)
+    (init_declarator
+      (pointer_declarator (identifier))
+      (signature_expression
+        (method_prototype
+          (method_type (type_name (primitive_type)))
+          (identifier)
+          (method_parameter (method_type (type_name (primitive_type))) (identifier)))))))
+
+================================================================================
+Prototype form class method
+================================================================================
+
+void *sig = @signature( +(id) make);
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (declaration
+    (primitive_type)
+    (init_declarator
+      (pointer_declarator (identifier))
+      (signature_expression
+        (method_prototype
+          (method_type (type_name (typedefed_specifier)))
+          (identifier))))))

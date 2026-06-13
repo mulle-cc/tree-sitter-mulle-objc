@@ -1,0 +1,68 @@
+================================================================================
+Dynamic form
+================================================================================
+
+void test( id obj, SEL sel, id sig) {
+   id inv = @invocation( obj, sel, sig);
+}
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (function_definition
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration (typedefed_specifier) (identifier))
+        (parameter_declaration (typedefed_specifier) (identifier))
+        (parameter_declaration (typedefed_specifier) (identifier))))
+    (compound_statement
+      (declaration
+        (typedefed_specifier)
+        (init_declarator
+          (identifier)
+          (invocation_expression
+            (identifier)
+            (identifier)
+            (identifier)))))))
+
+================================================================================
+Body form with prototype
+================================================================================
+
+void test( Foo *obj) {
+   id inv = @invocation( obj, - (int) add:(int) a to:(int) b, 1, 2)
+   {
+      return( a + b);
+   };
+}
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (function_definition
+    (primitive_type)
+    (function_declarator
+      (identifier)
+      (parameter_list
+        (parameter_declaration (type_identifier) (pointer_declarator (identifier)))))
+    (compound_statement
+      (declaration
+        (typedefed_specifier)
+        (init_declarator
+          (identifier)
+          (invocation_expression
+            (identifier)
+            (method_prototype
+              (method_type (type_name (primitive_type)))
+              (identifier)
+              (method_parameter (method_type (type_name (primitive_type))) (identifier))
+              (identifier)
+              (method_parameter (method_type (type_name (primitive_type))) (identifier)))
+            (number_literal)
+            (number_literal)
+            (compound_statement
+              (return_statement
+                (parenthesized_expression
+                  (binary_expression (identifier) (identifier)))))))))))

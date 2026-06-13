@@ -33,6 +33,11 @@ module.exports = grammar(C, {
     [$.extension_expression, $.range_expression],
     [$.abstract_array_declarator, $.array_type_specifier],
     [$._type_definition_type],
+    [$._declarator, $.type_specifier, $.expression],
+    [$._declarator, $.type_specifier, $.expression, $.macro_type_specifier],
+    [$.type_descriptor, $.specifier_qualifier],
+    [$._declaration_modifiers, $.type_descriptor],
+    [$._declarator, $.expression],
   ]),
 
   inline: ($, original) => original.concat([
@@ -56,6 +61,7 @@ module.exports = grammar(C, {
       $.mixin_forward_declaration,
       $.mixin_declaration,
       $.protocolimplementation_definition,
+      $.dependency_declaration,
       $.module_import,
       $.compatibility_alias_declaration,
       $.preproc_undef,
@@ -72,6 +78,7 @@ module.exports = grammar(C, {
       $.mixin_forward_declaration,
       $.mixin_declaration,
       $.protocolimplementation_definition,
+      $.dependency_declaration,
       $.module_import,
       $.compatibility_alias_declaration,
       $.preproc_undef,
@@ -166,6 +173,8 @@ module.exports = grammar(C, {
       original,
       $.message_expression,
       $.selector_expression,
+      $.signature_expression,
+      $.invocation_expression,
       $.available_expression,
       $.range_expression,
       // MULLE_DISABLED: blocks $.block_literal,
@@ -640,6 +649,64 @@ module.exports = grammar(C, {
       '@end',
     ),
 
+    // @signature( selectorName:)
+    // @signature( -(void) bar:(int) x)
+    // @signature( +(id) make)
+    signature_expression: $ => seq(
+      '@signature',
+      '(',
+      choice(
+        $.method_prototype,
+        choice($.identifier, $.method_identifier),
+      ),
+      ')',
+    ),
+
+    method_prototype: $ => seq(
+      choice('+', '-'),
+      $.method_type,
+      repeat1(choice(
+        seq($.identifier, optional($.method_parameter)),
+        $.method_parameter,
+      )),
+    ),
+
+    // @invocation( target, sel, sig)
+    // @invocation( target, - (int) add:(int) a to:(int) b, arg1, arg2) { body }
+    invocation_expression: $ => choice(
+      // body form: @invocation( target, +(type) sel:params, args...) { body }
+      seq(
+        '@invocation',
+        '(',
+        field('target', $.expression),
+        ',',
+        field('selector', $.method_prototype),
+        optional(seq(',', commaSep1($.expression))),
+        ')',
+        $.compound_statement,
+      ),
+      // dynamic form: @invocation( target, sel, sig)
+      seq(
+        '@invocation',
+        '(',
+        field('target', $.expression),
+        ',',
+        field('selector', $.expression),
+        ',',
+        field('signature', $.expression),
+        ')',
+      ),
+    ),
+
+    // @dependency ClassName;
+    // @dependency ClassName(CategoryName);
+    dependency_declaration: $ => seq(
+      '@dependency',
+      field('class', $.identifier),
+      optional(seq('(', field('category', $.identifier), ')')),
+      ';',
+    ),
+
     // @method_implementation -newSel = -existingSel ;
     // @method_implementation -newSel = c_function ;
     method_implementation_alias: $ => prec(2, seq(
@@ -691,6 +758,7 @@ module.exports = grammar(C, {
       seq($.struct_specifier, ';'),
       $.method_definition,
       $.method_implementation_alias,
+      $.dependency_declaration,
       $.preproc_function_def,
       $.macro_type_specifier,
       $.type_definition,
