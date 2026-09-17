@@ -1563,6 +1563,10 @@
           "named": true
         },
         {
+          "type": "protocol_reference_list",
+          "named": true
+        },
+        {
           "type": "storage_class_specifier",
           "named": true
         },

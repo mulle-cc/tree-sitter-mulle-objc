@@ -12743,6 +12743,18 @@
           "members": [
             {
               "type": "SYMBOL",
+              "name": "protocol_reference_list"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
               "name": "instance_variables"
             },
             {

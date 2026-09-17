@@ -1,0 +1,89 @@
+================================================================================
+Adopting a protocol
+================================================================================
+
+@interface Document : MulleObject <Timestamped>
+- (void) doStuff;
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_interface
+    (identifier)
+    superclass: (identifier)
+    (protocol_reference_list (identifier))
+    (method_declaration
+      (method_type (type_name (primitive_type)))
+      (identifier))))
+
+================================================================================
+Adopting several protocols
+================================================================================
+
+@interface Foo : Bar <A, B>
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_interface
+    (identifier)
+    superclass: (identifier)
+    (protocol_reference_list (identifier) (identifier))))
+
+================================================================================
+Adopting a protocol without a superclass
+================================================================================
+
+@interface Foo <A>
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_interface
+    (identifier)
+    (protocol_reference_list (identifier))))
+
+================================================================================
+Category adopting a protocol
+================================================================================
+
+@interface Foo (Bar) <Baz>
+- (void) doStuff;
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_interface
+    (identifier)
+    category: (identifier)
+    (protocol_reference_list (identifier))
+    (method_declaration
+      (method_type (type_name (primitive_type)))
+      (identifier))))
+
+================================================================================
+Adopting a protocol with instance variables
+================================================================================
+
+@interface Foo : Bar <A>
+{
+   int _x;
+}
+@end
+
+--------------------------------------------------------------------------------
+
+(translation_unit
+  (class_interface
+    (identifier)
+    superclass: (identifier)
+    (protocol_reference_list (identifier))
+    (instance_variables
+      (instance_variable
+        (struct_declaration
+          (primitive_type)
+          (struct_declarator (identifier)))))))

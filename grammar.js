@@ -528,6 +528,7 @@ module.exports = grammar(C, {
       // MULLE_DISABLED: generics optional($._type_params),
       optional($._class_interface_inheritance),
       // MULLE_DISABLED: generics optional($.parameterized_arguments),
+      optional($.protocol_reference_list),
       optional($.instance_variables),
       repeat($.interface_declaration),
       '@end',
