@@ -1756,10 +1756,6 @@
           "named": true
         },
         {
-          "type": "protocolimplementation_definition",
-          "named": true
-        },
-        {
           "type": "statement",
           "named": true
         },
@@ -1996,10 +1992,6 @@
         },
         {
           "type": "protocol_forward_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolimplementation_definition",
           "named": true
         },
         {
@@ -4517,10 +4509,6 @@
           "named": true
         },
         {
-          "type": "protocolimplementation_definition",
-          "named": true
-        },
-        {
           "type": "statement",
           "named": true
         },
@@ -4673,10 +4661,6 @@
           "named": true
         },
         {
-          "type": "protocolimplementation_definition",
-          "named": true
-        },
-        {
           "type": "statement",
           "named": true
         },
@@ -4813,10 +4797,6 @@
         },
         {
           "type": "protocol_forward_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolimplementation_definition",
           "named": true
         },
         {
@@ -5052,10 +5032,6 @@
           "named": true
         },
         {
-          "type": "protocolimplementation_definition",
-          "named": true
-        },
-        {
           "type": "statement",
           "named": true
         },
@@ -5209,10 +5185,6 @@
         },
         {
           "type": "protocol_forward_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolimplementation_definition",
           "named": true
         },
         {
@@ -5586,25 +5558,6 @@
       "types": [
         {
           "type": "identifier",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "protocolimplementation_definition",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "implementation_definition",
           "named": true
         }
       ]
@@ -6181,10 +6134,6 @@
         },
         {
           "type": "protocol_forward_declaration",
-          "named": true
-        },
-        {
-          "type": "protocolimplementation_definition",
           "named": true
         },
         {
@@ -6905,10 +6854,6 @@
   },
   {
     "type": "@protocol",
-    "named": false
-  },
-  {
-    "type": "@protocolimplementation",
     "named": false
   },
   {

@@ -60,7 +60,6 @@ module.exports = grammar(C, {
       $.protocol_forward_declaration,
       $.mixin_forward_declaration,
       $.mixin_declaration,
-      $.protocolimplementation_definition,
       $.dependency_declaration,
       $.module_import,
       $.compatibility_alias_declaration,
@@ -77,7 +76,6 @@ module.exports = grammar(C, {
       $.protocol_forward_declaration,
       $.mixin_forward_declaration,
       $.mixin_declaration,
-      $.protocolimplementation_definition,
       $.dependency_declaration,
       $.module_import,
       $.compatibility_alias_declaration,
@@ -639,13 +637,6 @@ module.exports = grammar(C, {
       optional($.protocol_reference_list),
       repeat($.interface_declaration),
       repeat($.qualified_protocol_interface_declaration),
-      '@end',
-    ),
-
-    protocolimplementation_definition: $ => seq(
-      '@protocolimplementation',
-      $.identifier,
-      repeat($.implementation_definition),
       '@end',
     ),
 

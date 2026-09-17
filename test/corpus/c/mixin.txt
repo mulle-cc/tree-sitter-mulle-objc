@@ -33,14 +33,14 @@ Declaration with protocol reference
 Implementation
 ================================================================================
 
-@protocolimplementation Foo
+@implementation Foo
 - (void) doStuff { }
 @end
 
 --------------------------------------------------------------------------------
 
 (translation_unit
-  (protocolimplementation_definition
+  (class_implementation
     (identifier)
     (implementation_definition
       (method_definition

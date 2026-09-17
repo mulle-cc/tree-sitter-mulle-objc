@@ -110,10 +110,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "protocolimplementation_definition"
-        },
-        {
-          "type": "SYMBOL",
           "name": "dependency_declaration"
         },
         {
@@ -230,10 +226,6 @@
         {
           "type": "SYMBOL",
           "name": "mixin_declaration"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "protocolimplementation_definition"
         },
         {
           "type": "SYMBOL",
@@ -13242,30 +13234,6 @@
           "content": {
             "type": "SYMBOL",
             "name": "qualified_protocol_interface_declaration"
-          }
-        },
-        {
-          "type": "STRING",
-          "value": "@end"
-        }
-      ]
-    },
-    "protocolimplementation_definition": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "@protocolimplementation"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "identifier"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "implementation_definition"
           }
         },
         {
