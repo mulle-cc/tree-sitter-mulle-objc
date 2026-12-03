@@ -45,6 +45,11 @@
   "@defs"
   "availability"
   "@end"
+  "@mixin"
+  "@dependency"
+  "@signature"
+  "@method_implementation"
+  "@invocation"
 ] @keyword
 
 (class_declaration "@" @keyword "class" @keyword) ; I hate Obj-C for allowing "@ class" :)
