@@ -1,8 +1,10 @@
 name: Publish to PyPI
 
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      # Only semver release tags; skip the floating latest / latest-0.0 tags.
+      - '[0-9]+.[0-9]+.[0-9]+'
   workflow_dispatch:
 
 jobs:
@@ -62,7 +64,9 @@ jobs:
     name: Publish to PyPI
     needs: [build-sdist, build-wheels]
     runs-on: ubuntu-latest
-    permissions: {}
+    # Trusted Publishing: PyPI verifies this workflow via OIDC, no stored token.
+    permissions:
+      id-token: write
     environment:
       name: pypi
       url: https://pypi.org/project/tree-sitter-mulle-objc/
@@ -76,5 +80,3 @@ jobs:
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          password: ${{ secrets.PYPI_API_TOKEN }}
