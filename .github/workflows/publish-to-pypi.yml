@@ -41,11 +41,14 @@ jobs:
     permissions:
       contents: read
     strategy:
+      fail-fast: false
       matrix:
         # ubuntu-latest rolled over to 26.04, whose resolver leaves the
         # manylinux containers without working DNS (pip cannot reach PyPI).
         # Pin 24.04 and give the Docker daemon explicit resolvers below.
-        os: [ubuntu-24.04, macos-latest, windows-latest]
+        # macOS is a separate, optional job: GitHub-hosted macOS runners are
+        # scarce, and a job that cannot acquire one is cancelled after ~15m.
+        os: [ubuntu-24.04, windows-latest]
 
     steps:
       - uses: actions/checkout@v4
@@ -70,9 +73,40 @@ jobs:
           name: wheels-${{ matrix.os }}
           path: wheelhouse/*.whl
 
+  build-macos-wheel:
+    name: Build wheel on macOS (optional)
+    runs-on: macos-latest
+    # Never let GitHub's macOS runner shortage block a release. The wheel is
+    # picked up by the publish job if it finishes in time; otherwise the
+    # sdist covers macOS and a later run can top the wheel up (skip-existing).
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Build wheels
+        uses: pypa/cibuildwheel@v2.22.0
+        env:
+          CIBW_BUILD: cp39-*
+
+      - name: Upload wheel artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: wheels-macos
+          path: wheelhouse/*.whl
+
   publish:
     name: Publish to PyPI
     needs: [build-sdist, build-wheels]
+    # macOS is deliberately not in needs: its wheel ships when available,
+    # but a queued/cancelled macOS job must not hold up the release.
+    if: >-
+      always() &&
+      needs.build-sdist.result == 'success' &&
+      needs.build-wheels.result == 'success'
     runs-on: ubuntu-latest
     # Trusted Publishing: PyPI verifies this workflow via OIDC, no stored token.
     permissions:
@@ -90,3 +124,7 @@ jobs:
 
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          # A later run can upload a missing platform wheel without failing
+          # on files that are already on PyPI.
+          skip-existing: true
