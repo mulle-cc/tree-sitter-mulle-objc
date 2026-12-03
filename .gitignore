@@ -22,6 +22,8 @@ go.sum
 dist/
 *.egg-info
 *.whl
+__pycache__/
+*.pyc
 
 # C artifacts
 *.a
