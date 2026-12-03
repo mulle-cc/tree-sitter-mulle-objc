@@ -9,9 +9,9 @@ if FileManager.default.fileExists(atPath: "src/scanner.c") {
 }
 
 let package = Package(
-    name: "TreeSitterObjc",
+    name: "TreeSitterMulleObjc",
     products: [
-        .library(name: "TreeSitterObjc", targets: ["TreeSitterObjc"]),
+        .library(name: "TreeSitterMulleObjc", targets: ["TreeSitterMulleObjc"]),
     ],
     dependencies: [
         .package(url: "https://github.com/ChimeHQ/SwiftTreeSitter", from: "0.8.0"),
@@ -29,12 +29,12 @@ let package = Package(
             cSettings: [.headerSearchPath("src")]
         ),
         .testTarget(
-            name: "TreeSitterObjcTests",
+            name: "TreeSitterMulleObjcTests",
             dependencies: [
                 "SwiftTreeSitter",
-                "TreeSitterObjc",
+                "TreeSitterMulleObjc",
             ],
-            path: "bindings/swift/TreeSitterObjcTests"
+            path: "bindings/swift/TreeSitterMulleObjcTests"
         )
     ],
     cLanguageStandard: .c11

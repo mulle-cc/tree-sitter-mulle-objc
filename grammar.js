@@ -13,7 +13,7 @@ const C = require('tree-sitter-c/grammar');
 
 // Welcome to Hell
 module.exports = grammar(C, {
-  name: 'objc',
+  name: 'mulle_objc',
 
   extras: $ => [
     /\u00A0|\s|\\\r?\n/,

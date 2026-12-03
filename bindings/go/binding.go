@@ -1,4 +1,4 @@
-package tree_sitter_objc
+package tree_sitter_mulle_objc
 
 // #cgo CFLAGS: -std=c11 -fPIC
 // #include "../../src/parser.c"
@@ -11,5 +11,5 @@ import "unsafe"
 
 // Get the tree-sitter Language for this grammar.
 func Language() unsafe.Pointer {
-	return unsafe.Pointer(C.tree_sitter_objc())
+	return unsafe.Pointer(C.tree_sitter_mulle_objc())
 }

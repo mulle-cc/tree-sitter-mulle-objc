@@ -1,11 +1,11 @@
 import XCTest
 import SwiftTreeSitter
-import TreeSitterObjc
+import TreeSitterMulleObjc
 
-final class TreeSitterObjcTests: XCTestCase {
+final class TreeSitterMulleObjcTests: XCTestCase {
     func testCanLoadGrammar() throws {
         let parser = Parser()
-        let language = Language(language: tree_sitter_objc())
+        let language = Language(language: tree_sitter_mulle_objc())
         XCTAssertNoThrow(try parser.setLanguage(language),
                          "Error loading Objective-C grammar")
     }
